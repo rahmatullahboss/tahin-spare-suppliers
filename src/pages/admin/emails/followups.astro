@@ -21,7 +21,8 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
     </div>
     <div class="safety-note">
       <strong>No automatic sending.</strong> Creating or approving a draft never sends mail. Only the separate
-      “Send selected approved” action sends. Each reply uses the original email thread.
+      “Send selected approved” action sends. Drafts can be reviewed even when the original Message-ID is missing.
+      Normal replies require a verified Message-ID. If the original ID is unavailable, explicitly approve and send as a new email instead (without reply headers).
     </div>
     <p id="followups-status" role="status" aria-live="polite"></p>
 
@@ -56,6 +57,8 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
           <button type="button" id="save-drafts" class="secondary">Save edits</button>
           <button type="button" id="approve-drafts" class="secondary">Approve selected</button>
           <button type="button" id="send-drafts" class="primary">Send selected approved</button>
+          <button type="button" id="approve-new-drafts" class="secondary">Approve as new email</button>
+          <button type="button" id="send-new-drafts" class="secondary">Send as new email</button>
         </div>
       </div>
       <div id="draft-list" class="draft-list"></div>
@@ -113,7 +116,7 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
 
 <script>
   type Candidate = { id: string; to_address: string; subject: string; created_at: string };
-  type Draft = { id: string; source_sent_id: string; recipient: string; subject: string; body: string; status: string; original_subject: string; original_sent_at: string; send_error?: string };
+  type Draft = { id: string; source_sent_id: string; recipient: string; subject: string; body: string; status: string; original_subject: string; original_sent_at: string; thread_verified: boolean; send_error?: string };
   type Data = { candidates: Candidate[]; drafts: Draft[]; candidateCount: number; page: number; totalPages: number; error?: string };
   type Result = { id: string; ok: boolean; error?: string };
   const endpoint = "/api/admin/emails/followups";
@@ -226,6 +229,7 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
             <a href="/admin/emails/thread/sent/${encodeURIComponent(d.source_sent_id)}">View original thread ↗</a>
           </div>
           <div class="draft-meta">Original: ${escape(d.original_subject)} · ${escape(day(d.original_sent_at))}</div>
+          ${!d.thread_verified ? '<div class="draft-meta">Original Message-ID not saved. Approval will try to recover it from Resend. If unavailable, use Approve as new email and Send as new email. This will not include original reply headers.</div>' : ""}
           <div class="draft-grid">
             <label>Subject<input class="draft-subject" maxlength="250" value="${escape(d.subject)}" ${["draft","approved"].includes(d.status) ? "" : "disabled"} /></label>
             <label>Follow-up message<textarea class="draft-body" maxlength="30000" ${["draft","approved"].includes(d.status) ? "" : "disabled"}>${escape(d.body)}</textarea></label>
@@ -247,7 +251,7 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
     if (!subject || !body) throw new Error("Subject and message are required.");
     return { subject, body };
   }
-  async function batchDraftUpdate(action: "save" | "approve"): Promise<void> {
+  async function batchDraftUpdate(action: "save" | "approve" | "approve_new"): Promise<void> {
     if (busy) return;
     const ids = selected(".draft-select");
     if (!ids.length) return report("Select drafts to review first.", true);
@@ -275,7 +279,7 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
     setBusy(false);
     if (!errors.length) await load();
     // Failed edits must stay visible for correction and retry; never discard them on partial failures.
-    report(`${success} draft(s) ${action === "approve" ? "approved" : "saved"}. ${errors.slice(0, 3).join("; ")}${errors.length ? " Unsaved content is preserved; retry or refresh after review." : ""}`, errors.length > 0);
+    report(`${success} draft(s) ${action === "approve_new" ? "approved for new email" : action === "approve" ? "approved" : "saved"}. ${errors.slice(0, 3).join("; ")}${errors.length ? " Unsaved content is preserved; retry or refresh after review." : ""}`, errors.length > 0);
   }
   $("reload")?.addEventListener("click", () => { if (confirmDiscardEdits()) void load(); });
   $('candidate-prev')?.addEventListener('click', () => {
@@ -348,7 +352,12 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
   });
   $("save-drafts")?.addEventListener("click", () => void batchDraftUpdate("save"));
   $("approve-drafts")?.addEventListener("click", () => void batchDraftUpdate("approve"));
-  $("send-drafts")?.addEventListener("click", async () => {
+  $("approve-new-drafts")?.addEventListener("click", () => {
+    if (busy || !selected(".draft-select").length) return report("Select drafts to review first.", true);
+    if (window.confirm("Approve these drafts for new-email follow-up only when the original Message-ID is unavailable? No email will be sent.")) void batchDraftUpdate("approve_new");
+  });
+  async function sendSelectedDrafts(standalone: boolean): Promise<void> {
+    if (busy) return;
     const ids = selected(".draft-select");
     if (!ids.length) return report("Select the approved drafts to send.", true);
     if (ids.length > 15) return report("Send at most 15 approved follow-ups per click.", true);
@@ -368,15 +377,19 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
     if (dirtyDraftIds().some((id) => !ids.includes(id))) return report(
       "Other drafts have unsaved edits. Save them before sending; otherwise a refresh would discard them.", true
     );
-    if (!window.confirm(`Send ${ids.length} approved follow-up email(s) now? This is the final sending authorization.`)) return;
+    if (!window.confirm(standalone
+      ? `Send ${ids.length} approved follow-up email(s) WITHOUT original reply headers? Recipients may see a new conversation. This is the final sending authorization.`
+      : `Send ${ids.length} approved threaded follow-up email(s) now? This is the final sending authorization.`)) return;
     setBusy(true);
     try {
-      const data = await request("send", ids);
+      const data = await request(standalone ? "send_new" : "send", ids);
       const failures = (data.results ?? []).filter((r) => !r.ok);
       setBusy(false);
       await load();
       report(`${ids.length - failures.length} sent. ${failures.length} need review. ${failures.slice(0, 3).map((r) => r.error).join("; ")}`, failures.length > 0);
     } catch (error) { setBusy(false); report(error instanceof Error ? error.message : "Send failed", true); }
-  });
+  }
+  $("send-drafts")?.addEventListener("click", () => void sendSelectedDrafts(false));
+  $("send-new-drafts")?.addEventListener("click", () => void sendSelectedDrafts(true));
   void load();
 </script>

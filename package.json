@@ -35,9 +35,11 @@
   "devDependencies": {
     "@types/pg": "^8.23.1",
     "wrangler": "^4.118.0",
-    "ws": "8.22.0"
+    "ws": "8.23.1"
   },
   "overrides": {
+    "ws": "$ws",
+    "cross-spawn": "7.1.0",
     "miniflare": {
       "undici": "7.30.1"
     }
