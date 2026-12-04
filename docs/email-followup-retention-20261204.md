@@ -13,5 +13,7 @@ The reported admin screen shows 215 eligible conversations and zero drafts creat
 ## Verification
 Focused handler and source tests: 20/20 passed, including missing ID draft creation, original-thread recovery, standalone fallback, transient/permission refusal, reply suppression and duplicate-send prevention. Full suite: 247 passed, 0 failed, 2 skipped (249 total). Production build PASS using a per-command Node.js 22.23.4 runtime, without changing project dependencies. No real customer email was sent.
 
+CI run 47264030693 failed on pre-existing/newly disclosed cross-spawn and ws advisories. Pin cross-spawn 7.1.0 and ws 8.23.1 (including transitive ws) without a breaking Astro/Cloudflare downgrade. Clean npm ci, npm audit --omit=dev (zero vulnerabilities), full suite (247 PASS, 2 skipped), production build and Wrangler dry-run all passed with the revised lockfile.
+
 ## Remaining operational acceptance
 The connected Resend account lists only ozzyl.com, not tahinspare.com. Use the correct Tahin Spare Resend account and authorized read-only diagnostics to quantify missing/expired IDs and verify lookup access. Recover only authentic IDs. Verify both send modes with an owned test inbox before production release per existing October acceptance gate. Do not approve/send customer messages as part of testing. Master pushes trigger production deployment when CI credentials are present; keep the fix separate until live acceptance is verified.
