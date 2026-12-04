@@ -32,11 +32,11 @@ test("follow-ups use real wire Message-ID and respect inbound responses", async 
 
 test("bulk review page separates drafts, approval, and final send authorization", async () => {
   const page = await read("src/pages/admin/emails/followups.astro");
-  assert.match(page, /Create selected drafts/);
-  assert.match(page, /Approve selected/);
-  assert.match(page, /Send selected approved/);
-  assert.match(page, /window\.confirm/);
-  assert.match(page, /unsaved edits/);
+  assert.match(page, /Create drafts/);
+  assert.match(page, /Approve &amp; next/);
+  assert.match(page, /Review &amp; send/);
+  assert.match(page, /sendDialog\.showModal\(\)/);
+  assert.match(page, /Unsaved changes/);
   assert.match(page, /draft-subject/);
   assert.match(page, /draft-body/);
 });
@@ -62,9 +62,12 @@ test("unanswered follow-up queue paginates the full eligible set and preserves b
   assert.match(api, /totalPages:/);
   assert.match(page, /id="candidate-next"/);
   assert.match(page, /id="candidate-prev"/);
-  assert.match(page, /selectedCandidates = new Set<string>\(\)/);
-  assert.match(page, /selectedCandidates\.add\(el\.value\)/);
-  assert.match(page, /selectedCandidates\.delete\(result\.id\)/);
+  assert.match(page, /selected=new Set<string>\(\)/);
+  assert.match(page, /selected\.add\(e\.id\)/);
+  assert.match(page, /selected\.clear\(\)/);
+  const workspace = await read("src/lib/server/followup-workspace.ts");
+  assert.match(workspace, /OFFSET \$3/);
+  assert.match(workspace, /count\(\*\) AS total/);
 });
 
 test("blog admin uses true server-side pagination instead of hiding older posts", async () => {
