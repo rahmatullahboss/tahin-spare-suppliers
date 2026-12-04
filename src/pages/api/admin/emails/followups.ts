@@ -8,7 +8,7 @@ import { appendEmailSignature, getEmailSignatureSettings, renderEmailSignatureHt
 import {
   defaultFollowupBody, defaultFollowupSubject, getEligibleFollowupCandidate,
   listFollowupPage, listSelectedFollowupCandidates, FOLLOWUP_PAGE_SIZE,
-  resolveSourceMessageId, safeMessageId
+  resolveSourceMessageId, safeMessageId, requireUnavailableOriginalThread
 } from "../../../../lib/server/email-followups";
 
 export const prerender = false;
@@ -64,13 +64,16 @@ export const GET: APIRoute = async (context) => {
       listFollowupPage(sql, page),
       sql.query(`SELECT f.id, f.source_sent_id, f.recipient, f.subject, f.body, f.status,
                         f.send_error, f.created_at, f.updated_at, f.approved_at, f.sent_at,
-                        s.subject AS original_subject, s.created_at AS original_sent_at
+                        s.subject AS original_subject, s.created_at AS original_sent_at, s.message_id AS original_message_id
                  FROM email_followup_drafts f JOIN sent_emails s ON s.id = f.source_sent_id
                  WHERE f.status IN ('draft','approved','sending','uncertain')
                  ORDER BY f.created_at DESC LIMIT 200`)
     ]);
     return Response.json({ candidates, candidateCount, page,
-      totalPages: Math.max(1, Math.ceil(candidateCount / FOLLOWUP_PAGE_SIZE)), drafts });
+      totalPages: Math.max(1, Math.ceil(candidateCount / FOLLOWUP_PAGE_SIZE)),
+      drafts: drafts.map(({ original_message_id, ...draft }) => ({
+        ...draft, thread_verified: Boolean(safeMessageId(original_message_id))
+      })) });
   } catch (error) {
     console.error("Follow-up list error:", error);
     return Response.json({ error: "Could not load follow-ups." }, { status: 500 });
@@ -85,7 +88,7 @@ export const PATCH: APIRoute = async (context) => {
     const body = await context.request.json() as RequestBody;
     const id = typeof body.id === "string" ? body.id : "";
     const action = body.action;
-    if (!/^[a-zA-Z0-9-]{1,128}$/.test(id) || !["save", "approve", "cancel"].includes(String(action))) {
+    if (!/^[a-zA-Z0-9-]{1,128}$/.test(id) || !["save", "approve", "approve_new", "cancel"].includes(String(action))) {
       return Response.json({ error: "Invalid draft action." }, { status: 400 });
     }
     const sql = getDb(env);
@@ -110,7 +113,7 @@ export const PATCH: APIRoute = async (context) => {
     if (!subject || subject.length > 250 || !emailBody || emailBody.length > 30000) {
       return Response.json({ error: "Subject (max 250) and body (max 30000) are required." }, { status: 400 });
     }
-    if (action === "approve") {
+    if (action === "approve" || action === "approve_new") {
       const source = await getEligibleFollowupCandidate(sql, String(rows[0].source_sent_id), true);
       if (!source) {
         await sql.query(
@@ -122,7 +125,12 @@ export const PATCH: APIRoute = async (context) => {
       if (normalizeEmailSubject(subject) !== normalizeEmailSubject(source.subject)) {
         return Response.json({ error: "Follow-up subject must stay the same as the original thread." }, { status: 400 });
       }
-      await resolveSourceMessageId(env, source);
+      try {
+        if (action === "approve_new") await requireUnavailableOriginalThread(env, source);
+        else await resolveSourceMessageId(env, source);
+      } catch (error) {
+        return Response.json({ error: error instanceof Error ? error.message : "Original thread verification failed." }, { status: 409 });
+      }
     }
     const result = await sql.query(
       `UPDATE email_followup_drafts
@@ -139,7 +147,7 @@ export const PATCH: APIRoute = async (context) => {
              ELSE approved_at
            END
        WHERE id = $1 AND status IN ('draft','approved') RETURNING id, status`,
-      [id, subject, emailBody, action === "approve" ? "approved" : "draft"]
+      [id, subject, emailBody, action === "approve" || action === "approve_new" ? "approved" : "draft"]
     );
     if (!result.length) return Response.json({ error: "Draft changed. Reload." }, { status: 409 });
     return Response.json({ ok: true, draft: result[0] });
@@ -156,8 +164,8 @@ export const POST: APIRoute = async (context) => {
     await ensureSchema(env);
     const payload = await context.request.json() as RequestBody;
     const action = payload.action;
-    const ids = checkedIds(payload.ids, action === "send" ? maxSendBatch : maxDraftBatch);
-    if (!ids || !["create", "send"].includes(String(action))) {
+    const ids = checkedIds(payload.ids, action === "send" || action === "send_new" ? maxSendBatch : maxDraftBatch);
+    if (!ids || !["create", "send", "send_new"].includes(String(action))) {
       return Response.json({ error: "Select valid items (up to 50 drafts or 15 sends)." }, { status: 400 });
     }
     const sql = getDb(env);
@@ -179,7 +187,9 @@ export const POST: APIRoute = async (context) => {
           try {
             const source = selected ? selected.get(id) : await getEligibleFollowupCandidate(sql, id);
             if (!source) throw new Error("Client already replied, or email is not due.");
-            await resolveSourceMessageId(env, source);
+            // Drafting is local; provider retention and rate limits must not
+            // prevent review. Threaded approval/send require a real Message-ID.
+            // A separate explicit standalone fallback has its own preflight.
             const draftId = crypto.randomUUID();
             const inserted = await sql.query(
               `INSERT INTO email_followup_drafts
@@ -228,9 +238,22 @@ export const POST: APIRoute = async (context) => {
         if (normalizeEmailSubject(claimed.subject) !== normalizeEmailSubject(source.subject)) {
           throw new Error("The approved follow-up subject no longer matches the original thread.");
         }
-        const originalMessageId = safeMessageId(source.message_id) ||
-          await resolveSourceMessageId(env, source);
-        if (!originalMessageId) throw new Error("Cannot find original Message-ID.");
+        const standalone = action === "send_new";
+        let originalMessageId = "";
+        if (standalone) {
+          await requireUnavailableOriginalThread(env, source);
+        } else {
+          originalMessageId = safeMessageId(source.message_id) || await resolveSourceMessageId(env, source);
+          if (!originalMessageId) throw new Error("Cannot find original Message-ID.");
+        }
+        // Recovery may reveal a reply linked only by headers. Recheck eligibility.
+        const freshSource = await getEligibleFollowupCandidate(sql, claimed.source_sent_id, true);
+        if (!freshSource || freshSource.to_address.toLowerCase() !== claimed.recipient.toLowerCase()) {
+          await sql.query("UPDATE email_followup_drafts SET status = 'replied', updated_at = NOW() WHERE id = $1 AND status = 'sending'", [id]);
+          claimed = undefined;
+          throw new Error("Reply detected or source changed. Follow-up skipped.");
+        }
+        if (standalone && safeMessageId(freshSource.message_id)) throw new Error("Original Message-ID is now available. Use the normal threaded follow-up.");
         // After this boundary the provider may have accepted the email even if
         // the request fails. Such errors must be reconciled, never retried.
         providerAttempted = true;
@@ -238,7 +261,7 @@ export const POST: APIRoute = async (context) => {
           to: claimed.recipient,
           subject: claimed.subject,
           html: appendEmailSignature(plainTextEmailToHtml(claimed.body), signature),
-          headers: { "In-Reply-To": originalMessageId, "References": originalMessageId },
+          headers: standalone ? undefined : { "In-Reply-To": originalMessageId, "References": originalMessageId },
           idempotencyKey: `followup/${id}`
         });
         await sql.query(
@@ -253,7 +276,7 @@ export const POST: APIRoute = async (context) => {
            ON CONFLICT (resend_id) WHERE resend_id <> ''
              DO UPDATE SET resend_id = EXCLUDED.resend_id`,
           [result.id, claimed.recipient, "sales@tahinspare.com", claimed.subject,
-            appendEmailSignature(plainTextEmailToHtml(claimed.body), signature), result.resendId, source.id, id]
+            appendEmailSignature(plainTextEmailToHtml(claimed.body), signature), result.resendId, standalone ? "" : source.id, id]
         );
         await sql.query(
           "UPDATE email_followup_drafts SET status = 'sent', sent_at = NOW(), updated_at = NOW(), send_error = '' WHERE id = $1 AND status = 'sending'",

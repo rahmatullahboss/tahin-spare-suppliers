@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 type Row = Record<string, unknown>;
 type SendInput = { to: string; subject: string; html: string; headers?: Record<string, string>; idempotencyKey?: string };
-type TestEnv = { db: FakeDb; authorized: boolean; send: (input: SendInput) => Promise<{ id: string; resendId: string }> };
+type TestEnv = { db: FakeDb; authorized: boolean; lookup?: () => Promise<{ data?: { message_id?: string }; error?: { name: string } }>; send: (input: SendInput) => Promise<{ id: string; resendId: string }> };
 
 const source: Row = {
   id: "source-001",
@@ -51,6 +51,11 @@ class FakeDb {
     if (sql.includes("SELECT id, source_sent_id, status FROM email_followup_drafts")) {
       const d = this.drafts.get(String(values[0]));
       return d ? [d] : [];
+    }
+    if (sql.includes("UPDATE sent_emails SET message_id")) {
+      const s = this.sources.find(item => item.id === values[0]);
+      if (s && !s.message_id) s.message_id = values[1];
+      return [];
     }
     if (sql.includes("INSERT INTO email_followup_drafts")) {
       const [id, sourceSentId, recipient, subject, body] = values;
@@ -114,7 +119,7 @@ async function handlers(): Promise<{
   const fragments: Record<string, string> = {
     api: "export async function requireAdminRequest(){return globalThis.__fuE2E.authorized ? globalThis.__fuE2E : null}",
     db: "export async function ensureSchema(){}; export function getDb(){return globalThis.__fuE2E.db}",
-    "email-service": "export async function sendEmail(_env,input){return globalThis.__fuE2E.send(input)}; export function getResendClient(){return {emails:{get:async()=>({data:{message_id:'<original-001@example.net>'}})}}}",
+    "email-service": "export async function sendEmail(_env,input){return globalThis.__fuE2E.send(input)}; export function getResendClient(){return {emails:{get:async()=>globalThis.__fuE2E.lookup ? globalThis.__fuE2E.lookup() : ({data:{message_id:'<original-001@example.net>'}})}}}",
     "email-content": "export function plainTextEmailToHtml(s){return '<p>'+s.replace(/\\n/g,'<br>')+'</p>'}",
     "email-signature": "export async function getEmailSignatureSettings(){return {}}; export function renderEmailSignatureHtml(){return ''}; export function appendEmailSignature(html){return html}",
   };
@@ -186,6 +191,90 @@ test("functional follow-up: create, edit, approve, unchanged save, explicit send
   const repeat=await json(await route.POST(context("POST",{action:"send",ids:[draftId]})));
   assert.equal((repeat.results as Row[])[0].ok,false);
   assert.equal(inputs(env).length,1);
+});
+
+test("legacy follow-up drafts survive missing Message-ID; only verified thread may send", async () => {
+  const route = await handlers();
+  const env = setup();
+  env.db.sources[0].message_id = "";
+  let lookups = 0;
+  env.lookup = async () => { lookups++; return { error: { name: "not_found" } }; };
+  const created = await json(await route.POST(context("POST", { action: "create", ids: ["source-001"] })));
+  assert.equal((created.results as Row[])[0].ok, true);
+  assert.equal(lookups, 0);
+  const id = [...env.db.drafts.keys()][0];
+  const detail = { action: "approve", id, subject: "Re: Marine engine quotation", body: "Checking back." };
+  const unavailable = await route.PATCH(context("PATCH", detail));
+  assert.equal(unavailable.status, 409);
+  assert.match(String((await json(unavailable)).error), /expired retention/);
+  assert.equal(env.db.drafts.get(id)?.status, "draft");
+  const blocked = await json(await route.POST(context("POST", { action: "send", ids: [id] })));
+  assert.equal((blocked.results as Row[])[0].ok, false);
+  assert.equal(inputs(env).length, 0);
+  env.lookup = async () => ({ data: {} });
+  const missing = await route.PATCH(context("PATCH", detail));
+  assert.equal(missing.status, 409);
+  assert.match(String((await json(missing)).error), /lacks a valid Message-ID/);
+  env.lookup = async () => ({ data: { message_id: "<recovered@example.net>" } });
+  assert.equal((await route.PATCH(context("PATCH", detail))).status, 200);
+  assert.equal(env.db.sources[0].message_id, "<recovered@example.net>");
+  assert.equal(inputs(env).length, 0);
+  const sent = await json(await route.POST(context("POST", { action: "send", ids: [id] })));
+  assert.equal((sent.results as Row[])[0].ok, true);
+  assert.equal(inputs(env)[0].headers?.["In-Reply-To"], "<recovered@example.net>");
+  assert.equal(inputs(env)[0].headers?.References, "<recovered@example.net>");
+});
+
+test("standalone fallback requires explicit approval and send, preserves duplicate and reply guards", async () => {
+  const route = await handlers();
+  const env = setup();
+  env.db.sources[0].message_id = "";
+  env.lookup = async () => ({ error: { name: "not_found" } });
+  await route.POST(context("POST", { action: "create", ids: ["source-001"] }));
+  const id = [...env.db.drafts.keys()][0];
+  const detail = { id, subject: "Marine engine quotation", body: "Checking back." };
+  const send = async (action: string) => (await json(await route.POST(context("POST", { action, ids: [id] })))).results as Row[];
+  assert.equal((await send("send_new"))[0].ok, false);
+  env.lookup = async () => ({ error: { name: "rate_limit_exceeded" } });
+  assert.equal((await route.PATCH(context("PATCH", { ...detail, action: "approve_new" }))).status, 409);
+  env.lookup = async () => ({ error: { name: "restricted_api_key" } });
+  assert.equal((await route.PATCH(context("PATCH", { ...detail, action: "approve_new" }))).status, 409);
+  env.lookup = async () => ({ data: {} });
+  assert.equal((await route.PATCH(context("PATCH", { ...detail, action: "approve_new" }))).status, 200);
+  assert.equal(inputs(env).length, 0);
+  assert.equal((await send("send"))[0].ok, false);
+  env.lookup = async () => ({ error: { name: "rate_limit_exceeded" } });
+  assert.equal((await send("send_new"))[0].ok, false);
+  env.lookup = async () => ({ error: { name: "not_found" } });
+  assert.equal((await send("send_new"))[0].ok, true);
+  assert.equal(inputs(env).length, 1);
+  assert.equal(inputs(env)[0].headers, undefined);
+  assert.equal(env.db.sent[0].parent_id, "");
+  assert.equal(env.db.sent[0].draft_id, id);
+  assert.equal((await send("send_new"))[0].ok, false);
+  assert.equal(inputs(env).length, 1);
+});
+
+test("standalone fallback refuses recoverable original thread or newly received reply", async () => {
+  const route = await handlers();
+  const env = setup();
+  const detail = { subject: "Marine engine quotation", body: "Checking back." };
+  await route.POST(context("POST", { action: "create", ids: ["source-001"] }));
+  const id = [...env.db.drafts.keys()][0];
+  const approve = () => route.PATCH(context("PATCH", { ...detail, id, action: "approve_new" }));
+  assert.equal((await approve()).status, 409);
+  env.db.sources[0].message_id = "";
+  env.lookup = async () => ({ error: { name: "not_found" } });
+  assert.equal((await approve()).status, 200);
+  env.lookup = async () => ({ data: { message_id: "<restored@example.net>" } });
+  const recovered = await json(await route.POST(context("POST", { action: "send_new", ids: [id] })));
+  assert.equal((recovered.results as Row[])[0].ok, false);
+  assert.equal(inputs(env).length, 0);
+  env.db.eligible = false;
+  const replied = await json(await route.POST(context("POST", { action: "send_new", ids: [id] })));
+  assert.equal((replied.results as Row[])[0].ok, false);
+  assert.equal(env.db.drafts.get(id)?.status, "replied");
+  assert.equal(inputs(env).length, 0);
 });
 
 test("functional follow-up: saving an edited approved message revokes approval", async () => {

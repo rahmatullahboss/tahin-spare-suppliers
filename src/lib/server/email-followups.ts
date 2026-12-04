@@ -86,23 +86,47 @@ export async function getEligibleFollowupCandidate(sql: Sql, id: string, ignoreP
   return (rows[0] as unknown as FollowupCandidate | undefined) ?? null;
 }
 
+export class OriginalThreadUnavailable extends Error {}
+
 export async function resolveSourceMessageId(env: RuntimeEnv, source: FollowupCandidate): Promise<string> {
   const saved = safeMessageId(source.message_id);
   if (saved) return saved;
   const result = await getResendClient(env).emails.get(source.resend_id);
   if (result.error || !result.data) {
-    throw new Error("Original email Message-ID is unavailable from Resend.");
+    const reason = result.error?.name;
+    if (reason === "not_found") {
+      throw new OriginalThreadUnavailable("Original email is no longer available from Resend (possibly expired retention). Draft is retained; threaded sending is blocked.");
+    }
+    if (reason === "rate_limit_exceeded") {
+      throw new Error("Resend lookup rate limit reached. Draft is retained; retry approval later.");
+    }
+    if (reason === "restricted_api_key" || reason === "invalid_api_key") {
+      throw new Error("Resend email lookup is not authorized. Check the provider key permissions; draft is retained.");
+    }
+    throw new Error("Original email Message-ID is unavailable from Resend. Draft is retained; threaded sending is blocked.");
   }
   const remote = result.data as unknown as { message_id?: unknown };
   const messageId = safeMessageId(remote.message_id);
   if (!messageId) {
-    throw new Error("Original email lacks a valid Message-ID. Thread-safe follow-up was not created.");
+    throw new OriginalThreadUnavailable("Original email lacks a valid Message-ID. Draft is retained; threaded sending is blocked.");
   }
   const sql = getDb(env);
   await sql.query("UPDATE sent_emails SET message_id = $2 WHERE id = $1 AND message_id = ''", [
     source.id, messageId
   ]);
   return messageId;
+}
+
+/** Explicit standalone fallback is allowed only when the original wire ID is unavailable,
+ * not on transient errors or permission failures. Prefer the original thread whenever possible. */
+export async function requireUnavailableOriginalThread(env: RuntimeEnv, source: FollowupCandidate): Promise<void> {
+  try {
+    await resolveSourceMessageId(env, source);
+  } catch (error) {
+    if (error instanceof OriginalThreadUnavailable) return;
+    throw error;
+  }
+  throw new Error("Original Message-ID is available. Use the normal threaded follow-up instead.");
 }
 
 /** Used after a verified Resend receiving webhook; never sends mail. */
