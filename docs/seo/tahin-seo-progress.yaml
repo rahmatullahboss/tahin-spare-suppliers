@@ -21,7 +21,24 @@ index_recovery_20261205:
     affected_missing_title_description_or_product_schema: 0
     duplicate_title_groups_all_products: 0
     duplicate_description_groups_all_products: 0
-    related_links_rotation: implemented_pending_production_verification
+    related_links_rotation: live_verified
+    post_deploy_low_inbound_affected: 17
+    post_deploy_orphan_affected: 0
+    post_deploy_crawl_failures: 0
+    historical_5xx_causation: unavailable_cloudflare_retention
+  indexnow:
+    runtime_configured: true
+    public_verification_http: 200
+    notification_delivery: pending_real_content_change
+  ark_audit:
+    adapter: implemented_smoke_verified
+    product_urls: 114
+    category_urls_excluded: 16
+    inspected: 8
+    indexed: 2
+    discovered_not_indexed: 5
+    unknown_to_google: 1
+    not_inspected: 106
     focused_linking_tests_passed: 12
   gsc_connection:
     verified: true
@@ -79,11 +96,11 @@ index_recovery_20261205:
     full_skipped: 2
     full_failed: 0
   pending:
-    - historical_5xx_url_and_crawl_timestamp_correlation
+    - historical_5xx_archived_evidence_if_available
     - product_identity_content_and_link_audit
     - actual_google_recrawl_and_indexing
-    - ark_trading_exact_inventory_url_inspection
-    - indexnow_configuration
+    - ark_trading_remaining_106_url_inspections
+    - indexnow_real_content_change_delivery_verification
 status: client_ui_restoration_production_verified_technical_seo_preserved
 branch: master
 workspace: /home/user/dev/tahin-spare-suppliers

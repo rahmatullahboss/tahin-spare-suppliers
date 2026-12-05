@@ -21,12 +21,12 @@ export function classifyInspection(status) {
   return "other_or_unconfirmed";
 }
 
-export async function inspectProducts(client, urls, siteUrl, { limit = 200, concurrency = 2, offset = 0 } = {}) {
+export async function inspectProducts(client, urls, siteUrl, { limit = 200, concurrency = 2, offset = 0, exactCanonicalPaths = false } = {}) {
   if (!Number.isInteger(offset) || offset < 0 || offset >= urls.length || !Number.isInteger(limit) || limit < 1 || limit > 200 || !Number.isInteger(concurrency) || concurrency < 1 || concurrency > 4) {
     throw new Error("Inspection offset must select an existing URL, limit 1–200 and concurrency 1–4");
   }
   // The shared client normalizes trailing slashes. Do not inspect a different canonical URL.
-  if (urls.some(url => new URL(url).pathname.endsWith("/"))) throw new Error("Exact trailing-slash inspection is not supported by the current client");
+  if (!exactCanonicalPaths && urls.some(url => new URL(url).pathname.endsWith("/"))) throw new Error("Exact trailing-slash inspection requires an exact-path adapter");
   let cursor = offset;
   let stopStatus = null;
   const rows = urls.map(url => ({ url, status: "not_inspected" }));
