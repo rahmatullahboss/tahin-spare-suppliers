@@ -3,7 +3,26 @@ initiative: buyer-intent-seo
 started: 2026-08-16
 updated: 2026-12-05
 index_recovery_20261205:
-  status: authorized_inspection_smoke_verified_pending_full_audit
+  status: full_same_day_batch_audit_complete_recovery_in_progress
+  full_audit_20261205:
+    products: 142
+    indexed: 92
+    historical_server_error: 19
+    unknown_to_google: 15
+    discovered_not_indexed: 8
+    crawled_not_indexed: 8
+    inspection_failed: 0
+    method: same_day_successive_offset_batches_not_atomic_snapshot
+    recovery_list: docs/seo/gsc-index-recovery-2026-12-05.csv
+    historical_server_error_crawl_range_utc: '2026-08-04 through 2026-08-28'
+    affected_http_200: 50
+    affected_no_inbound_links: 0
+    affected_one_or_two_referring_sitemap_pages: 22
+    affected_missing_title_description_or_product_schema: 0
+    duplicate_title_groups_all_products: 0
+    duplicate_description_groups_all_products: 0
+    related_links_rotation: implemented_pending_production_verification
+    focused_linking_tests_passed: 12
   gsc_connection:
     verified: true
     credential_reference_documented_in: docs/seo/search-console-mcp-runbook.md
@@ -60,7 +79,6 @@ index_recovery_20261205:
     full_skipped: 2
     full_failed: 0
   pending:
-    - full_authorized_product_inspection
     - historical_5xx_url_and_crawl_timestamp_correlation
     - product_identity_content_and_link_audit
     - actual_google_recrawl_and_indexing
