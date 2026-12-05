@@ -21,16 +21,16 @@ export function classifyInspection(status) {
   return "other_or_unconfirmed";
 }
 
-export async function inspectProducts(client, urls, siteUrl, { limit = 200, concurrency = 2 } = {}) {
-  if (!Number.isInteger(limit) || limit < 1 || limit > 200 || !Number.isInteger(concurrency) || concurrency < 1 || concurrency > 4) {
-    throw new Error("Inspection limit must be 1–200 and concurrency 1–4");
+export async function inspectProducts(client, urls, siteUrl, { limit = 200, concurrency = 2, offset = 0 } = {}) {
+  if (!Number.isInteger(offset) || offset < 0 || offset >= urls.length || !Number.isInteger(limit) || limit < 1 || limit > 200 || !Number.isInteger(concurrency) || concurrency < 1 || concurrency > 4) {
+    throw new Error("Inspection offset must select an existing URL, limit 1–200 and concurrency 1–4");
   }
   // The shared client normalizes trailing slashes. Do not inspect a different canonical URL.
   if (urls.some(url => new URL(url).pathname.endsWith("/"))) throw new Error("Exact trailing-slash inspection is not supported by the current client");
-  let cursor = 0;
+  let cursor = offset;
   let stopStatus = null;
   const rows = urls.map(url => ({ url, status: "not_inspected" }));
-  const count = Math.min(urls.length, limit);
+  const count = Math.min(urls.length, offset + limit);
   async function worker() {
     while (!stopStatus && cursor < count) {
       const index = cursor++;
@@ -49,7 +49,7 @@ export async function inspectProducts(client, urls, siteUrl, { limit = 200, conc
       }
     }
   }
-  await Promise.all(Array.from({ length: Math.min(concurrency, count) }, worker));
+  await Promise.all(Array.from({ length: Math.min(concurrency, count - offset) }, worker));
   return { stopStatus, rows, counts: rows.reduce((acc, row) => {
     acc[row.status] = (acc[row.status] ?? 0) + 1;
     return acc;
@@ -59,19 +59,19 @@ export async function inspectProducts(client, urls, siteUrl, { limit = 200, conc
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes("--help")) {
-    console.log("Usage: npm run seo:index-status -- --sitemap URL --output FILE [--limit 200] [--concurrency 2]. Uses existing GSC_SITE_URL, GSC_ALLOWED_ORIGIN and GSC_TOKEN_FILE configuration.");
+    console.log("Usage: npm run seo:index-status -- --sitemap URL --output FILE [--limit 200] [--offset 0] [--concurrency 2]. Uses existing GSC_SITE_URL, GSC_ALLOWED_ORIGIN and GSC_TOKEN_FILE configuration.");
     return;
   }
   const options = {};
   for (let i = 0; i < args.length; i += 2) {
-    if (!["--sitemap","--output","--limit","--concurrency"].includes(args[i]) || !args[i+1] || args[i+1].startsWith("--")) throw new Error("Invalid arguments; use --help");
+    if (!["--sitemap","--output","--limit","--offset","--concurrency"].includes(args[i]) || !args[i+1] || args[i+1].startsWith("--")) throw new Error("Invalid arguments; use --help");
     options[args[i]] = args[i+1];
   }
   const siteUrl = process.env.GSC_SITE_URL || DEFAULT_SITE_URL;
   const origin = new URL(process.env.GSC_ALLOWED_ORIGIN || DEFAULT_ALLOWED_ORIGIN).origin;
   const sitemap = new URL(options["--sitemap"] || origin + "/sitemap.xml");
   if (sitemap.origin !== origin || sitemap.protocol !== "https:") throw new Error("Sitemap must be on the configured HTTPS origin");
-  const client = createSearchConsoleClient();
+  const client = createSearchConsoleClient(process.env, (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000) }));
   const sites = await client.listSites();
   if (!(sites.siteEntry ?? []).some(site => site.siteUrl === siteUrl && ["siteOwner","siteFullUser","siteRestrictedUser"].includes(site.permissionLevel))) throw new Error("Configured property is not accessible");
   const response = await fetch(sitemap, { redirect: "error", signal: AbortSignal.timeout(15000) });
@@ -80,7 +80,7 @@ async function main() {
   if (/<sitemapindex\b/i.test(xml)) throw new Error("Specify the direct product-containing sitemap, not the sitemap index");
   const urls = productUrls(xml, origin);
   if (!urls.length) throw new Error("No product URLs found; check sitemap and origin");
-  const results = await inspectProducts(client, urls, siteUrl, { limit: Number(options["--limit"] || 200), concurrency: Number(options["--concurrency"] || 2) });
+  const results = await inspectProducts(client, urls, siteUrl, { limit: Number(options["--limit"] || 200), offset: Number(options["--offset"] || 0), concurrency: Number(options["--concurrency"] || 2) });
   const report = { generatedAt: new Date().toISOString(), siteUrl, sitemap: sitemap.href, total: urls.length, source: "Google URL Inspection API (last indexed crawl, not live fetch)", ...results };
   const json = JSON.stringify(report, null, 2) + "\n";
   if (options["--output"]) await writeFile(options["--output"], json, { mode: 0o600 });

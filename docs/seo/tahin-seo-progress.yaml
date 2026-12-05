@@ -13,6 +13,23 @@ index_recovery_20261205:
     smoke_indexed: 1
     smoke_unknown: 1
     smoke_not_inspected: 140
+    latest_batch_inspected: 8
+    latest_batch_indexed: 2
+    latest_batch_unknown: 5
+    latest_batch_discovered_not_indexed: 1
+    latest_batch_not_inspected: 134
+    full_audit_timeout_seconds: 180
+    offset_pagination_implemented: true
+    api_timeout_seconds: 20
+    sitemap_failure_response_fixed: true
+    latest_tests_passed: 252
+    latest_tests_skipped: 2
+    latest_tests_failed: 0
+    build_status: blocked_local_node_version_22_23_2
+    performance_period: '2026-11-06 through 2026-12-03'
+    performance_product_rows: 63
+    impressions: 732
+    clicks: 26
   branch: task/seo-index-recovery-20261205
   owner_reported_gsc_baseline:
     products: 142

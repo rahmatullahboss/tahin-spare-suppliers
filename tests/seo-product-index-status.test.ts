@@ -30,3 +30,14 @@ test("stops on authorization or quota rejection and preserves uninspected URLs",
   assert.equal(result.stopStatus, 429);
   assert.deepEqual(result.counts, { indexed: 1, inspection_failed: 1, not_inspected: 1 });
 });
+
+test("offset selects the intended inspection window without classifying skipped URLs", async () => {
+  const urls = ["a","b","c","d"].map(slug => "https://example.com/products/" + slug);
+  const seen: string[] = [];
+  const result = await inspectProducts({ async inspectUrl(url: string) {
+    seen.push(url);
+    return { inspectionResult: { indexStatusResult: { verdict: "PASS" } } };
+  } }, urls, "sc-domain:example.com", { offset: 1, limit: 2, concurrency: 1 });
+  assert.deepEqual(seen, urls.slice(1,3));
+  assert.deepEqual(result.counts, { not_inspected: 2, indexed: 2 });
+});

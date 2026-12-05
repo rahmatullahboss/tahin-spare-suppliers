@@ -60,6 +60,8 @@ test("sitemap batches database collections into one Neon transaction", async () 
   assert.match(sitemapRoute, /getSitemapSnapshot\(env\)/);
   assert.doesNotMatch(sitemapRoute, /Promise\.allSettled/);
   assert.doesNotMatch(sitemapRoute, /listAllContent/);
+  assert.match(sitemapRoute, /catch\s*\{[\s\S]*?return new Response\("Sitemap temporarily unavailable",\s*\{[\s\S]*?status: 503,[\s\S]*?"Cache-Control": "no-store",[\s\S]*?"Retry-After": "60"/);
+  assert.doesNotMatch(sitemapRoute, /snapshot = \{ products: \[\]/);
   assert.match(db, /sql\.transaction\(statements\.map/);
 });
 

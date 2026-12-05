@@ -47,7 +47,7 @@ If the browser is on another machine, use a secure loopback tunnel to the server
 
 Set the environment variable `GSC_TOKEN_FILE` to the existing protected file at `/home/user/.config/tahin-spare-search-console/token.json`. This path is a reference only; never print or commit the file contents.
 
-With that environment variable loaded, run `npm run seo:index-status` from the revision containing the batch command. For a bounded smoke test, append `-- --limit 2`. A partial report intentionally exits 1 when URLs remain uninspected; check counts instead of interpreting that exit as an OAuth failure. The full command inspects up to 200 product URLs by default.
+With that environment variable loaded, run `npm run seo:index-status` from the revision containing the batch command. For a bounded smoke test, append `-- --limit 2`. A partial report intentionally exits 1 when URLs remain uninspected; check counts instead of interpreting that exit as an OAuth failure. The full command inspects up to 200 product URLs by default. If the execution environment times out, use `-- --offset 0 --limit 8 --concurrency 4 --output /secure/path/batch-0.json`, then repeat with offsets 8, 16 and so on. Each report retains the full sitemap URL set and explicit not_inspected status. Match by URL (not row number) when combining reports; verify sitemap stability between batches. API HTTP requests have a 20-second timeout.
 
 Verified on 2026-12-05: the connection listed `sc-domain:tahinspare.com`, `sc-domain:arktrading.co.jp`, and `https://www.arktrading.co.jp/` with siteOwner permission. A two-URL live inspection returned one indexed and one unknown-to-Google product; 140 were deliberately not inspected. This verifies API connectivity, not a new full indexing baseline.
 
