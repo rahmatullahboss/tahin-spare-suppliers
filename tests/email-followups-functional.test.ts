@@ -60,7 +60,7 @@ class FakeDb {
     if (sql.includes("INSERT INTO email_followup_drafts")) {
       const [id, sourceSentId, recipient, subject, body] = values;
       if ([...this.drafts.values()].some((d) => d.source_sent_id === sourceSentId && ["draft","approved","sending","uncertain"].includes(String(d.status)))) return [];
-      const d = { id, source_sent_id:sourceSentId, recipient, subject, body, status: "draft", resend_id: "" };
+      const d = { id, source_sent_id:sourceSentId, recipient, subject, body, status: "draft", resend_id: "", delivery_mode: "unreviewed" };
       this.drafts.set(String(id), d);
       return [d];
     }
@@ -70,11 +70,17 @@ class FakeDb {
       const changed = d.subject !== values[1] || d.body !== values[2];
       d.subject = values[1]; d.body = values[2];
       d.status = values[3] === "approved" ? "approved" : changed ? "draft" : d.status;
+      d.delivery_mode = values[3] === "approved" ? values[4] : changed ? "unreviewed" : d.delivery_mode;
       return [{ id:d.id, status:d.status }];
+    }
+    if (sql.includes("SET send_error = $2")) {
+      const d = this.drafts.get(String(values[0]));
+      if (d && ["draft","approved"].includes(String(d.status))) d.send_error = values[1];
+      return [];
     }
     if (sql.includes("SET status = 'sending'")) {
       const d = this.drafts.get(String(values[0]));
-      if (!d || d.status !== "approved") return [];
+      if (!d || d.status !== "approved" || d.delivery_mode !== values[1]) return [];
       d.status = "sending";
       return [{ ...d }];
     }
@@ -162,6 +168,45 @@ function inputs(env:TestEnv):SendInput[] {
   return (env as TestEnv & {sentInputs:SendInput[]}).sentInputs;
 }
 
+test("workspace list uses server-side filtering, global counts and bounded pages without returning raw wire IDs", async () => {
+  const route = await handlers();
+  const env = setup();
+  const queries: {sql:string;params:unknown[]}[] = [];
+  const original = env.db.query.bind(env.db);
+  env.db.query = async (sql, params = []) => {
+    if (sql.includes("WITH filtered AS MATERIALIZED")) {
+      queries.push({sql,params});
+      return [{id:"fixture",recipient:"qa@example.invalid",status:"draft",original_message_id:"<wire@example.invalid>",total:136}];
+    }
+    if (sql.includes("AS issues") && sql.includes("AS drafts")) {
+      queries.push({sql,params});
+      return [{due:12,drafts:136,approved:2,sent:4,issues:3}];
+    }
+    return original(sql,params);
+  };
+  const ctx = context("GET");
+  ctx.url = new URL("https://fixture.test/api/admin/emails/followups?tab=drafts&page=3&q=quotation&sort=newest");
+  const res = await route.GET(ctx);
+  assert.equal(res.status,200);
+  assert.equal(res.headers.get("Cache-Control"),"private, no-store");
+  const result = await json(res);
+  assert.equal(result.total,136);
+  assert.equal(result.totalPages,6);
+  assert.equal(result.page,3);
+  assert.equal((result.counts as Row).due,12);
+  assert.equal((result.rows as Row[])[0].thread_verified,true);
+  assert.equal("original_message_id" in (result.rows as Row[])[0],false);
+  assert.deepEqual(queries[0].params,["quotation",7,50]);
+  assert.match(queries[0].sql,/LIMIT 25 OFFSET \$3/);
+  assert.match(queries[0].sql,/f\.status='draft'/);
+  assert.match(queries[0].sql,/ORDER BY sort_at DESC, id DESC/);
+  for (const tab of ["due","approved","sent","issues"]) {
+    ctx.url = new URL("https://fixture.test/api/admin/emails/followups?tab="+tab+"&days=30");
+    const result = await route.GET(ctx);
+    assert.equal(result.status,200);
+  }
+});
+
 test("functional follow-up: create, edit, approve, unchanged save, explicit send, retry blocked", async () => {
   const route = await handlers();
   const env = setup();
@@ -242,7 +287,9 @@ test("standalone fallback requires explicit approval and send, preserves duplica
   env.lookup = async () => ({ data: {} });
   assert.equal((await route.PATCH(context("PATCH", { ...detail, action: "approve_new" }))).status, 200);
   assert.equal(inputs(env).length, 0);
+  assert.equal(env.db.drafts.get(id)?.delivery_mode, "new");
   assert.equal((await send("send"))[0].ok, false);
+  assert.equal(inputs(env).length, 0);
   env.lookup = async () => ({ error: { name: "rate_limit_exceeded" } });
   assert.equal((await send("send_new"))[0].ok, false);
   env.lookup = async () => ({ error: { name: "not_found" } });
@@ -395,13 +442,13 @@ test("follow-up UI keeps reviewed selections, blocks silent loss of unsaved draf
   const page = await (await import("node:fs/promises")).readFile(
     new URL("../src/pages/admin/emails/followups.astro",import.meta.url),"utf8"
   );
-  assert.match(page,/const selectedDrafts = new Set<string>\(\)/);
-  assert.match(page,/renderDraftSelection\(\)/);
-  assert.match(page,/const validDraftIds = new Set/);
-  assert.match(page,/dirtyDraftIds\(\)/);
-  assert.match(page,/Failed edits must stay visible/);
-  assert.match(page,/confirmDiscardEdits\(\)/);
-  assert.match(page,/select-approved-drafts/);
+  assert.match(page,/selected=new Set<string>\(\)/);
+  assert.match(page,/renderSelection\(\)/);
+  assert.match(page,/if\(dirty&&!await saveActive\(\)\)return/);
+  assert.match(page,/if\(saving\)return/);
+  assert.match(page,/review\.showModal\(\)/);
+  assert.match(page,/Approve &amp; next/);
+  assert.match(page,/send-confirm/);
 });
 
 test("functional follow-up: unauthenticated requests cannot read or send", async () => {

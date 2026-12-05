@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { readFollowupWorkspace, readFollowupPreview } from "../../../../lib/server/followup-workspace";
 import { requireAdminRequest } from "../../../../lib/server/api";
 import { ensureSchema, getDb } from "../../../../lib/server/db";
 import { sendEmail } from "../../../../lib/server/email-service";
@@ -29,6 +30,7 @@ type Draft = {
   body: string;
   status: string;
   resend_id: string;
+  delivery_mode: string;
 };
 
 const maxDraftBatch = 50;
@@ -46,6 +48,11 @@ export const GET: APIRoute = async (context) => {
   try {
     await ensureSchema(env);
     const sql = getDb(env);
+    const preview = context.url.searchParams.get("preview");
+    if (preview !== null) {
+      if (!/^[a-zA-Z0-9-]{1,128}$/.test(preview)) return Response.json({ error: "Invalid source." }, { status: 400 });
+      return Response.json(await readFollowupPreview(sql, preview), { headers: { "Cache-Control": "private, no-store" } });
+    }
     // A crashed request must not leave a draft in "sending" indefinitely.
     // It is NOT safe to retry automatically: the provider may have accepted it.
     await sql.query(
@@ -57,6 +64,7 @@ export const GET: APIRoute = async (context) => {
        WHERE status = 'sending'
          AND updated_at < NOW() - INTERVAL '15 minutes'`
     );
+    if (context.url.searchParams.has("tab")) return Response.json(await readFollowupWorkspace(sql, context.url.searchParams), { headers: { "Cache-Control": "private, no-store" } });
     const requestedPage = Number(context.url.searchParams.get('page') ?? '1');
     const page = Number.isSafeInteger(requestedPage) && requestedPage >= 1
       ? Math.min(requestedPage, 10000) : 1;
@@ -129,7 +137,9 @@ export const PATCH: APIRoute = async (context) => {
         if (action === "approve_new") await requireUnavailableOriginalThread(env, source);
         else await resolveSourceMessageId(env, source);
       } catch (error) {
-        return Response.json({ error: error instanceof Error ? error.message : "Original thread verification failed." }, { status: 409 });
+        const message = error instanceof Error ? error.message : "Original thread verification failed.";
+        await sql.query("UPDATE email_followup_drafts SET send_error = $2, updated_at = NOW() WHERE id = $1 AND status IN ('draft','approved')", [id, message.slice(0,1000)]);
+        return Response.json({ error: message }, { status: 409 });
       }
     }
     const result = await sql.query(
@@ -140,6 +150,10 @@ export const PATCH: APIRoute = async (context) => {
              WHEN subject IS DISTINCT FROM $2 OR body IS DISTINCT FROM $3 THEN 'draft'
              ELSE status
            END,
+           delivery_mode = CASE WHEN $4 = 'approved' THEN $5
+             WHEN subject IS DISTINCT FROM $2 OR body IS DISTINCT FROM $3 THEN 'unreviewed'
+             ELSE delivery_mode END,
+           send_error = '',
            updated_at = NOW(),
            approved_at = CASE
              WHEN $4 = 'approved' THEN NOW()
@@ -147,7 +161,7 @@ export const PATCH: APIRoute = async (context) => {
              ELSE approved_at
            END
        WHERE id = $1 AND status IN ('draft','approved') RETURNING id, status`,
-      [id, subject, emailBody, action === "approve" || action === "approve_new" ? "approved" : "draft"]
+      [id, subject, emailBody, action === "approve" || action === "approve_new" ? "approved" : "draft", action === "approve_new" ? "new" : "reply"]
     );
     if (!result.length) return Response.json({ error: "Draft changed. Reload." }, { status: 409 });
     return Response.json({ ok: true, draft: result[0] });
@@ -220,12 +234,12 @@ export const POST: APIRoute = async (context) => {
         const rows = await sql.query(
           `UPDATE email_followup_drafts
              SET status = 'sending', updated_at = NOW()
-           WHERE id = $1 AND status = 'approved'
-           RETURNING id, source_sent_id, recipient, subject, body, status, resend_id`,
-          [id]
+           WHERE id = $1 AND status = 'approved' AND delivery_mode = $2
+           RETURNING id, source_sent_id, recipient, subject, body, status, resend_id, delivery_mode`,
+          [id, action === "send_new" ? "new" : "reply"]
         );
         claimed = rows[0] as unknown as Draft | undefined;
-        if (!claimed) throw new Error("Only approved drafts may be sent.");
+        if (!claimed) throw new Error("Only drafts approved for the selected delivery method may be sent.");
         const source = await getEligibleFollowupCandidate(sql, claimed.source_sent_id, true);
         if (!source || source.to_address.toLowerCase() !== claimed.recipient.toLowerCase()) {
           await sql.query(

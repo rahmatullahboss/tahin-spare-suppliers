@@ -2,394 +2,276 @@
 import AdminLayout from "../../../layouts/AdminLayout.astro";
 import { getRuntimeEnv } from "../../../lib/server/env";
 import { isAuthenticated } from "../../../lib/server/session";
-
 const env = getRuntimeEnv(Astro.locals);
-if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) {
-  return Astro.redirect("/admin/login");
-}
+if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) return Astro.redirect("/admin/login");
 ---
-
-<AdminLayout title="Bulk Follow-ups" active="emails">
-  <main class="followups-shell">
-    <div class="followups-top">
-      <div>
-        <a class="back-link" href="/admin/emails">← Back to mailbox</a>
-        <h1>Client follow-ups</h1>
-        <p>Find emails unanswered for 7 days, draft together, review each message, then explicitly approve and send.</p>
-      </div>
-      <button type="button" id="reload" class="secondary">Refresh replies</button>
+<AdminLayout title="Client Follow-ups" active="emails">
+  <section class="fu">
+    <header class="fu-head">
+      <div><a href="/admin/emails" class="back">← Mailbox</a><h1>Client follow-ups</h1><p>Review unanswered conversations and send approved follow-ups.</p></div>
+      <button id="reload" class="btn" type="button">Refresh</button>
+    </header>
+    <nav class="tabs" aria-label="Follow-up status">
+      {["Due","Drafts","Approved","Sent","Issues"].map(label => <button type="button" data-tab={label.toLowerCase()} aria-pressed={label === "Due"}>{label} <span data-count={label.toLowerCase()}>—</span></button>)}
+    </nav>
+    <div class="toolbar">
+      <input type="search" id="search" aria-label="Search client or subject" placeholder="Search client or subject…" />
+      <select id="days" aria-label="Days without reply"><option value="7">7+ days</option><option value="15">15+ days</option><option value="30">30+ days</option></select>
+      <select id="sort" aria-label="Sort conversations"><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select>
     </div>
-    <div class="safety-note">
-      <strong>No automatic sending.</strong> Creating or approving a draft never sends mail. Only the separate
-      “Send selected approved” action sends. Drafts can be reviewed even when the original Message-ID is missing.
-      Normal replies require a verified Message-ID. If the original ID is unavailable, explicitly approve and send as a new email instead (without reply headers).
-    </div>
-    <p id="followups-status" role="status" aria-live="polite"></p>
-
-    <section class="followups-panel">
-      <div class="panel-header">
-        <div><h2>Unanswered for 7+ days</h2><p id="candidate-summary">Checking replies…</p></div>
-        <div class="actions">
-          <label class="select-all"><input type="checkbox" id="select-all-candidates" /> Select all shown</label>
-          <button type="button" id="create-drafts" class="primary">Create selected drafts</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Select</th><th scope="col">Client</th><th scope="col">Original subject</th><th scope="col">Last email</th></tr></thead>
-          <tbody id="candidate-rows"><tr><td colspan="4">Loading…</td></tr></tbody>
-        </table>
-      </div>
-      <nav class="candidate-pagination" aria-label="Unanswered client pages">
-        <button type="button" id="candidate-prev" class="secondary">← Previous</button>
-        <span id="candidate-page-info">Page 1</span>
-        <button type="button" id="candidate-next" class="secondary">Next →</button>
-        <span id="candidate-selected-count" aria-live="polite">0 selected (max 50 per batch)</span>
-      </nav>
+    <div id="followups-status" role="status" aria-live="polite"></div>
+    <section class="inbox" aria-label="Conversations">
+      <div class="list-head"><label class="select-label"><input id="select-all" type="checkbox"/> <span id="selection">Select page</span></label><span id="summary"></span></div>
+      <div id="rows" aria-live="polite"><p class="empty">Loading conversations…</p></div>
+      <div class="pagination"><button id="candidate-prev" class="btn" type="button">Previous</button><span id="page-info">Page 1</span><button id="candidate-next" class="btn" type="button">Next</button></div>
     </section>
-
-    <section class="followups-panel">
-      <div class="panel-header">
-        <div><h2>Review all follow-up drafts</h2><p id="draft-summary">Loading drafts…</p></div>
-        <div class="actions">
-          <label class="select-all"><input type="checkbox" id="select-all-drafts" /> Select editable drafts</label>
-          <button type="button" id="select-approved-drafts" class="secondary">Select approved (up to 15)</button>
-          <button type="button" id="save-drafts" class="secondary">Save edits</button>
-          <button type="button" id="approve-drafts" class="secondary">Approve selected</button>
-          <button type="button" id="send-drafts" class="primary">Send selected approved</button>
-          <button type="button" id="approve-new-drafts" class="secondary">Approve as new email</button>
-          <button type="button" id="send-new-drafts" class="secondary">Send as new email</button>
+    <div class="bulk-bar" id="bulk" hidden><span id="bulk-count"></span><button type="button" class="btn" id="bulk-edit" hidden>Edit message</button><button type="button" class="btn primary" id="bulk-action"></button><button type="button" class="btn" id="clear-selection">Clear</button></div>
+    <p class="note">No automatic sending. Review and approve first; sending always requires explicit confirmation.</p>
+    <dialog id="review" class="review" aria-labelledby="review-title">
+      <div class="review-shell">
+        <header class="review-head"><h2 id="review-title">Review follow-up</h2><button class="btn" id="close-review" type="button" aria-label="Close review">Close</button></header>
+        <div class="review-content">
+          <p id="recipient" class="recipient"></p><p id="original-date" class="muted"></p>
+          <details id="conversation-preview"><summary>Original conversation</summary><p id="original-subject"></p><p id="original-preview" class="preview"></p><div id="recent-messages" aria-live="polite"></div><a id="thread-link" target="_blank" rel="noopener">Open complete thread ↗</a></details>
+          <div id="review-fields">
+            <label for="draft-subject">Subject</label><input id="draft-subject" class="draft-subject" maxlength="250"/>
+            <label for="template">Message template</label><select id="template"><option value="">Choose a template…</option><option value="standard">Friendly reminder</option><option value="quotation">Quotation follow-up</option><option value="availability">Availability check</option></select>
+            <label for="draft-body">Message</label><textarea id="draft-body" class="draft-body" maxlength="30000" rows="8"></textarea>
+            <fieldset id="delivery"><legend>Delivery method</legend><label><input type="radio" name="mode" value="reply" checked/> Reply to original email</label><label><input type="radio" name="mode" value="new"/> New email (only if original thread is unavailable)</label><p id="thread-hint" class="muted"></p></fieldset>
+          </div>
+          <p id="review-status" role="status" aria-live="polite"></p>
+          <p id="review-error" class="issue" hidden></p>
         </div>
+        <footer class="review-actions"><button id="cancel-draft" type="button" class="btn">Cancel draft</button><button id="save-draft" type="button" class="btn">Save draft</button><button id="approve-draft" type="button" class="btn primary">Approve &amp; next</button></footer>
       </div>
-      <div id="draft-list" class="draft-list"></div>
-      <p class="helper">Review the subject and message of each client. Edit any message before approving. For safety, an edited approved draft returns to Draft until approved again. At most 15 approved follow-ups can be sent per click.</p>
-    </section>
-  </main>
+    </dialog>
+    <dialog id="confirm-send" class="confirm" aria-labelledby="send-title"><h2 id="send-title">Review &amp; send</h2><p id="send-summary"></p><div id="send-recipients" class="send-list"></div><p class="note">Each recipient receives a separate email. Uncertain delivery is never retried automatically.</p><div class="confirm-actions"><button id="send-cancel" class="btn" type="button">Cancel</button><button id="send-confirm" class="btn primary" type="button">Send now</button></div></dialog>
+    <dialog id="bulk-message" class="confirm" aria-labelledby="bulk-title"><h2 id="bulk-title">Edit selected messages</h2><p>Replace the message body of selected drafts. Subjects remain unchanged; edited approvals are revoked.</p><textarea id="bulk-body" rows="6" aria-label="New follow-up message" maxlength="30000"></textarea><div class="confirm-actions"><button id="bulk-cancel" class="btn" type="button">Cancel</button><button id="bulk-save" class="btn primary" type="button">Apply to selected</button></div></dialog>
+  </section>
 </AdminLayout>
-
 <style>
-  .followups-shell { max-width: 1200px; margin: 0 auto; padding-bottom: 40px; color: #243047; }
-  .followups-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
-  .followups-top h1 { font-size: clamp(26px, 4vw, 36px); margin: 12px 0 6px; letter-spacing: -.04em; }
-  .followups-top p { margin: 0; color: #617088; line-height: 1.5; max-width: 690px; }
-  .back-link { text-decoration: none; color: #176695; font-weight: 700; }
-  .safety-note { padding: 14px 18px; border: 1px solid #b9d1ed; background: #f0f7ff; border-radius: 12px; line-height: 1.6; }
-  #followups-status { margin: 16px 0; min-height: 20px; font-weight: 600; white-space: pre-line; }
-  .followups-panel { background: #fff; border: 1px solid #dde4ee; border-radius: 16px; padding: 18px; margin: 18px 0; box-shadow: 0 7px 24px #253d5710; }
-  .panel-header { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 15px; flex-wrap: wrap; }
-  .panel-header h2 { margin: 0 0 4px; font-size: 20px; }
-  .panel-header p { margin: 0; color: #68758b; }
-  .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .select-all { display: flex; gap: 7px; align-items: center; font-size: 14px; }
-  .primary, .secondary { min-height: 42px; border-radius: 9px; padding: 9px 14px; font-weight: 700; cursor: pointer; border: 1px solid #b9c5d5; }
-  .primary { background: #166098; color: white; border-color: #166098; }
-  .secondary { background: #fff; color: #214760; }
-  button:disabled { opacity: .5; cursor: wait; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; min-width: 500px; }
-  th { text-align: left; background: #f6f8fb; color: #5d6b81; }
-  td, th { border-bottom: 1px solid #e5e9f0; padding: 12px; vertical-align: middle; font-size: 14px; }
-  .draft-list { display: grid; gap: 14px; }
-  .draft-card { border: 1px solid #dce4ed; border-radius: 12px; padding: 15px; display: grid; gap: 12px; }
-  .draft-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .draft-person { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .draft-person a { color: #11649a; overflow-wrap: anywhere; }
-  .draft-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 13px; }
-  .draft-grid label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: #475569; }
-  .draft-grid input, .draft-grid textarea { display: block; width: 100%; min-height: 42px; border: 1px solid #bfcbd8; border-radius: 8px; padding: 10px; background: #fff; font: 14px/1.5 inherit; color: #233044; }
-  .draft-grid textarea { min-height: 135px; resize: vertical; font-family: inherit; }
-  .draft-meta { color: #63718a; font-size: 12px; }
-  .status { border-radius: 40px; background: #eef3f7; padding: 5px 10px; font-weight: 700; font-size: 12px; }
-  .status.approved { color: #046b45; background: #e6f5ee; }
-  .status.uncertain { color: #9d4700; background: #fff1dd; }
-  .helper { font-size: 13px; color: #63718a; margin: 12px 0 0; }
-  .candidate-pagination { display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#63718a; }
-  #candidate-selected-count { margin-left:auto;font-weight:700; }
-  @media (max-width: 780px) {
-    .followups-top { align-items: flex-start; flex-direction: column; }
-    .draft-grid { grid-template-columns: 1fr; }
-    .actions { width: 100%; }
-    .actions button { flex: 1 1 auto; }
-    .followups-panel { padding: 12px; }
-  }
+.fu{max-width:1180px;margin:0 auto;padding-bottom:24px;color:#243047;min-width:0}
+.fu *{box-sizing:border-box}
+.fu [hidden]{display:none!important}
+.fu-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.fu-head h1{font-size:clamp(24px,3vw,32px);margin:7px 0 4px;line-height:1.2;letter-spacing:-.025em}
+.fu-head p,.note,.muted{color:#64748b;font-size:13px;line-height:1.5;margin:0}
+.back,.fu a{color:#176695;text-decoration:none;font-weight:600}
+.tabs{display:flex;gap:3px;flex-wrap:wrap;border-bottom:1px solid #dde4ee;margin-bottom:14px}
+.tabs button{border:0;background:none;padding:12px 13px;border-bottom:3px solid transparent;color:#526175;font:inherit;font-size:14px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:#166098;font-weight:700;border-color:#166098}
+.tabs span{font-size:12px;margin-left:3px;color:inherit}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.fu input:not([type=checkbox]):not([type=radio]),.fu select,.fu textarea{min-width:0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:10px 12px;font:inherit;font-size:14px;color:inherit;min-height:44px}
+.toolbar input{flex:1 1 220px}.toolbar select{flex:0 1 auto}
+.btn{min-height:44px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#24435c;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:normal}
+.btn.primary{background:#166098;border-color:#166098;color:white}.btn:disabled{opacity:.55;cursor:not-allowed}
+.fu :focus-visible{outline:2px solid #166098;outline-offset:2px}
+.inbox{border:1px solid #dde4ee;border-radius:12px;background:#fff;overflow:hidden}
+.list-head,.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;color:#64748b;font-size:13px}
+.list-head{background:#f8fafc;border-bottom:1px solid #e2e8f0}.select-label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+#rows :global(.entry){display:flex;gap:8px;align-items:center;border-bottom:1px solid #edf1f5;padding:5px 12px;min-width:0}
+#rows :global(.entry.selected){background:#eff6ff}
+#rows :global(input[type=checkbox]){width:18px;height:18px;accent-color:#166098}
+#rows :global(.check-cell){display:grid;place-items:center;width:44px;height:44px;flex:none}
+.fu input[type=checkbox],.fu input[type=radio]{width:18px;height:18px;accent-color:#166098}
+#rows :global(.open-row){border:0;background:none;text-align:left;min-width:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:9px 0;cursor:pointer;color:inherit;font:inherit}
+#rows :global(.client),#rows :global(.subject){overflow-wrap:anywhere;min-width:0}
+#rows :global(.client){font-size:14px;font-weight:650}
+#rows :global(.subject){font-size:13px;color:#526175}
+#rows :global(.meta){font-size:12px;color:#64748b;text-align:right}
+#rows :global(.issue-text){color:#9a4511;font-size:12px;grid-column:1/-1;overflow-wrap:anywhere}
+#rows :global(.empty){padding:32px 16px;text-align:center;color:#64748b}
+.pagination{justify-content:center}.bulk-bar{position:sticky;bottom:8px;background:#fff;box-shadow:0 3px 20px #253d5720;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;z-index:2}
+#bulk-count{flex:1;font-weight:600;font-size:14px}.note{margin-top:12px}
+#followups-status:not(:empty){padding:8px 2px;font-size:13px;overflow-wrap:anywhere;color:#166098}
+#followups-status.error,#review-status.error{color:#a33220}
+.review,.confirm{border:0;border-radius:14px;background:#fff;color:#243047;box-shadow:0 12px 48px #0003}
+.review{width:min(560px,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border-radius:12px 0 0 12px}
+.review::backdrop,.confirm::backdrop{background:#0f172a66}
+.review-shell{height:100%;display:flex;flex-direction:column}
+.review-head,.review-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px;border-bottom:1px solid #e2e8f0}
+.review-head h2,.confirm h2{font-size:19px;margin:0}.review-content{padding:16px;overflow:auto;flex:1;min-height:0}
+.recipient{font-weight:700;overflow-wrap:anywhere;margin:0 0 4px}
+.review details{padding:12px;background:#f8fafc;border-radius:8px;margin:14px 0;font-size:13px}.review summary{cursor:pointer;font-weight:600}.preview{white-space:pre-wrap;overflow-wrap:anywhere}
+#recent-messages :global(.preview-item){padding:10px 0;border-top:1px solid #e2e8f0}
+#recent-messages :global(p){margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#review-fields{display:grid;gap:8px}#review-fields label{font-size:13px;font-weight:600}#review-fields textarea{resize:vertical;min-height:130px}
+#delivery{border:1px solid #dbe3ed;border-radius:8px;padding:12px;min-width:0}#delivery legend{font-size:13px;font-weight:600}#delivery label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}
+.review-actions{border-top:1px solid #e2e8f0;border-bottom:0;flex-wrap:wrap}.review-actions .primary{flex:1}
+.issue{font-size:13px;color:#9a4511;background:#fff7ed;border-radius:8px;padding:12px;overflow-wrap:anywhere}
+#review-status{font-size:13px;color:#166098}
+.confirm{width:min(480px,calc(100% - 24px));padding:20px;max-height:85dvh;overflow:auto}.confirm p{font-size:14px;line-height:1.5}.send-list{max-height:260px;overflow:auto;overflow-wrap:anywhere}.send-list p{border-bottom:1px solid #e2e8f0;padding:7px 0;margin:0}.confirm-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.confirm textarea{width:100%}
+@media(max-width:640px){.fu input:not([type=checkbox]):not([type=radio]),.fu select,.fu textarea{font-size:16px}.fu-head{align-items:flex-start}.fu-head p{max-width:34ch}.tabs button{flex:1 1 auto;padding:10px 8px}.toolbar input{flex-basis:100%}.toolbar select{flex:1}.list-head,.pagination{padding:8px 10px}.inbox{border-radius:9px}#rows :global(.entry){padding:3px 7px;gap:3px}#rows :global(.open-row){grid-template-columns:minmax(0,1fr)}#rows :global(.meta){text-align:left}.review{width:100%;height:100dvh;border-radius:0}.review-actions{padding:12px}.bulk-bar{bottom:4px}.bulk-bar .btn{flex:1}}
 </style>
-
 <script>
-  type Candidate = { id: string; to_address: string; subject: string; created_at: string };
-  type Draft = { id: string; source_sent_id: string; recipient: string; subject: string; body: string; status: string; original_subject: string; original_sent_at: string; thread_verified: boolean; send_error?: string };
-  type Data = { candidates: Candidate[]; drafts: Draft[]; candidateCount: number; page: number; totalPages: number; error?: string };
-  type Result = { id: string; ok: boolean; error?: string };
-  const endpoint = "/api/admin/emails/followups";
-  const $ = (id: string) => document.getElementById(id);
-  const candidateRows = $("candidate-rows")!;
-  const draftList = $("draft-list")!;
-  const status = $("followups-status")!;
-  let busy = false;
-  let candidatePage = 1;
-  let candidateTotalPages = 1;
-  const selectedCandidates = new Set<string>();
-  // Preserve draft selections across save → approve → send refreshes.
-  // Selections are kept only in this page session, never on the server.
-  const selectedDrafts = new Set<string>();
-  function dirtyDraftIds(): string[] {
-    return [...document.querySelectorAll<HTMLElement>("[data-draft-id]")]
-      .filter((card) => {
-        const subject = card.querySelector<HTMLInputElement>(".draft-subject");
-        const body = card.querySelector<HTMLTextAreaElement>(".draft-body");
-        return (subject && !subject.disabled && subject.value !== subject.defaultValue)
-          || (body && !body.disabled && body.value !== body.defaultValue);
-      }).map((card) => card.dataset.draftId ?? "").filter(Boolean);
-  }
-  function renderDraftSelection(): void {
-    document.querySelectorAll<HTMLInputElement>(".draft-select").forEach((checkbox) => {
-      const card = checkbox.closest<HTMLElement>("[data-draft-id]");
-      const editable = !!card?.querySelector(".status.approved, .status.draft");
-      checkbox.disabled = !editable;
-      checkbox.checked = editable && selectedDrafts.has(checkbox.value);
-    });
-    const editable = [...document.querySelectorAll<HTMLInputElement>(".draft-select")].filter((checkbox) => !checkbox.disabled);
-    ($("select-all-drafts") as HTMLInputElement).checked =
-      editable.length > 0 && editable.every((checkbox) => checkbox.checked);
-  }
-  function confirmDiscardEdits(): boolean {
-    return !dirtyDraftIds().length || window.confirm("You have unsaved follow-up edits. Discard them and reload the list?");
-  }
-  function renderCandidateSelection(): void {
-    document.querySelectorAll<HTMLInputElement>('.candidate-select').forEach((el) => { el.checked = selectedCandidates.has(el.value); });
-    $('candidate-selected-count')!.textContent = `${selectedCandidates.size} selected (max 50 per batch)`;
-    const visible = [...document.querySelectorAll<HTMLInputElement>('.candidate-select')];
-    const selectAll = $('select-all-candidates') as HTMLInputElement;
-    selectAll.checked = visible.length > 0 && visible.every((el) => el.checked);
-  }
-  const escape = (v: unknown): string => String(v ?? "").replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c] ?? c));
-  const day = (v: string): string => {
-    const d = new Date(v);
-    return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-  };
-  function report(message: string, error = false): void {
-    status.textContent = message;
-    status.style.color = error ? "#ae311b" : "#145f4a";
-  }
-  function selected(selector: string): string[] {
-    return [...document.querySelectorAll<HTMLInputElement>(selector)]
-      .filter((el) => el.checked).map((el) => el.value);
-  }
-  function setBusy(value: boolean): void {
-    busy = value;
-    document.querySelectorAll<HTMLButtonElement>(".followups-shell button").forEach((button) => {
-      button.disabled = value;
-    });
-    // Preserve first/last page navigation bounds after a refresh.
-    ($('candidate-prev') as HTMLButtonElement).disabled = value || candidatePage <= 1;
-    ($('candidate-next') as HTMLButtonElement).disabled = value || candidatePage >= candidateTotalPages;
-  }
-  async function request(action: string, ids?: string[], method = "POST", extra?: Record<string, unknown>): Promise<{ error?: string; results?: Result[] }> {
-    const res = await fetch(endpoint, {
-      method, headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, ids, ...extra })
-    });
-    const data = await res.json() as { error?: string; results?: Result[] };
-    if (!res.ok) throw new Error(data.error || "Request failed");
-    return data;
-  }
-  async function load(): Promise<void> {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const res = await fetch(`${endpoint}?page=${candidatePage}`, { cache: "no-store" });
-      if (!res.ok) throw new Error("Could not load client follow-ups.");
-      const data = await res.json() as Data;
-      candidatePage = data.page;
-      candidateTotalPages = data.totalPages;
-      $('candidate-page-info')!.textContent = `Page ${candidatePage} of ${candidateTotalPages}`;
-      ($('candidate-prev') as HTMLButtonElement).disabled = candidatePage <= 1;
-      ($('candidate-next') as HTMLButtonElement).disabled = candidatePage >= candidateTotalPages;
-      $("candidate-summary")!.textContent = `${data.candidateCount} eligible conversations · ${data.candidates.length} shown`;
-      $("draft-summary")!.textContent = `${data.drafts.length} pending drafts`;
-      candidateRows.innerHTML = data.candidates.length
-        ? data.candidates.map((c) => `<tr>
-          <td><input type="checkbox" aria-label="Select ${escape(c.to_address)}" class="candidate-select" value="${escape(c.id)}" /></td>
-          <td>${escape(c.to_address)}</td>
-          <td><a href="/admin/emails/thread/sent/${encodeURIComponent(c.id)}">${escape(c.subject)}</a></td>
-          <td>${escape(day(c.created_at))}</td></tr>`).join("")
-        : '<tr><td colspan="4">No unanswered conversations are due now.</td></tr>';
-      renderCandidateSelection();
-      const validDraftIds = new Set(data.drafts.filter((d) => ["draft", "approved"].includes(d.status)).map((d) => d.id));
-      for (const id of selectedDrafts) if (!validDraftIds.has(id)) selectedDrafts.delete(id);
-      draftList.innerHTML = data.drafts.length ? data.drafts.map((d) => `
-        <article class="draft-card" data-draft-id="${escape(d.id)}">
-          <div class="draft-head">
-            <div class="draft-person">
-              <input type="checkbox" class="draft-select" value="${escape(d.id)}" aria-label="Select draft for ${escape(d.recipient)}" />
-              <strong>${escape(d.recipient)}</strong>
-              <span class="status ${escape(d.status)}">${escape(d.status)}</span>
-            </div>
-            <a href="/admin/emails/thread/sent/${encodeURIComponent(d.source_sent_id)}">View original thread ↗</a>
-          </div>
-          <div class="draft-meta">Original: ${escape(d.original_subject)} · ${escape(day(d.original_sent_at))}</div>
-          ${!d.thread_verified ? '<div class="draft-meta">Original Message-ID not saved. Approval will try to recover it from Resend. If unavailable, use Approve as new email and Send as new email. This will not include original reply headers.</div>' : ""}
-          <div class="draft-grid">
-            <label>Subject<input class="draft-subject" maxlength="250" value="${escape(d.subject)}" ${["draft","approved"].includes(d.status) ? "" : "disabled"} /></label>
-            <label>Follow-up message<textarea class="draft-body" maxlength="30000" ${["draft","approved"].includes(d.status) ? "" : "disabled"}>${escape(d.body)}</textarea></label>
-          </div>
-          ${d.send_error ? `<div class="draft-meta">${d.status === "uncertain" ? "Send needs manual review" : "Previous send check failed"}: ${escape(d.send_error)}</div>` : ""}
-        </article>`).join("")
-        : '<p>No drafts yet. Select clients above to generate drafts.</p>';
-      renderDraftSelection();
-      report("List refreshed. No email was sent.");
-    } catch (error) {
-      report(error instanceof Error ? error.message : "Loading failed", true);
-    } finally { setBusy(false); }
-  }
-  function getDraftContents(id: string): { subject: string; body: string } {
-    const item = [...document.querySelectorAll<HTMLElement>("[data-draft-id]")].find((el) => el.dataset.draftId === id);
-    if (!item) throw new Error("Draft is not in the current list.");
-    const subject = item.querySelector<HTMLInputElement>(".draft-subject")?.value.trim() ?? "";
-    const body = item.querySelector<HTMLTextAreaElement>(".draft-body")?.value.trim() ?? "";
-    if (!subject || !body) throw new Error("Subject and message are required.");
-    return { subject, body };
-  }
-  async function batchDraftUpdate(action: "save" | "approve" | "approve_new"): Promise<void> {
-    if (busy) return;
-    const ids = selected(".draft-select");
-    if (!ids.length) return report("Select drafts to review first.", true);
-    const unselectedDirty = dirtyDraftIds().filter((id) => !ids.includes(id));
-    if (unselectedDirty.length) return report(
-      `You have ${unselectedDirty.length} unsaved unselected draft(s). Select and save them first, or discard edits before continuing.`, true
-    );
-    setBusy(true);
-    let success = 0;
-    const errors: string[] = [];
-    // Review large batches with bounded concurrency, rather than keeping the
-    // page busy for a sequential request per client.
-    for (let start = 0; start < ids.length; start += 4) {
-      const slice = ids.slice(start, start + 4);
-      const updates = await Promise.allSettled(slice.map(async (id) => {
-        const detail = getDraftContents(id);
-        await request(action, undefined, "PATCH", { id, ...detail });
-      }));
-      for (const result of updates) {
-        if (result.status === "fulfilled") success += 1;
-        else errors.push(result.reason instanceof Error ? result.reason.message : "Update failed");
-      }
-      report(`${success + errors.length} of ${ids.length} draft(s) processed. No email was sent.`, errors.length > 0);
-    }
-    setBusy(false);
-    if (!errors.length) await load();
-    // Failed edits must stay visible for correction and retry; never discard them on partial failures.
-    report(`${success} draft(s) ${action === "approve_new" ? "approved for new email" : action === "approve" ? "approved" : "saved"}. ${errors.slice(0, 3).join("; ")}${errors.length ? " Unsaved content is preserved; retry or refresh after review." : ""}`, errors.length > 0);
-  }
-  $("reload")?.addEventListener("click", () => { if (confirmDiscardEdits()) void load(); });
-  $('candidate-prev')?.addEventListener('click', () => {
-    if (candidatePage > 1 && !busy) { candidatePage -= 1; void load(); }
-  });
-  $('candidate-next')?.addEventListener('click', () => {
-    if (candidatePage < candidateTotalPages && !busy) { candidatePage += 1; void load(); }
-  });
-  candidateRows.addEventListener('change', (event) => {
-    const element = event.target;
-    if (!(element instanceof HTMLInputElement) || !element.classList.contains('candidate-select')) return;
-    if (element.checked && selectedCandidates.size >= 50) {
-      element.checked = false;
-      report('Select no more than 50 clients per batch.', true);
-    } else if (element.checked) selectedCandidates.add(element.value);
-    else selectedCandidates.delete(element.value);
-    renderCandidateSelection();
-  });
-  $("select-all-candidates")?.addEventListener("change", (event) => {
-    const checked = (event.target as HTMLInputElement).checked;
-    document.querySelectorAll<HTMLInputElement>(".candidate-select").forEach((el) => {
-      if (checked && selectedCandidates.size < 50) selectedCandidates.add(el.value);
-      if (!checked) selectedCandidates.delete(el.value);
-    });
-    renderCandidateSelection();
-  });
-  $("select-all-drafts")?.addEventListener("change", (event) => {
-    const checked = (event.target as HTMLInputElement).checked;
-    document.querySelectorAll<HTMLInputElement>(".draft-select").forEach((el) => {
-      if (el.disabled) return;
-      if (checked) selectedDrafts.add(el.value);
-      else selectedDrafts.delete(el.value);
-    });
-    renderDraftSelection();
-  });
-  draftList.addEventListener("change", (event) => {
-    const element = event.target;
-    if (!(element instanceof HTMLInputElement) || !element.classList.contains("draft-select")) return;
-    if (element.checked) selectedDrafts.add(element.value);
-    else selectedDrafts.delete(element.value);
-    renderDraftSelection();
-  });
-  $("select-approved-drafts")?.addEventListener("click", () => {
-    let count = 0;
-    selectedDrafts.clear();
-    document.querySelectorAll<HTMLInputElement>(".draft-select").forEach((el) => {
-      const card = el.closest<HTMLElement>("[data-draft-id]");
-      if (card?.querySelector(".status.approved") && count < 15) {
-        selectedDrafts.add(el.value);
-        count += 1;
-      }
-    });
-    renderDraftSelection();
-    report(count ? `${count} approved follow-up(s) selected. Review them before final send confirmation.` : "No approved follow-ups to select.", !count);
-  });
-  $("create-drafts")?.addEventListener("click", async () => {
-    const ids = [...selectedCandidates];
-    if (!ids.length) return report("Choose unanswered clients first.", true);
-    if (!confirmDiscardEdits()) return;
-    if (ids.length > 50) return report("Create at most 50 drafts at a time.", true);
-    setBusy(true);
-    try {
-      const data = await request("create", ids);
-      const failures = (data.results ?? []).filter((r) => !r.ok);
-      for (const result of data.results ?? []) if (result.ok) selectedCandidates.delete(result.id);
-      setBusy(false);
-      await load();
-      report(`${ids.length - failures.length} draft(s) created. ${failures.slice(0, 3).map((r) => r.error).join("; ")}`, failures.length > 0);
-    } catch (error) { setBusy(false); report(error instanceof Error ? error.message : "Failed", true); }
-  });
-  $("save-drafts")?.addEventListener("click", () => void batchDraftUpdate("save"));
-  $("approve-drafts")?.addEventListener("click", () => void batchDraftUpdate("approve"));
-  $("approve-new-drafts")?.addEventListener("click", () => {
-    if (busy || !selected(".draft-select").length) return report("Select drafts to review first.", true);
-    if (window.confirm("Approve these drafts for new-email follow-up only when the original Message-ID is unavailable? No email will be sent.")) void batchDraftUpdate("approve_new");
-  });
-  async function sendSelectedDrafts(standalone: boolean): Promise<void> {
-    if (busy) return;
-    const ids = selected(".draft-select");
-    if (!ids.length) return report("Select the approved drafts to send.", true);
-    if (ids.length > 15) return report("Send at most 15 approved follow-ups per click.", true);
-    const cards = [...document.querySelectorAll<HTMLElement>("[data-draft-id]")];
-    const unapproved = ids.filter((id) => {
-      const card = cards.find((el) => el.dataset.draftId === id);
-      return !card?.querySelector(".status.approved");
-    });
-    if (unapproved.length) return report("All selected drafts must be approved before sending.", true);
-    const unsaved = ids.some((id) => {
-      const card = cards.find((el) => el.dataset.draftId === id);
-      const subject = card?.querySelector<HTMLInputElement>(".draft-subject");
-      const body = card?.querySelector<HTMLTextAreaElement>(".draft-body");
-      return subject?.value !== subject?.defaultValue || body?.value !== body?.defaultValue;
-    });
-    if (unsaved) return report("You have unsaved edits. Save, review and approve again before sending.", true);
-    if (dirtyDraftIds().some((id) => !ids.includes(id))) return report(
-      "Other drafts have unsaved edits. Save them before sending; otherwise a refresh would discard them.", true
-    );
-    if (!window.confirm(standalone
-      ? `Send ${ids.length} approved follow-up email(s) WITHOUT original reply headers? Recipients may see a new conversation. This is the final sending authorization.`
-      : `Send ${ids.length} approved threaded follow-up email(s) now? This is the final sending authorization.`)) return;
-    setBusy(true);
-    try {
-      const data = await request(standalone ? "send_new" : "send", ids);
-      const failures = (data.results ?? []).filter((r) => !r.ok);
-      setBusy(false);
-      await load();
-      report(`${ids.length - failures.length} sent. ${failures.length} need review. ${failures.slice(0, 3).map((r) => r.error).join("; ")}`, failures.length > 0);
-    } catch (error) { setBusy(false); report(error instanceof Error ? error.message : "Send failed", true); }
-  }
-  $("send-drafts")?.addEventListener("click", () => void sendSelectedDrafts(false));
-  $("send-new-drafts")?.addEventListener("click", () => void sendSelectedDrafts(true));
-  void load();
+type Tab = "due"|"drafts"|"approved"|"sent"|"issues";
+type Entry = {id:string;source_sent_id:string;recipient:string;subject:string;body:string;status:string;delivery_mode:string;send_error:string;delivery_status:string;original_sent_at:string;sort_at:string;original_subject:string;original_preview:string;thread_verified:boolean;sent_at:string|null};
+type Workspace = {rows:Entry[];counts:Record<Tab,number>;total:number;page:number;totalPages:number;pageSize:number};
+type Result = {id:string;ok:boolean;error?:string};
+const byId = <T extends HTMLElement>(id:string) => document.getElementById(id) as T;
+const endpoint="/api/admin/emails/followups";
+const rows=byId("rows"), status=byId("followups-status"), review=byId<HTMLDialogElement>("review");
+const search=byId<HTMLInputElement>("search"), days=byId<HTMLSelectElement>("days"), sort=byId<HTMLSelectElement>("sort");
+const subject=byId<HTMLInputElement>("draft-subject"), body=byId<HTMLTextAreaElement>("draft-body");
+const selectAll=byId<HTMLInputElement>("select-all"), selected=new Set<string>();
+const sendDialog=byId<HTMLDialogElement>("confirm-send"), bulkDialog=byId<HTMLDialogElement>("bulk-message");
+let tab:Tab="due", page=1, totalPages=1, entries:Entry[]=[], busy=false, requestVersion=0;
+let active:Entry|null=null, dirty=false, saving=false, autoTimer:ReturnType<typeof setTimeout>|undefined, searchTimer:ReturnType<typeof setTimeout>|undefined;
+let pendingSend:Entry[]=[];
+let previewSource="";
+const operationErrors=new Map<string,string>();
+function recordResults(results:Result[]){for(const r of results){if(r.ok)operationErrors.delete(r.id);else operationErrors.set(r.id,r.error||"Needs review");}}
+const templates:Record<string,string>={
+ standard:"Hello,\n\nI wanted to follow up on my previous email. Please let me know if you need any further details or a quotation.\n\nThank you.",
+ quotation:"Hello,\n\nI am following up on our previous quotation. Please let me know if you have any questions or require an updated quotation.\n\nThank you.",
+ availability:"Hello,\n\nI wanted to check whether you still require the spare parts discussed in our previous email. Please let me know how we can assist.\n\nThank you."
+};
+function button(id:string){return byId<HTMLButtonElement>(id)}
+function report(message:string,error=false){status.textContent=message;status.classList.toggle("error",error)}
+function reviewReport(message:string,error=false){const el=byId("review-status");el.textContent=message;el.classList.toggle("error",error)}
+function message(e:unknown){return e instanceof Error?e.message:"Request failed";}
+function date(value:string){const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});}
+function age(value:string){const n=Math.floor((Date.now()-Date.parse(value))/86400000);return Number.isFinite(n)?Math.max(0,n)+" days ago":"—";}
+function text(tag:string,value:string,cls?:string){const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el}
+function editable(e:Entry){return e.status==="draft"||e.status==="approved"}
+function selectable(e:Entry){return tab==="due"||tab==="drafts"&&e.status==="draft"||tab==="approved"&&e.status==="approved"&&e.delivery_mode!=="unreviewed"}
+function mode(){return (document.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value==="new"?"new":"reply")}
+function setBusy(value:boolean){
+ busy=value;document.querySelectorAll<HTMLButtonElement>(".fu button").forEach(b=>{b.disabled=value});
+ search.disabled=value;days.disabled=value;sort.disabled=value;
+ if(value&&searchTimer){clearTimeout(searchTimer);searchTimer=undefined;}
+ syncEditorLock();renderSelection();
+}
+function syncEditorLock(){
+ const locked=busy||!active||!editable(active);
+ subject.readOnly=locked;body.readOnly=locked;
+ byId<HTMLSelectElement>("template").disabled=locked;
+ document.querySelectorAll<HTMLInputElement>('input[name="mode"]').forEach(r=>{r.disabled=locked||r.value==="new"&&Boolean(active?.thread_verified)});
+}
+async function request(method:string,action:string,extra:Record<string,unknown>){
+ const res=await fetch(endpoint,{method,headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...extra})});
+ const data=await res.json();if(!res.ok)throw new Error(data.error||"Request failed");return data as {results?:Result[]};
+}
+function renderSelection(){
+ const available=entries.filter(selectable);const chosen=available.filter(e=>selected.has(e.id));
+ selectAll.disabled=busy||available.length===0;selectAll.checked=available.length>0&&chosen.length===available.length;selectAll.indeterminate=chosen.length>0&&chosen.length<available.length;
+ byId("selection").textContent=chosen.length?chosen.length+" selected":"Select page";
+ byId("bulk-count").textContent=chosen.length+" selected";
+ byId("bulk").hidden=chosen.length===0;byId("bulk-edit").hidden=tab!=="drafts";
+ button("bulk-action").textContent=tab==="due"?"Create drafts":tab==="drafts"?"Review & approve":"Review & send";
+ button("candidate-prev").disabled=busy||page<=1;button("candidate-next").disabled=busy||page>=totalPages;
+ for(const row of rows.querySelectorAll<HTMLElement>(".entry")){const checked=selected.has(row.dataset.id||"");row.classList.toggle("selected",checked);const input=row.querySelector<HTMLInputElement>("input");if(input){input.checked=checked;input.disabled=busy;}}
+}
+function render(){
+ rows.replaceChildren();
+ if(!entries.length)rows.append(text("p","No conversations in this view.","empty"));
+ for(const e of entries){
+   const row=text("div","","entry");row.dataset.id=e.id;
+   if(selectable(e)){const cell=text("label","","check-cell");const input=document.createElement("input");input.type="checkbox";input.setAttribute("aria-label","Select "+e.recipient+" "+e.subject);input.addEventListener("change",()=>{if(input.checked)selected.add(e.id);else selected.delete(e.id);renderSelection()});cell.append(input);row.append(cell);}
+   const open=document.createElement("button");open.type="button";open.className="open-row";open.append(text("span",e.recipient,"client"),text("span",tab==="due"?age(e.original_sent_at):date(e.sort_at),"meta"),text("span",e.subject,"subject"),text("span",e.status==="due"?"Awaiting reply":e.status==="approved"?(e.delivery_mode==="unreviewed"?"Re-approve":e.delivery_mode==="new"?"New email":"Thread reply"):e.delivery_status||e.status,"meta"));
+   const issue=operationErrors.get(e.id)||e.send_error;
+   if(issue||e.status==="uncertain")open.append(text("span",e.status==="uncertain"?"Delivery uncertain — manual review":issue.slice(0,120),"issue-text"));
+   open.addEventListener("click",()=>{if(!busy)openReview(e)});row.append(open);rows.append(row);
+ }
+ renderSelection();
+}
+async function load(reset=false){
+ if(reset){page=1;selected.clear()}
+ const version=++requestVersion;setBusy(true);
+ try{
+  const params=new URLSearchParams({tab,page:String(page),q:search.value.trim(),days:days.value,sort:sort.value});
+  const res=await fetch(endpoint+"?"+params,{cache:"no-store"});if(!res.ok)throw new Error("Could not load follow-ups.");
+  const data=await res.json() as Workspace;if(version!==requestVersion)return;
+  if(page>data.totalPages){page=data.totalPages;return await load();}
+  entries=data.rows;totalPages=data.totalPages;page=data.page;selected.clear();
+  for(const el of document.querySelectorAll<HTMLElement>("[data-count]"))el.textContent=String(data.counts[el.dataset.count as Tab]??0);
+  byId("summary").textContent=data.total+" conversations";byId("page-info").textContent="Page "+page+" of "+totalPages;render();
+ }catch(e){if(version===requestVersion)report(message(e),true)}finally{if(version===requestVersion)setBusy(false)}
+}
+function switchTab(next:Tab){
+ if(busy)return;tab=next;search.value="";days.hidden=tab!=="due";sort.value=tab==="due"?"oldest":"newest";
+ document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===tab)));
+ report("");void load(true);
+}
+function openReview(e:Entry){
+ active=e;dirty=false;previewSource="";byId<HTMLDetailsElement>("conversation-preview").open=false;byId("recent-messages").replaceChildren();reviewReport("");byId("review-title").textContent=e.status==="due"?"Conversation":"Review follow-up";
+ byId("recipient").textContent=e.recipient;byId("original-date").textContent="Original email · "+date(e.original_sent_at);
+ byId("original-subject").textContent=e.original_subject;byId("original-preview").textContent=e.original_preview||"Open the complete thread to read previous messages.";
+ byId<HTMLAnchorElement>("thread-link").href="/admin/emails/thread/sent/"+encodeURIComponent(e.source_sent_id);
+ subject.value=e.subject;body.value=e.body;subject.readOnly=!editable(e);body.readOnly=!editable(e);
+ byId("review-fields").hidden=e.status==="due";byId<HTMLSelectElement>("template").disabled=!editable(e);byId<HTMLSelectElement>("template").value="";
+ const radios=document.querySelectorAll<HTMLInputElement>('input[name="mode"]');radios.forEach(r=>{r.checked=r.value===(e.delivery_mode==="new"?"new":"reply");r.disabled=!editable(e)||r.value==="new"&&e.thread_verified});
+ byId("thread-hint").textContent=e.thread_verified?"Original thread is available.":"Original Message-ID is not stored. Reply approval will attempt recovery; use new email only if recovery is unavailable.";
+ const error=byId("review-error"),issue=operationErrors.get(e.id)||e.send_error;error.hidden=!issue&&e.status!=="uncertain";error.textContent=issue||"Verify provider delivery before retrying.";
+ button("cancel-draft").hidden=!editable(e);button("save-draft").hidden=!editable(e);button("approve-draft").hidden=!editable(e)&&e.status!=="due";
+ button("approve-draft").textContent=e.status==="due"?"Create draft":"Approve & next";
+ syncEditorLock();if(!review.open)review.showModal();
+}
+byId<HTMLDetailsElement>("conversation-preview").addEventListener("toggle",async()=>{
+ const detail=byId<HTMLDetailsElement>("conversation-preview"),e=active;if(!detail.open||!e||previewSource===e.source_sent_id)return;
+ previewSource=e.source_sent_id;const list=byId("recent-messages");list.textContent="Loading recent messages…";
+ try{const res=await fetch(endpoint+"?preview="+encodeURIComponent(e.source_sent_id),{cache:"no-store"});if(!res.ok)throw new Error("Preview unavailable");
+ const data=await res.json() as {messages:{direction:string;subject:string;preview:string;created_at:string}[]};
+ if(active?.source_sent_id!==e.source_sent_id||previewSource!==e.source_sent_id)return;
+ list.replaceChildren(...data.messages.map(m=>{const item=text("div","","preview-item");item.append(text("strong",m.direction==="received"?"Received":"Sent"),text("span"," · "+date(m.created_at)),text("p",m.subject),text("p",m.preview,"preview"));return item}));
+ if(!data.messages.length)list.textContent="No additional messages found.";
+ }catch{if(active?.source_sent_id===e.source_sent_id){list.textContent="Preview unavailable. Open the complete thread.";previewSource="";}}
+});
+window.addEventListener("beforeunload",event=>{if(dirty||saving){event.preventDefault();event.returnValue="";}});
+document.addEventListener("keydown",event=>{if(event.key==="/"&&!review.open&&!sendDialog.open&&!bulkDialog.open&&!busy&&!["INPUT","TEXTAREA","SELECT"].includes((event.target as HTMLElement)?.tagName)){event.preventDefault();search.focus()}});
+function clearAuto(){if(autoTimer)clearTimeout(autoTimer);autoTimer=undefined;}
+async function saveActive(){
+ clearAuto();if(!active||!editable(active)||!dirty)return true;if(saving)return false;
+ const e=active,s=subject.value.trim(),b=body.value.trim();if(!s||!b){reviewReport("Subject and message are required.",true);return false}
+ saving=true;reviewReport("Saving…");
+ try{await request("PATCH","save",{id:e.id,subject:s,body:b});const changed=e.subject!==s||e.body!==b;e.subject=s;e.body=b;if(changed){e.status="draft";e.delivery_mode="unreviewed"}dirty=subject.value.trim()!==s||body.value.trim()!==b;reviewReport(dirty?"Unsaved changes":"Draft saved");if(dirty)autoTimer=setTimeout(()=>void saveActive(),650);return !dirty}
+ catch(err){reviewReport(message(err),true);return false}finally{saving=false}
+}
+function edited(){if(!active||!editable(active))return;dirty=true;reviewReport("Unsaved changes");clearAuto();autoTimer=setTimeout(()=>void saveActive(),650);}
+async function closeReview(){if(saving)return;if(dirty&&!await saveActive())return;review.close();active=null;void load();}
+review.addEventListener("cancel",e=>{e.preventDefault();void closeReview()});
+button("close-review").addEventListener("click",()=>void closeReview());
+subject.addEventListener("input",edited);body.addEventListener("input",edited);
+byId<HTMLSelectElement>("template").addEventListener("change",e=>{const value=(e.target as HTMLSelectElement).value;if(templates[value]&&(!body.value||confirm("Replace this draft message with the template?"))){body.value=templates[value];edited()}(e.target as HTMLSelectElement).value=""});
+button("save-draft").addEventListener("click",()=>void saveActive());
+button("cancel-draft").addEventListener("click",async()=>{if(!active||saving||busy||!confirm("Cancel this draft? The original conversation can become due again."))return;clearAuto();saving=true;try{await request("PATCH","cancel",{id:active.id});dirty=false;review.close();active=null;await load()}catch(e){reviewReport(message(e),true)}finally{saving=false}});
+button("approve-draft").addEventListener("click",async()=>{
+ if(!active||saving||busy)return;clearAuto();const e=active;const next=entries.slice(entries.findIndex(x=>x.id===e.id)+1).find(x=>x.status==="draft"&&(selected.size===0||selected.has(x.id)));
+ if(e.status!=="due"&&(!subject.value.trim()||!body.value.trim()))return reviewReport("Subject and message are required.",true);
+ if(e.status!=="due"&&mode()==="new"&&!confirm("Approve delivery as a new email if the original thread is unavailable? No email will be sent."))return;
+ saving=true;setBusy(true);
+ try{if(e.status==="due"){const result=await request("POST","create",{ids:[e.id]});if(!result.results?.[0]?.ok)throw new Error(result.results?.[0]?.error||"Could not create draft");}
+ else await request("PATCH",mode()==="new"?"approve_new":"approve",{id:e.id,subject:subject.value.trim(),body:body.value.trim()});
+ dirty=false;selected.delete(e.id);if(next){openReview(next);reviewReport("Previous draft approved. No email sent.");}
+ else{review.close();active=null;setBusy(false);if(e.status==="due")switchTab("drafts");else await load();report(e.status==="due"?"Draft created.":"Draft approved. No email sent.");}
+ }catch(err){reviewReport(message(err),true)}finally{saving=false;setBusy(false)}
+});
+document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab as Tab)));
+search.addEventListener("input",()=>{if(searchTimer)clearTimeout(searchTimer);searchTimer=setTimeout(()=>void load(true),250)});
+days.addEventListener("change",()=>void load(true));sort.addEventListener("change",()=>void load(true));
+button("reload").addEventListener("click",()=>void load());button("candidate-prev").addEventListener("click",()=>{if(!busy&&page>1){page--;void load()}});button("candidate-next").addEventListener("click",()=>{if(!busy&&page<totalPages){page++;void load()}});
+selectAll.addEventListener("change",()=>{if(selectAll.checked)entries.filter(selectable).forEach(e=>selected.add(e.id));else selected.clear();renderSelection()});
+button("clear-selection").addEventListener("click",()=>{selected.clear();renderSelection()});
+button("bulk-action").addEventListener("click",async()=>{
+ const chosen=entries.filter(e=>selected.has(e.id)&&selectable(e));if(busy||!chosen.length)return;
+ if(tab==="drafts"){openReview(chosen[0]);return;}
+ if(tab==="approved"){pendingSend=chosen;byId("send-summary").textContent="Send "+chosen.length+" approved follow-up(s). Delivery method is fixed by approval.";const list=byId("send-recipients");list.replaceChildren(...chosen.map(e=>text("p",e.recipient+" · "+e.subject+" · "+(e.delivery_mode==="new"?"New email":"Thread reply"))));sendDialog.showModal();return;}
+ setBusy(true);try{const data=await request("POST","create",{ids:chosen.map(e=>e.id)});const result=data.results??[];recordResults(result);const failures=result.filter(r=>!r.ok);setBusy(false);if(failures.length)await load();else switchTab("drafts");report(result.filter(r=>r.ok).length+" drafts created. "+failures.map(f=>f.error).slice(0,3).join("; "),failures.length>0)}catch(e){report(message(e),true)}finally{setBusy(false)}
+});
+button("send-cancel").addEventListener("click",()=>sendDialog.close());
+button("send-confirm").addEventListener("click",async()=>{
+ if(busy)return;sendDialog.close();const chosen=pendingSend;pendingSend=[];setBusy(true);let done=0,failed:Result[]=[];
+ try{for(const delivery of ["reply","new"]){const group=chosen.filter(e=>e.delivery_mode===delivery);for(let i=0;i<group.length;i+=15){const batch=group.slice(i,i+15);const result=await request("POST",delivery==="new"?"send_new":"send",{ids:batch.map(e=>e.id)});const items=result.results??[];recordResults(items);done+=items.filter(r=>r.ok).length;failed.push(...items.filter(r=>!r.ok));report(done+" sent; "+failed.length+" need review.");}}
+ await load();report(done+" sent. "+failed.length+" need review. "+failed.slice(0,3).map(e=>e.error).join("; "),failed.length>0);
+ }catch(e){report(done+" confirmed sent. Stop and check Issues before retrying: "+message(e),true)}finally{setBusy(false)}
+});
+button("bulk-edit").addEventListener("click",()=>{if(!busy){byId<HTMLTextAreaElement>("bulk-body").value="";bulkDialog.showModal()}});
+button("bulk-cancel").addEventListener("click",()=>bulkDialog.close());
+button("bulk-save").addEventListener("click",async()=>{
+ const value=byId<HTMLTextAreaElement>("bulk-body").value.trim();if(!value||busy)return;bulkDialog.close();setBusy(true);
+ const chosen=entries.filter(e=>selected.has(e.id)&&e.status==="draft");let count=0;const errors:string[]=[];
+ try{for(const e of chosen){try{await request("PATCH","save",{id:e.id,subject:e.subject,body:value});count++}catch(err){errors.push(e.recipient+": "+message(err))}}await load();report(count+" drafts updated. "+errors.slice(0,3).join("; "),errors.length>0)}finally{setBusy(false)}
+});
+void load();
 </script>
