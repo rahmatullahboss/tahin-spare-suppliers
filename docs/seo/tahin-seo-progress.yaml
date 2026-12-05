@@ -26,6 +26,13 @@ index_recovery_20261205:
     post_deploy_orphan_affected: 0
     post_deploy_crawl_failures: 0
     historical_5xx_causation: unavailable_cloudflare_retention
+  content_recovery:
+    audited_urls: 66
+    http_200: 66
+    evidence: docs/seo/recovery-content-audit-2026-12-05.json
+    correction_queue: docs/seo/recovery-content-review-2026-12-05.md
+    ark_sold_out_with_generic_metadata: 10
+    production_inventory_data_modified: false
   indexnow:
     runtime_configured: true
     public_verification_http: 200
@@ -105,7 +112,8 @@ index_recovery_20261205:
     full_failed: 0
   pending:
     - historical_5xx_archived_evidence_if_available
-    - product_identity_content_and_link_audit
+    - product_identity_correction_and_verified_content_expansion
+    - ark_localized_metadata_release_and_translation_review
     - actual_google_recrawl_and_indexing
     - ark_trading_16_nonindexed_url_recovery
     - indexnow_real_content_change_delivery_verification
