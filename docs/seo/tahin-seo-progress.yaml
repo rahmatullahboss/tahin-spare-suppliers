@@ -3,7 +3,16 @@ initiative: buyer-intent-seo
 started: 2026-08-16
 updated: 2026-12-05
 index_recovery_20261205:
-  status: implementation_verified_pending_authorized_inspection
+  status: authorized_inspection_smoke_verified_pending_full_audit
+  gsc_connection:
+    verified: true
+    credential_reference_documented_in: docs/seo/search-console-mcp-runbook.md
+    tahin_property_owner: true
+    ark_property_owner: true
+    smoke_inspected: 2
+    smoke_indexed: 1
+    smoke_unknown: 1
+    smoke_not_inspected: 140
   branch: task/seo-index-recovery-20261205
   owner_reported_gsc_baseline:
     products: 142
@@ -32,11 +41,11 @@ index_recovery_20261205:
     full_skipped: 2
     full_failed: 0
   pending:
-    - authorized_pcare_gsc_environment_access
+    - full_authorized_product_inspection
     - historical_5xx_url_and_crawl_timestamp_correlation
     - product_identity_content_and_link_audit
     - actual_google_recrawl_and_indexing
-    - ark_trading_property_access
+    - ark_trading_exact_inventory_url_inspection
     - indexnow_configuration
 status: client_ui_restoration_production_verified_technical_seo_preserved
 branch: master
