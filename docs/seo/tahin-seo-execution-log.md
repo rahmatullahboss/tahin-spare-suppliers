@@ -643,3 +643,16 @@ The client-visible UI restoration is production complete. Technical SEO/backend 
 - Fresh production-publish gate on 2026-09-13: **153/153 tests PASS**, `npm audit --omit=dev` **0 vulnerabilities**, Astro production build **PASS**, and `git diff --check` **PASS**.
 - Runtime dependency hardening aligns direct Tiptap imports on the `3.31.3` line, including the direct `@tiptap/extension-link` dependency, with a regression assertion that every direct Tiptap import is declared.
 - No production DB mutation, deploy, master merge or push is part of this release-candidate checkpoint.
+
+## 2026-12-05 — Product indexing recovery and crawler diagnostics
+
+Owner-reported Search Console baseline (not independently re-queried): 142 products; 92 indexed, 19 historical 5xx, 16 discovered/not indexed, 8 crawled/not indexed, 7 unknown. Nov 6–Dec 3: 732 impressions, 26 clicks, 3.55% CTR, position 8.89. Current workspace does not have the pcare OAuth configuration; direct API access returns a configuration 401. The owner's local CSV/report was not accessible from this session.
+
+- Reuse the existing public production snapshot and read-only OAuth client; no second credentials store.
+- Snapshot accepts `--user-agent` and flags HTTP 200 product responses that are not HTML. A synthetic user-agent is not authenticated Google/Bing/OpenAI crawler identity.
+- Googlebot mobile, OAI-SearchBot and Bingbot profiles each fetched all 218 sitemap URLs (142 products), with zero non-200, noindex, canonical mismatch, missing canonical, non-HTML products or fetch errors on 2026-12-05. Historical 5xx root cause and real crawler access remain unverified.
+- `npm run seo:index-status -- --sitemap https://tahinspare.com/sitemap.xml --output /secure/path/index-status.json` uses the existing authorized GSC environment; limits requests, stops on permission/quota errors, retains Google coverage/canonical/crawl evidence and distinguishes uninspected from non-indexed URLs. Run on the authorized pcare environment, not the public website.
+- Ark Trading live robots, sitemap index and dynamic sitemap return 200; dynamic sitemap has 208 URLs, including 158 inventory paths (products and taxonomy, not 158 products). Its canonical inventory URLs end in a slash, while the existing shared inspection client strips trailing slashes. Do not reuse the batch for Ark until exact-path inspection and inventory-vs-category selection are implemented and tested. Verify property access first; separate site/origin configuration and reports are mandatory.
+- Priority next: obtain the historical affected URL/crawl timestamps, correlate with retained Worker/DB logs and deployment history, then re-inspect. Review excluded content against first-party product identity and internal links. Do not fabricate prices, ratings, stock, or product facts; do not submit products through the Google Indexing API.
+- IndexNow remains unconfigured (key endpoint 404); no external changes, database edits, or indexing claims made.
+- Focused SEO/Search Console regression: 50/50 PASS.

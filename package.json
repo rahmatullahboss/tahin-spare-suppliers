@@ -11,6 +11,7 @@
     "smoke:production": "node scripts/smoke-production.mjs",
     "smoke:supabase": "node --experimental-strip-types scripts/supabase-smoke.mjs",
     "seo:snapshot": "node scripts/seo-growth-snapshot.mjs",
+    "seo:index-status": "node scripts/seo-product-index-status.mjs",
     "search-console:auth": "node scripts/search-console-auth.mjs",
     "search-console:mcp": "node scripts/search-console-mcp.mjs",
     "search-console:audit": "node scripts/search-console-audit.mjs"

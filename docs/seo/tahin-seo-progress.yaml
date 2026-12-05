@@ -1,7 +1,43 @@
 project: tahin-spare-suppliers
 initiative: buyer-intent-seo
 started: 2026-08-16
-updated: 2026-08-30
+updated: 2026-12-05
+index_recovery_20261205:
+  status: implementation_verified_pending_authorized_inspection
+  branch: task/seo-index-recovery-20261205
+  owner_reported_gsc_baseline:
+    products: 142
+    indexed: 92
+    historical_server_error: 19
+    discovered_not_indexed: 16
+    crawled_not_indexed: 8
+    unknown_to_google: 7
+    independent_requery: false
+  production_synthetic_crawl:
+    sitemap_urls: 218
+    product_urls: 142
+    profiles: [googlebot_mobile, oai_searchbot, bingbot]
+    non_200_per_profile: 0
+    noindex_per_profile: 0
+    canonical_errors_per_profile: 0
+    non_html_products_per_profile: 0
+    real_crawler_identity_verified: false
+  tooling:
+    configurable_crawler_user_agent: implemented
+    read_only_product_inspection_batch: implemented
+    existing_oauth_reused: true
+  tests:
+    focused_passed: 50
+    full_passed: 251
+    full_skipped: 2
+    full_failed: 0
+  pending:
+    - authorized_pcare_gsc_environment_access
+    - historical_5xx_url_and_crawl_timestamp_correlation
+    - product_identity_content_and_link_audit
+    - actual_google_recrawl_and_indexing
+    - ark_trading_property_access
+    - indexnow_configuration
 status: client_ui_restoration_production_verified_technical_seo_preserved
 branch: master
 workspace: /home/user/dev/tahin-spare-suppliers
