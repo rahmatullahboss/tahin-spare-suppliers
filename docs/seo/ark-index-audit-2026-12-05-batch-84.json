@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-12-05T12:58:16.938Z",
+  "property": "sc-domain:arktrading.co.jp",
+  "productUrls": 114,
+  "offset": 84,
+  "rows": [
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-307-excavator-4e8e238b/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T18:03:14Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-307-excavator-4e8e238b/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-307-excavator-4e8e238b/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-307-excavator-4e8e238b/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-19T07:34:36Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-307-excavator-4e8e238b/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-307-excavator-4e8e238b/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-320bu-excavator-320bu202601/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-10T05:10:30Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-320bu-excavator-320bu202601/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-320bu-excavator-320bu202601/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-320bu-excavator-320bu202601/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T07:05:49Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320bu-excavator-320bu202601/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320bu-excavator-320bu202601/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc20-7-mini_excavator-07f47e11/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-26T19:58:46Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc20-7-mini_excavator-07f47e11/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc20-7-mini_excavator-07f47e11/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc20-7-mini_excavator-07f47e11/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T05:48:48Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc20-7-mini_excavator-07f47e11/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc20-7-mini_excavator-07f47e11/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-308csr-excavator-1fabb984/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-16T20:24:43Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-308csr-excavator-1fabb984/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-308csr-excavator-1fabb984/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-308csr-excavator-1fabb984/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-05T19:10:06Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-308csr-excavator-1fabb984/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-308csr-excavator-1fabb984/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-e110b-excavator-fe465cf7/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-20T03:17:47Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-e110b-excavator-fe465cf7/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-e110b-excavator-fe465cf7/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-e110b-excavator-fe465cf7/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-10T08:19:36Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-e110b-excavator-fe465cf7/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-e110b-excavator-fe465cf7/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/mitsubishi-mm35-mini_excavator-2c8e1722/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-12-02T22:23:47Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/mitsubishi-mm35-mini_excavator-2c8e1722/",
+      "userCanonical": "https://arktrading.co.jp/inventory/mitsubishi-mm35-mini_excavator-2c8e1722/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/mitsubishi-mm35-mini_excavator-2c8e1722/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-03T12:29:54Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/mitsubishi-mm35-mini_excavator-2c8e1722/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/mitsubishi-mm35-mini_excavator-2c8e1722/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-29T18:06:27Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-15T01:17:35Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc120-3-excavator-89fffc89/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-29T20:55:54Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc120-3-excavator-89fffc89/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc120-3-excavator-89fffc89/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc120-3-excavator-89fffc89/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-25T04:42:35Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc120-3-excavator-89fffc89/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc120-3-excavator-89fffc89/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-313csr-excavator-31csr20260310/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T10:19:21Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-313csr-excavator-31csr20260310/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-313csr-excavator-31csr20260310/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-313csr-excavator-31csr20260310/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-28T17:33:21Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-313csr-excavator-31csr20260310/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-313csr-excavator-31csr20260310/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-307ssr-excavator-156041ee/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-12T19:56:02Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-307ssr-excavator-156041ee/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-307ssr-excavator-156041ee/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-307ssr-excavator-156041ee/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-12-02T03:44:00Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-307ssr-excavator-156041ee/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-307ssr-excavator-156041ee/"
+    }
+  ]
+}

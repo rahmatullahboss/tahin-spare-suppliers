@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-12-05T12:55:34.822Z",
+  "property": "sc-domain:arktrading.co.jp",
+  "productUrls": 114,
+  "offset": 24,
+  "rows": [
+    {
+      "url": "https://arktrading.co.jp/inventory/furukawa-fl200-wheel-loader-78c1b0b3/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-16T20:40:17Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/furukawa-fl200-wheel-loader-78c1b0b3/",
+      "userCanonical": "https://arktrading.co.jp/inventory/furukawa-fl200-wheel-loader-78c1b0b3/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/furukawa-fl200-wheel-loader-78c1b0b3/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T08:21:31Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/furukawa-fl200-wheel-loader-78c1b0b3/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/furukawa-fl200-wheel-loader-78c1b0b3/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini-excavator-f8d1640d/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-30T02:02:20Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini-excavator-f8d1640d/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini-excavator-f8d1640d/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini-excavator-f8d1640d/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T05:49:35Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini-excavator-f8d1640d/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini-excavator-f8d1640d/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/sakai-t2-road-equipments-fec5d73c/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-03T15:04:53Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/sakai-t2-road-equipments-fec5d73c/",
+      "userCanonical": "https://arktrading.co.jp/inventory/sakai-t2-road-equipments-fec5d73c/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/sakai-t2-road-equipments-fec5d73c/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-12-03T03:12:06Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/sakai-t2-road-equipments-fec5d73c/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/sakai-t2-road-equipments-fec5d73c/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc100-3-excavator-f60be240/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-06T15:31:33Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc100-3-excavator-f60be240/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc100-3-excavator-f60be240/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc100-3-excavator-f60be240/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-08T15:07:31Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc100-3-excavator-f60be240/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc100-3-excavator-f60be240/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-ark-3d75c4/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-07T08:39:34Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-ark-3d75c4/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-ark-3d75c4/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-314ccr-excavator-ark-3d75c4/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-05T16:39:55Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-314ccr-excavator-ark-3d75c4/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-314ccr-excavator-ark-3d75c4/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-311cu-excavator-ark-99c541/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T06:27:05Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-311cu-excavator-ark-99c541/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-311cu-excavator-ark-99c541/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-311cu-excavator-ark-99c541/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-01T06:26:52Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-311cu-excavator-ark-99c541/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-311cu-excavator-ark-99c541/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-315dl-excavator-ark-0d70d4/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-31T00:59:27Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-315dl-excavator-ark-0d70d4/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-315dl-excavator-ark-0d70d4/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-315dl-excavator-ark-0d70d4/",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-320d-excavator-ark-5bf49a/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-26T19:00:18Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-320d-excavator-ark-5bf49a/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-320d-excavator-ark-5bf49a/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-320d-excavator-ark-5bf49a/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T05:12:04Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320d-excavator-ark-5bf49a/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320d-excavator-ark-5bf49a/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-wa80-3-wheel-loader-ark-3c7e9f/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-01T21:07:32Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-wa80-3-wheel-loader-ark-3c7e9f/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-wa80-3-wheel-loader-ark-3c7e9f/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-wa80-3-wheel-loader-ark-3c7e9f/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T07:52:47Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-wa80-3-wheel-loader-ark-3c7e9f/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-wa80-3-wheel-loader-ark-3c7e9f/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-wa100-3-wheel-loader-ark-fd40b0/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T08:46:32Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-wa100-3-wheel-loader-ark-fd40b0/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-wa100-3-wheel-loader-ark-fd40b0/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-wa100-3-wheel-loader-ark-fd40b0/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-25T10:57:25Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-wa100-3-wheel-loader-ark-fd40b0/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-wa100-3-wheel-loader-ark-fd40b0/"
+    }
+  ]
+}

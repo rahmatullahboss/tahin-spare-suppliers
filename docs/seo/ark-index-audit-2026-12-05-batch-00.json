@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-05T12:59:41.789Z",
+  "property": "sc-domain:arktrading.co.jp",
+  "productUrls": 114,
+  "offset": 0,
+  "rows": [
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-530-wheel-loader-8cf97998/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-530-wheel-loader-8cf97998/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/sumitomo-sh200ct-excavator-d7ef84b3/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-11T01:44:58Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/sumitomo-sh200ct-excavator-d7ef84b3/",
+      "userCanonical": "https://arktrading.co.jp/inventory/sumitomo-sh200ct-excavator-d7ef84b3/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/sumitomo-sh200ct-excavator-d7ef84b3/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-08T21:01:10Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/sumitomo-sh200ct-excavator-d7ef84b3/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/sumitomo-sh200ct-excavator-d7ef84b3/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/mitsubishi-mm30-mini-excavator-909f77d6/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/mitsubishi-mm30-mini-excavator-909f77d6/",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/furukawa-fl200-1-wheel-loader-53eef0ba/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/furukawa-fl200-1-wheel-loader-53eef0ba/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    }
+  ]
+}

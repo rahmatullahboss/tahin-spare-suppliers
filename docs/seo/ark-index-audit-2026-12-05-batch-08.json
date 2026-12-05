@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-05T12:54:39.656Z",
+  "property": "sc-domain:arktrading.co.jp",
+  "productUrls": 114,
+  "offset": 8,
+  "rows": [
+    {
+      "url": "https://arktrading.co.jp/inventory/giken-at90-others-387fd21a/",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/giken-at90-others-387fd21a/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-308ccr-excavator-1d0151ad/",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-308ccr-excavator-1d0151ad/",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini-excavator-62d22183/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-15T09:22:34Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini-excavator-62d22183/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini-excavator-62d22183/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini-excavator-62d22183/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-07T09:18:51Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini-excavator-62d22183/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini-excavator-62d22183/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc60-6-excavator-6cf84881/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-30T03:40:36Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc60-6-excavator-6cf84881/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc60-6-excavator-6cf84881/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc60-6-excavator-6cf84881/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-13T17:14:02Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc60-6-excavator-6cf84881/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc60-6-excavator-6cf84881/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini-excavator-e33675e5/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-22T10:05:27Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini-excavator-e33675e5/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini-excavator-e33675e5/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini-excavator-e33675e5/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-20T13:50:10Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini-excavator-e33675e5/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini-excavator-e33675e5/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-312c-excavator-ark-3d75c4/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-12T10:53:36Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-312c-excavator-ark-3d75c4/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-312c-excavator-ark-3d75c4/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-312c-excavator-ark-3d75c4/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-12T20:34:36Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-312c-excavator-ark-3d75c4/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-312c-excavator-ark-3d75c4/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-924f-wheel-loader-aca9b34e/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-29T12:37:51Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-924f-wheel-loader-aca9b34e/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-924f-wheel-loader-aca9b34e/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-924f-wheel-loader-aca9b34e/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-04T01:03:50Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-924f-wheel-loader-aca9b34e/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-924f-wheel-loader-aca9b34e/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/kobelco-k903a-excavator-894e04b1/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-20T13:31:45Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/kobelco-k903a-excavator-894e04b1/",
+      "userCanonical": "https://arktrading.co.jp/inventory/kobelco-k903a-excavator-894e04b1/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/kobelco-k903a-excavator-894e04b1/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-04T19:40:14Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/kobelco-k903a-excavator-894e04b1/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/kobelco-k903a-excavator-894e04b1/"
+    }
+  ]
+}

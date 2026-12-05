@@ -1,0 +1,208 @@
+{
+  "generatedAt": "2026-12-05T12:56:28.573Z",
+  "property": "sc-domain:arktrading.co.jp",
+  "productUrls": 114,
+  "offset": 44,
+  "rows": [
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-320dl-excavator-aa750011/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T08:35:35Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-320dl-excavator-aa750011/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-320dl-excavator-aa750011/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-320dl-excavator-aa750011/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T15:34:09Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320dl-excavator-aa750011/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320dl-excavator-aa750011/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/yanmar-ef330v-others-ark-1d5ed8/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-29T14:30:28Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/yanmar-ef330v-others-ark-1d5ed8/",
+      "userCanonical": "https://arktrading.co.jp/inventory/yanmar-ef330v-others-ark-1d5ed8/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/yanmar-ef330v-others-ark-1d5ed8/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-05T21:09:05Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/yanmar-ef330v-others-ark-1d5ed8/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/yanmar-ef330v-others-ark-1d5ed8/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-305cr-mini-excavator-ark-8e06e3/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-05T19:34:24Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-305cr-mini-excavator-ark-8e06e3/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-305cr-mini-excavator-ark-8e06e3/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-305cr-mini-excavator-ark-8e06e3/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-07T10:33:55Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-305cr-mini-excavator-ark-8e06e3/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-305cr-mini-excavator-ark-8e06e3/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/hitachi-zx200-3-excavator-ark-20803d/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-05T00:53:37Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/hitachi-zx200-3-excavator-ark-20803d/",
+      "userCanonical": "https://arktrading.co.jp/inventory/hitachi-zx200-3-excavator-ark-20803d/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/hitachi-zx200-3-excavator-ark-20803d/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-05T19:58:08Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/hitachi-zx200-3-excavator-ark-20803d/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/hitachi-zx200-3-excavator-ark-20803d/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-320d-e-excavator-38701e85/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-04T21:09:28Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-320d-e-excavator-38701e85/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-320d-e-excavator-38701e85/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-320d-e-excavator-38701e85/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-03T03:28:06Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320d-e-excavator-38701e85/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-320d-e-excavator-38701e85/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/hitachi-zx135us-5b-excavator-20260529/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-15T11:38:53Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/hitachi-zx135us-5b-excavator-20260529/",
+      "userCanonical": "https://arktrading.co.jp/inventory/hitachi-zx135us-5b-excavator-20260529/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/hitachi-zx135us-5b-excavator-20260529/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-06T02:44:54Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/hitachi-zx135us-5b-excavator-20260529/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/hitachi-zx135us-5b-excavator-20260529/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/atlas-qas200-others-c5b61c22/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-27T05:40:53Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/atlas-qas200-others-c5b61c22/",
+      "userCanonical": "https://arktrading.co.jp/inventory/atlas-qas200-others-c5b61c22/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/atlas-qas200-others-c5b61c22/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-29T13:15:24Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/atlas-qas200-others-c5b61c22/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/atlas-qas200-others-c5b61c22/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/toyota-noah-zwr80g-used_car-b09544dd/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-17T01:59:55Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/toyota-noah-zwr80g-used_car-b09544dd/",
+      "userCanonical": "https://arktrading.co.jp/inventory/toyota-noah-zwr80g-used_car-b09544dd/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/toyota-noah-zwr80g-used_car-b09544dd/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-04T23:01:50Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/toyota-noah-zwr80g-used_car-b09544dd/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/toyota-noah-zwr80g-used_car-b09544dd/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini_excavator-436be7db/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-13T18:11:36Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini_excavator-436be7db/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc25-1-mini_excavator-436be7db/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-436be7db/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-29T15:07:58Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-436be7db/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-436be7db/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini_excavator-71d294f4/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-16T20:53:09Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini_excavator-71d294f4/",
+      "userCanonical": "https://arktrading.co.jp/inventory/komatsu-pc30-7-mini_excavator-71d294f4/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini_excavator-71d294f4/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-03T11:28:35Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini_excavator-71d294f4/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc30-7-mini_excavator-71d294f4/"
+    }
+  ]
+}

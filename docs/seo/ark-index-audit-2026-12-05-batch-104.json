@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-05T12:58:55.442Z",
+  "property": "sc-domain:arktrading.co.jp",
+  "productUrls": 114,
+  "offset": 104,
+  "rows": [
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-313ccr-excavator-313ccr202601/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-07T09:56:22Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-313ccr-excavator-313ccr202601/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-313ccr-excavator-313ccr202601/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-313ccr-excavator-313ccr202601/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-13T23:58:48Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-313ccr-excavator-313ccr202601/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-313ccr-excavator-313ccr202601/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/toyota-rav4-used_car-4d068d3f/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-03T02:32:56Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/toyota-rav4-used_car-4d068d3f/",
+      "userCanonical": "https://arktrading.co.jp/inventory/toyota-rav4-used_car-4d068d3f/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/toyota-rav4-used_car-4d068d3f/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-29T13:23:30Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/toyota-rav4-used_car-4d068d3f/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/toyota-rav4-used_car-4d068d3f/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-it14b-wheel-loader-legacy-1b6ed197/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-26T03:20:30Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-it14b-wheel-loader-legacy-1b6ed197/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-it14b-wheel-loader-legacy-1b6ed197/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-it14b-wheel-loader-legacy-1b6ed197/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-30T19:28:28Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-it14b-wheel-loader-legacy-1b6ed197/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-it14b-wheel-loader-legacy-1b6ed197/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/tcm-tb030-mini-excavator-legacy-2f61f63b/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-08T08:03:20Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/tcm-tb030-mini-excavator-legacy-2f61f63b/",
+      "userCanonical": "https://arktrading.co.jp/inventory/tcm-tb030-mini-excavator-legacy-2f61f63b/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/tcm-tb030-mini-excavator-legacy-2f61f63b/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-12-03T00:24:25Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/tcm-tb030-mini-excavator-legacy-2f61f63b/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/tcm-tb030-mini-excavator-legacy-2f61f63b/"
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-legacy-d1bb0dc6/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-01T01:49:01Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-legacy-d1bb0dc6/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-legacy-d1bb0dc6/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-314ccr-excavator-legacy-d1bb0dc6/",
+      "status": "indexed",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-13T22:58:10Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-314ccr-excavator-legacy-d1bb0dc6/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-314ccr-excavator-legacy-d1bb0dc6/"
+    }
+  ]
+}

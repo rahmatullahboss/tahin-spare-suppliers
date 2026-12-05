@@ -34,11 +34,19 @@ index_recovery_20261205:
     adapter: implemented_smoke_verified
     product_urls: 114
     category_urls_excluded: 16
-    inspected: 8
-    indexed: 2
-    discovered_not_indexed: 5
-    unknown_to_google: 1
-    not_inspected: 106
+    inspected: 114
+    indexed: 98
+    discovered_not_indexed: 6
+    unknown_to_google: 5
+    crawled_not_indexed: 5
+    not_inspected: 0
+    inspection_failed: 0
+    google_canonical_mismatch_indexed: 0
+    japanese_indexed: 50
+    english_indexed: 48
+    recovery_list: docs/seo/ark-index-recovery-2026-12-05.csv
+    batch_evidence_offsets: [0, 8, 24, 44, 64, 84, 104]
+    method: same_day_successive_offset_batches_not_atomic_snapshot
     focused_linking_tests_passed: 12
   gsc_connection:
     verified: true
@@ -99,7 +107,7 @@ index_recovery_20261205:
     - historical_5xx_archived_evidence_if_available
     - product_identity_content_and_link_audit
     - actual_google_recrawl_and_indexing
-    - ark_trading_remaining_106_url_inspections
+    - ark_trading_16_nonindexed_url_recovery
     - indexnow_real_content_change_delivery_verification
 status: client_ui_restoration_production_verified_technical_seo_preserved
 branch: master
