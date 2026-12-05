@@ -11,6 +11,7 @@ function parseArgs(argv) {
     output: "",
     timeoutMs: DEFAULT_TIMEOUT_MS,
     concurrency: DEFAULT_CONCURRENCY,
+    userAgent: "TahinSEOProductionMonitor/1.0",
   };
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -19,8 +20,9 @@ function parseArgs(argv) {
     else if (arg === "--output" && argv[index + 1]) options.output = argv[++index];
     else if (arg === "--timeout-ms" && argv[index + 1]) options.timeoutMs = Number(argv[++index]);
     else if (arg === "--concurrency" && argv[index + 1]) options.concurrency = Number(argv[++index]);
+    else if (arg === "--user-agent" && argv[index + 1]) options.userAgent = argv[++index];
     else if (arg === "--help") {
-      console.log("Usage: node scripts/seo-growth-snapshot.mjs [--base URL] [--output FILE] [--timeout-ms N] [--concurrency N]");
+      console.log("Usage: node scripts/seo-growth-snapshot.mjs [--base URL] [--output FILE] [--timeout-ms N] [--concurrency N] [--user-agent UA]");
       process.exit(0);
     }
   }
@@ -91,10 +93,10 @@ function classifyUrl(urlValue) {
   return "static";
 }
 
-async function fetchText(url, timeoutMs) {
+async function fetchText(url, timeoutMs, userAgent = "TahinSEOProductionMonitor/1.0") {
   const response = await fetch(url, {
     redirect: "manual",
-    headers: { "user-agent": "TahinSEOProductionMonitor/1.0" },
+    headers: { "user-agent": userAgent },
     signal: AbortSignal.timeout(timeoutMs),
   });
   return {
@@ -103,7 +105,7 @@ async function fetchText(url, timeoutMs) {
   };
 }
 
-async function crawlOne(urlValue, canonicalOrigin, timeoutMs) {
+async function crawlOne(urlValue, canonicalOrigin, timeoutMs, userAgent) {
   const started = performance.now();
   // Never fetch a URL from an untrusted sitemap that points off our public origin.
   const url = new URL(urlValue);
@@ -123,7 +125,7 @@ async function crawlOne(urlValue, canonicalOrigin, timeoutMs) {
     };
   }
   try {
-    const { response, text } = await fetchText(urlValue, timeoutMs);
+    const { response, text } = await fetchText(urlValue, timeoutMs, userAgent);
     const contentType = response.headers.get("content-type") || "";
     const isHtml = contentType.includes("text/html") || /^\s*<!doctype html/i.test(text) || /^\s*<html/i.test(text);
     const canonical = isHtml ? htmlCanonical(text) : "";
@@ -169,7 +171,7 @@ async function crawlOne(urlValue, canonicalOrigin, timeoutMs) {
   }
 }
 
-export async function crawlSitemapUrls(urls, canonicalOrigin, timeoutMs, concurrency) {
+export async function crawlSitemapUrls(urls, canonicalOrigin, timeoutMs, concurrency, userAgent) {
   const results = new Array(urls.length);
   let cursor = 0;
 
@@ -178,7 +180,7 @@ export async function crawlSitemapUrls(urls, canonicalOrigin, timeoutMs, concurr
       const index = cursor;
       cursor += 1;
       if (index >= urls.length) return;
-      results[index] = await crawlOne(urls[index], canonicalOrigin, timeoutMs);
+      results[index] = await crawlOne(urls[index], canonicalOrigin, timeoutMs, userAgent);
     }
   }
 
@@ -202,10 +204,10 @@ export async function buildSnapshot(options) {
   const indexNowKeyUrl = `${options.baseUrl}/indexnow-key.txt`;
 
   const [sitemapResult, robotsResult, homepageResult, indexNowResult] = await Promise.all([
-    fetchText(sitemapUrl, options.timeoutMs),
-    fetchText(robotsUrl, options.timeoutMs),
-    fetchText(homepageUrl, options.timeoutMs),
-    fetchText(indexNowKeyUrl, options.timeoutMs),
+    fetchText(sitemapUrl, options.timeoutMs, options.userAgent),
+    fetchText(robotsUrl, options.timeoutMs, options.userAgent),
+    fetchText(homepageUrl, options.timeoutMs, options.userAgent),
+    fetchText(indexNowKeyUrl, options.timeoutMs, options.userAgent),
   ]);
 
   const sitemapUrls = sitemapResult.response.status === 200
@@ -223,6 +225,7 @@ export async function buildSnapshot(options) {
     canonicalOrigin,
     options.timeoutMs,
     options.concurrency,
+    options.userAgent,
   );
 
   const non200 = crawlResults.filter((result) => result.status !== 200);
@@ -231,6 +234,7 @@ export async function buildSnapshot(options) {
   const missingCanonical = crawlResults.filter((result) => result.missingCanonical);
   const offCanonicalHost = crawlResults.filter((result) => result.offCanonicalHost);
   const fetchErrors = crawlResults.filter((result) => result.error);
+  const nonHtmlProducts = crawlResults.filter((result) => result.type === "product" && result.status === 200 && !result.contentType.toLowerCase().includes("text/html"));
 
   const homepage = homepageResult.text;
   const measurement = {
@@ -252,12 +256,15 @@ export async function buildSnapshot(options) {
     missingCanonical: missingCanonical.length,
     offCanonicalHost: offCanonicalHost.length,
     fetchErrors: fetchErrors.length,
+    nonHtmlProducts: nonHtmlProducts.length,
   };
 
   return {
     generatedAt,
     baseUrl: options.baseUrl,
     source: "public production crawl; no GA4/Search Console/Bing API data queried",
+    userAgent: options.userAgent || "TahinSEOProductionMonitor/1.0",
+    crawlerIdentityVerified: false,
     endpoints: {
       homepageStatus: homepageResult.response.status,
       sitemapStatus: sitemapResult.response.status,
@@ -275,6 +282,7 @@ export async function buildSnapshot(options) {
       offCanonicalHostCount: offCanonicalHost.length,
       fetchErrorCount: fetchErrors.length,
       duplicateCount: duplicateSitemapUrls.length,
+      nonHtmlProductCount: nonHtmlProducts.length,
     },
     anomalies: {
       non200,
@@ -284,6 +292,7 @@ export async function buildSnapshot(options) {
       offCanonicalHost,
       fetchErrors,
       duplicateSitemapUrls,
+      nonHtmlProducts,
     },
     critical,
     healthy: !Object.values(critical).some((value) => value === true || (typeof value === "number" && value > 0)),

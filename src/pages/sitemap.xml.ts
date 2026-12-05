@@ -61,9 +61,18 @@ export const GET: APIRoute = async (context) => {
   let snapshot: SitemapSnapshot;
   try {
     snapshot = await getSitemapSnapshot(env);
-  } catch (error) {
-    console.error("Sitemap data collection failed", error);
-    snapshot = { products: [], parts: [], blogPosts: [], categories: [], subcategories: [] };
+  } catch {
+    // A transient database outage must not publish and cache a truncated sitemap.
+    // Keep diagnostics generic; do not expose database error details.
+    console.error("Sitemap data collection failed");
+    return new Response("Sitemap temporarily unavailable", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Retry-After": "60"
+      }
+    });
   }
   const { products, parts, blogPosts, categories, subcategories } = snapshot;
 

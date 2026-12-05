@@ -1,7 +1,71 @@
 project: tahin-spare-suppliers
 initiative: buyer-intent-seo
 started: 2026-08-16
-updated: 2026-08-30
+updated: 2026-12-05
+index_recovery_20261205:
+  status: authorized_inspection_smoke_verified_pending_full_audit
+  gsc_connection:
+    verified: true
+    credential_reference_documented_in: docs/seo/search-console-mcp-runbook.md
+    tahin_property_owner: true
+    ark_property_owner: true
+    smoke_inspected: 2
+    smoke_indexed: 1
+    smoke_unknown: 1
+    smoke_not_inspected: 140
+    latest_batch_inspected: 8
+    latest_batch_indexed: 2
+    latest_batch_unknown: 5
+    latest_batch_discovered_not_indexed: 1
+    latest_batch_not_inspected: 134
+    full_audit_timeout_seconds: 180
+    offset_pagination_implemented: true
+    api_timeout_seconds: 20
+    sitemap_failure_response_fixed: true
+    latest_tests_passed: 252
+    latest_tests_skipped: 2
+    latest_tests_failed: 0
+    build_status: pass_node_22_23_5
+    project_runtime_pinned: '22.23.5'
+    system_runtime_unchanged: true
+    performance_period: '2026-11-06 through 2026-12-03'
+    performance_product_rows: 63
+    impressions: 732
+    clicks: 26
+  branch: task/seo-index-recovery-20261205
+  owner_reported_gsc_baseline:
+    products: 142
+    indexed: 92
+    historical_server_error: 19
+    discovered_not_indexed: 16
+    crawled_not_indexed: 8
+    unknown_to_google: 7
+    independent_requery: false
+  production_synthetic_crawl:
+    sitemap_urls: 218
+    product_urls: 142
+    profiles: [googlebot_mobile, oai_searchbot, bingbot]
+    non_200_per_profile: 0
+    noindex_per_profile: 0
+    canonical_errors_per_profile: 0
+    non_html_products_per_profile: 0
+    real_crawler_identity_verified: false
+  tooling:
+    configurable_crawler_user_agent: implemented
+    read_only_product_inspection_batch: implemented
+    existing_oauth_reused: true
+  tests:
+    focused_passed: 50
+    full_passed: 251
+    full_skipped: 2
+    full_failed: 0
+  pending:
+    - full_authorized_product_inspection
+    - historical_5xx_url_and_crawl_timestamp_correlation
+    - product_identity_content_and_link_audit
+    - actual_google_recrawl_and_indexing
+    - ark_trading_exact_inventory_url_inspection
+    - indexnow_configuration
 status: client_ui_restoration_production_verified_technical_seo_preserved
 branch: master
 workspace: /home/user/dev/tahin-spare-suppliers
