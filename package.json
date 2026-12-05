@@ -40,7 +40,7 @@
   },
   "overrides": {
     "ws": "$ws",
-    "cross-spawn": "7.1.0",
+    "cross-spawn": "7.1.2",
     "miniflare": {
       "undici": "7.30.1"
     }
