@@ -51,7 +51,7 @@ With that environment variable loaded, run `npm run seo:index-status` from the r
 
 Verified on 2026-12-05: the connection listed `sc-domain:tahinspare.com`, `sc-domain:arktrading.co.jp`, and `https://www.arktrading.co.jp/` with siteOwner permission. A two-URL live inspection returned one indexed and one unknown-to-Google product; 140 were deliberately not inspected. This verifies API connectivity, not a new full indexing baseline.
 
-Ark Trading may reuse the authorized credential, but needs separate property and origin configuration and exact canonical inventory-path inspection (including trailing slashes). Do not run the Tahin batch unchanged on Ark Trading. If authorization expires, renew consent using the existing OAuth client and verify refresh behavior.
+Ark Trading reuses the authorized credential via `npm run seo:ark-index-status -- --offset 0 --limit 8` (load the same protected environment variable described above). The dedicated read-only adapter preserves exact canonical trailing slashes, fixes the Ark domain property and origin, and verifies inventory pages using canonical and og:type metadata. Quote-only inventory need not contain Product JSON-LD. Advance offsets in bounded batches; do not treat the partial exit code as an OAuth failure. Live discovery: 114 localized product URLs, 16 category URLs excluded from 130 single-segment inventory candidates. First eight inspections: 2 indexed, 5 discovered, 1 unknown; 106 uninspected. Do not run the Tahin batch unchanged on Ark. If authorization expires, renew consent using the existing OAuth client and verify refresh behavior.
 
 ## Local MCP registration
 
