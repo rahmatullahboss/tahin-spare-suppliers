@@ -56,7 +56,15 @@ index_recovery_20261205:
     release_cache_live_miss_hit_paths: 5
     release_cache_focused_tests_passed: 10
     production_snapshot_20261206: {urls: 220, http_200: 220, products: 142, brands: 51, categories: 11, blogs: 5, static: 11, technical_anomalies: 0}
-    deployment_metadata_smoke: implemented_live_pass_pending_ci
+    deployment_metadata_smoke: merged_deployed_verified
+    deployment_metadata_smoke_main: 6804aa98abce15b75e52548c4d2db2cd250c7745
+    deployment_metadata_smoke_run: 47661769240
+    cross_site_organic_review: docs/seo/cross-site-organic-performance-2026-12-06.md
+    organic_period_prior: '2026-10-09 through 2026-11-05'
+    organic_period_current: '2026-11-06 through 2026-12-03'
+    tahin_organic_property_totals: {prior_clicks: 72, current_clicks: 83, prior_impressions: 933, current_impressions: 1480}
+    ark_organic_property_totals: {prior_clicks: 202, current_clicks: 167, prior_impressions: 4803, current_impressions: 5455}
+    ark_remaining_category_main: 38cb528a678d499825f7a0114966c32c8bc781c0
     deployment_metadata_smoke_focused_tests: 14
     release_cache_full_tests_passed: 270
     release_cache_evidence: docs/seo/catalogue-release-cache-2026-12-06.md
