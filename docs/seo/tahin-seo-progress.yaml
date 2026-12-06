@@ -65,6 +65,14 @@ index_recovery_20261205:
     tahin_organic_property_totals: {prior_clicks: 72, current_clicks: 83, prior_impressions: 933, current_impressions: 1480}
     ark_organic_property_totals: {prior_clicks: 202, current_clicks: 167, prior_impressions: 4803, current_impressions: 5455}
     ark_remaining_category_main: 38cb528a678d499825f7a0114966c32c8bc781c0
+    organic_review_main: dd1fc4de103fa4dd52f1419b7aace8fc9781292c
+    organic_review_deploy_run: 47674491032
+    model_metadata_recovery: docs/seo/model-metadata-recovery-2026-12-06.md
+    model_metadata_db_verified: 4
+    model_metadata_fresh_http_verified: 4
+    model_metadata_cache_revision: seo-model-metadata-20261206-165446
+    model_metadata_ordinary_cache: verified_miss_hit_4_of_4
+    model_metadata_sitemap_lastmod_verified: 4
     deployment_metadata_smoke_focused_tests: 14
     release_cache_full_tests_passed: 270
     release_cache_evidence: docs/seo/catalogue-release-cache-2026-12-06.md

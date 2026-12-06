@@ -1,0 +1,45 @@
+{
+  "scope": "public.products SEO title and description only; exact old values and timestamp guard; no inventory mutation",
+  "rows": [
+    {
+      "slug": "36-ton-macgregor-crane-hook",
+      "id": "2ab6be9d-4745-4af1-9221-c6a830955b31",
+      "updated_at": "2026-05-07 06:34:04.271833+00",
+      "old_title": "",
+      "old_description": "",
+      "new_title": "MacGregor 36 Ton Marine Deck Crane Hook | Tahin Spare",
+      "new_description": "MacGregor marine deck crane hook, listed capacity 36 ton. Request hook dimensions, identification photos, condition, availability and a quote.",
+      "evidence": "Existing brand, category and body: Deck crane hook; Capacity: 36 Ton. No part number or certification claimed."
+    },
+    {
+      "slug": "bbc-brown-boveri-turbocharger-rr212-6h",
+      "id": "22a7eaac-926d-42be-bfbe-81e2b495845a",
+      "updated_at": "2026-08-24 11:43:50.985515+00",
+      "old_title": "",
+      "old_description": "",
+      "new_title": "BBC Brown Boveri RR212-6H Turbocharger | Tahin Spare",
+      "new_description": "BBC Brown Boveri RR212-6H exhaust gas turbocharger, listed HT No. 343278. Ask for nameplate details, condition, compatibility and a quote.",
+      "evidence": "Model field RR212-6H and body HT No 343278; no current availability or compatibility guarantee."
+    },
+    {
+      "slug": "daihatsu-5dk-20-taiyo-500kva-marine-generator",
+      "id": "11ad99aa-2447-4b0e-8039-d5ae82a42d39",
+      "updated_at": "2026-09-17 05:51:50.976792+00",
+      "old_title": "Daihatsu 5DK-20 for Sale | Tahin Spare Suppliers",
+      "old_description": "Daihatsu 5DK-20 available from Tahin Spare Suppliers, Bangladesh. Contact us for specifications, current availability, price and worldwide shipping.",
+      "new_title": "Daihatsu 5DK-20 500 kVA Marine Generator | Tahin Spare",
+      "new_description": "Daihatsu 5DK-20 generator listing with 500 kVA, 50 Hz, three-phase output. Request engine and alternator details, current availability and a quote.",
+      "evidence": "Existing brand/category, engine number 5Dk 20Z0372; body 500 KVA, 50 Hz, phases 3. No unverified alternator brand or quantity."
+    },
+    {
+      "slug": "macgregor-gl8022-80ton-marine-deck-crane",
+      "id": "034f5aa4-9b69-44c1-befd-93a3232bba5c",
+      "updated_at": "2026-06-12 05:54:57.944768+00",
+      "old_title": "",
+      "old_description": "",
+      "new_title": "MacGregor GL8022 80/55 Ton Marine Deck Crane | Tahin Spare",
+      "new_description": "MacGregor GL8022/MLC/5033-3 marine deck crane, listed 80/55 ton lifting ratings. Request the load chart, nameplate, condition and a quote.",
+      "evidence": "Model field GL8022/MLC/5033-3 and existing body manufacturer MacGREGOR, SWL 80/55 tons depending on radius. No guarantee of inspected condition."
+    }
+  ]
+}
