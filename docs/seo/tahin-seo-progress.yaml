@@ -52,11 +52,25 @@ index_recovery_20261205:
     tahin_public_copy_updated_at_utc: '2026-12-06T03:37:30.218160Z'
     tahin_public_copy_rollback: docs/seo/recovery-product-copy-before-2026-12-06.json
     tahin_daihatsu_spelling_corrected: true
-    tahin_conflicting_model_and_brand_records_unchanged: 5
+    tahin_conflicting_model_and_brand_records_unchanged: 3
+    tahin_identity_nameplate_corrected_urls: 2
+    tahin_identity_nameplate_rollback: docs/seo/recovery-identity-before-2026-12-06.json
+    tahin_keyword_opportunity_updated_urls: 2
+    tahin_keyword_opportunity_rollback: docs/seo/recovery-ranking-before-2026-12-06.json
+    tahin_total_distinct_copy_updates: 13
+    tahin_latest_four_ordinary_request_title_matches: 4
+    tahin_latest_four_sitemap_lastmod_matches: 4
+    tahin_latest_catalogue_revision: seo-recovery-20261206-041147
+    keyword_opportunity_period: '2026-11-06 through 2026-12-03'
+    keyword_query_page_rows: 37
   indexnow:
     runtime_configured: true
     public_verification_http: 200
-    notification_delivery: direct_changed_url_submission_accepted_validation_pending
+    notification_delivery: latest_direct_changed_url_submissions_http_200
+    latest_direct_submission_batches: 2
+    latest_direct_submission_url_count: 4
+    latest_direct_submission_http_status: 200
+    total_distinct_direct_submitted_urls: 13
     direct_submission_http_status: 202
     direct_submission_url_count: 9
     direct_submission_at_utc: '2026-12-06T03:38:01.860Z'
