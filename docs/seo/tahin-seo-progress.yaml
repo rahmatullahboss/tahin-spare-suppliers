@@ -81,7 +81,11 @@ index_recovery_20261205:
     generator_parts_ordinary_http_verified: 6
     generator_parts_sitemap_lastmod_verified: 6
     generator_parts_cache_revision: seo-generator-parts-20261206-171417
-    generator_parts_cache_acceptance: fresh_and_ordinary_match_kv_readback_pending
+    generator_parts_cache_acceptance: verified_kv_miss_hit_6_of_6
+    generator_parts_main: dfc844b9507022019b7d40ccefa9ad1a24c335ec
+    generator_parts_deploy_run: 47678638478
+    buyer_product_search: implemented_local_tests_pending_ci
+    buyer_product_search_result_cap: 24
     yanmar_n18_piston_ring_part_number: original_source_required
     deployment_metadata_smoke_focused_tests: 14
     release_cache_full_tests_passed: 270
