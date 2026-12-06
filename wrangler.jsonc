@@ -8,6 +8,7 @@
     { "pattern": "tahinspare.com", "zone_name": "tahinspare.com", "custom_domain": true },
     { "pattern": "www.tahinspare.com", "zone_name": "tahinspare.com", "custom_domain": true }
   ],
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "observability": {
     "enabled": true
   },

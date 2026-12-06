@@ -108,9 +108,10 @@ export function isCacheablePublicResponse(request: Request, response: Response):
   return mime.includes("text/html");
 }
 
-export function revisionedKey(request: Request, revision: string): Request {
+export function revisionedKey(request: Request, revision: string, releaseId?: string): Request {
   const url = publicCacheUrl(request) ?? new URL(request.url);
   url.searchParams.set("__tahin_catalogue_revision", revision);
+  if (releaseId) url.searchParams.set("__tahin_worker_release", releaseId);
   // Do not reuse pre-pagination category HTML from an older deployment.
   if (/^\/category\/[a-z0-9-]+\/?$/i.test(url.pathname)) url.searchParams.set("__tahin_category_format", "3");
   if (/^\/category\/[a-z0-9-]+\/[a-z0-9-]+\/?$/i.test(url.pathname)) url.searchParams.set("__tahin_subcategory_format", "3");
@@ -149,10 +150,11 @@ export async function serveCatalogHtml(options: {
   request: Request;
   render: () => Promise<Response>;
   versionStore?: CacheVersionStore;
+  releaseId?: string;
   cache?: EdgeResponseCache;
   waitUntil?: (promise: Promise<void>) => void;
 }): Promise<Response> {
-  const { request, render, versionStore, cache, waitUntil } = options;
+  const { request, render, versionStore, releaseId, cache, waitUntil } = options;
   if (!versionStore || !cache || !isAnonymousCatalogRequest(request)) return render();
 
   let revision: string;
@@ -163,7 +165,7 @@ export async function serveCatalogHtml(options: {
     return render();
   }
 
-  const key = revisionedKey(request, revision);
+  const key = revisionedKey(request, revision, releaseId);
   try {
     const hit = await cache.match(key);
     if (hit) return visitorResponse(hit, "HIT");
