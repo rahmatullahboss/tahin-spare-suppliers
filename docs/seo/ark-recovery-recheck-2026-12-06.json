@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-12-06T07:20:02.586Z",
+  "property": "sc-domain:arktrading.co.jp",
+  "rows": [
+    {
+      "url": "https://arktrading.co.jp/inventory/komatsu-530-wheel-loader-8cf97998/",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-530-wheel-loader-8cf97998/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/mitsubishi-mm30-mini-excavator-909f77d6/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/mitsubishi-mm30-mini-excavator-909f77d6/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/furukawa-fl200-1-wheel-loader-53eef0ba/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/furukawa-fl200-1-wheel-loader-53eef0ba/",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/giken-at90-others-387fd21a/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/giken-at90-others-387fd21a/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-308ccr-excavator-1d0151ad/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-308ccr-excavator-1d0151ad/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-ark-3d75c4/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-07T08:39:34Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-ark-3d75c4/",
+      "userCanonical": "https://arktrading.co.jp/inventory/caterpillar-314ccr-excavator-ark-3d75c4/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-315dl-excavator-ark-0d70d4/",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://arktrading.co.jp/inventory/toyota-noah-zwr80g-used_car-b09544dd/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-17T01:59:55Z",
+      "googleCanonical": "https://arktrading.co.jp/inventory/toyota-noah-zwr80g-used_car-b09544dd/",
+      "userCanonical": "https://arktrading.co.jp/inventory/toyota-noah-zwr80g-used_car-b09544dd/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/toyota-crolla-cross-hybrid-z-used_car-6dc3ca73/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-07T09:37:36Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/toyota-crolla-cross-hybrid-z-used_car-6dc3ca73/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/toyota-crolla-cross-hybrid-z-used_car-6dc3ca73/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/caterpillar-307-excavator-4e8e238b/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-19T07:34:36Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-307-excavator-4e8e238b/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/caterpillar-307-excavator-4e8e238b/"
+    },
+    {
+      "url": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-15T01:17:35Z",
+      "googleCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/",
+      "userCanonical": "https://arktrading.co.jp/en/inventory/komatsu-pc25-1-mini_excavator-de7d08b1/"
+    }
+  ]
+}

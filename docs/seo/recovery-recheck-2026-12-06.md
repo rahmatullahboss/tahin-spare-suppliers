@@ -1,0 +1,14 @@
+# Recovery recheck — 2026-12-06
+
+Reinspected all 66 previously excluded canonical URLs using the existing read-only OAuth connection. Four JSON reports: Tahin offsets 00, 19, 35 and Ark recovery recheck. Exact URL and property coverage checked; all 66 returned HTTP 200 on an independent current live fetch. No inspection failures.
+
+| Site | Unknown | Discovered | Crawled not indexed | Historical 5xx | Newly indexed |
+|---|---:|---:|---:|---:|---:|
+| Tahin | 10 | 13 | 8 | 19 | 0 |
+| Ark | 2 | 9 | 5 | 0 | 0 |
+
+12 unknown-to-discovered and 4 discovered-to-unknown transitions across both sites. No last-crawl timestamp changed; do not infer fresh crawl or ranking improvement from status fluctuations. The full 256-URL baseline remains historical, not a new full-site count. No production changes or bulk indexing submissions in this checkpoint.
+
+Run the offline comparison with `npm run seo:recovery-compare` followed by repeated `--baseline CSV` and `--report JSON` arguments. For December 6 use the two December 5 recovery CSVs and the four December 6 recheck reports in this directory. Reports must contain property and rows fields, and exactly cover the baseline URLs without duplicates or failed inspections. No credential or network is needed for the comparison. Reuse the existing read-only inspection adapters to generate fresh reports; avoid unnecessary repeated same-day API calls.
+
+Existing release evidence on Main: 13 Tahin product copy updates and direct IndexNow submissions, Ark localized metadata, category and brand/FAQ corrections. Do not duplicate completed changes. Three unresolved Tahin model/compatibility records require reliable nameplate evidence; genuine CMS-triggered IndexNow delivery remains to be verified. Archived August logs remain unavailable in current Cloudflare retention.

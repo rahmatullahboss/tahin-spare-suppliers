@@ -13,6 +13,7 @@
     "seo:snapshot": "node scripts/seo-growth-snapshot.mjs",
     "seo:index-status": "node scripts/seo-product-index-status.mjs",
     "seo:ark-index-status": "node scripts/seo-ark-index-status.mjs",
+    "seo:recovery-compare": "node scripts/seo-recovery-compare.mjs",
     "search-console:auth": "node scripts/search-console-auth.mjs",
     "search-console:mcp": "node scripts/search-console-mcp.mjs",
     "search-console:audit": "node scripts/search-console-audit.mjs"

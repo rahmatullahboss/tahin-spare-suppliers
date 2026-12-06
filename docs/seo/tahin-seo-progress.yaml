@@ -26,6 +26,17 @@ index_recovery_20261205:
     post_deploy_orphan_affected: 0
     post_deploy_crawl_failures: 0
     historical_5xx_causation: unavailable_cloudflare_retention
+  recovery_recheck_20261206:
+    inspected: 66
+    tahin: {total: 50, server_error: 19, unknown_to_google: 10, discovered_not_indexed: 13, crawled_not_indexed: 8}
+    ark: {total: 16, unknown_to_google: 2, discovered_not_indexed: 9, crawled_not_indexed: 5}
+    newly_indexed: 0
+    last_crawl_timestamp_changed: 0
+    live_http_200: 66
+    unknown_to_discovered: 12
+    discovered_to_unknown: 4
+    comparison: exact_url_and_property_verified
+    next: compare_after_fresh_google_crawl_not_repeated_same_day
   content_recovery:
     audited_urls: 66
     http_200: 66
