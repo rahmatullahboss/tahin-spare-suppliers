@@ -37,6 +37,10 @@ index_recovery_20261205:
     discovered_to_unknown: 4
     comparison: exact_url_and_property_verified
     next: compare_after_fresh_google_crawl_not_repeated_same_day
+    fixed_list_inspection_runner: implemented_local_tests_passed
+    runner_batch_max: 20
+    runner_focused_tests_passed: 11
+    runner_full_tests_passed: 266
   content_recovery:
     audited_urls: 66
     http_200: 66
@@ -107,6 +111,9 @@ index_recovery_20261205:
     lifecycle_full_tests_skipped: 2
     lifecycle_full_tests_failed: 0
     lifecycle_build: pass
+    lifecycle_main: 75173f27cbe0a2822c3465ff01301498cca0bfcb
+    lifecycle_deployment_run: 47632035519
+    lifecycle_production_deployment: success
     authenticated_live_cms_test: blocked_admin_credential_unavailable
     delivery_observability: deployed_ci_smoke_pass
     delivery_observability_main: c8d69f35a70ad4527ce339f8913b50b202524358
