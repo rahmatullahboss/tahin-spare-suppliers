@@ -97,8 +97,14 @@ export async function resolveSourceMessageId(env: RuntimeEnv, source: FollowupCa
     if (reason === "not_found") {
       throw new OriginalThreadUnavailable("Original email is no longer available from Resend (possibly expired retention). Draft is retained; threaded sending is blocked.");
     }
-    if (reason === "rate_limit_exceeded") {
-      throw new Error("Resend lookup rate limit reached. Draft is retained; retry approval later.");
+    if (reason === "rate_limit_exceeded" || reason === "daily_quota_exceeded" || reason === "monthly_quota_exceeded") {
+      const error = new Error(reason === "rate_limit_exceeded"
+        ? "Resend lookup rate limit reached. Draft is retained; retry later."
+        : reason === "daily_quota_exceeded"
+          ? "Resend daily quota exhausted. Draft retained; retry after midnight UTC."
+          : "Resend monthly quota exhausted. Draft retained; check billing/usage.");
+      error.name = "ResendLimitRejected";
+      throw error;
     }
     if (reason === "restricted_api_key" || reason === "invalid_api_key") {
       throw new Error("Resend email lookup is not authorized. Check the provider key permissions; draft is retained.");

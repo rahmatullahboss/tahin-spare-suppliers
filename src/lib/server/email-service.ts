@@ -316,6 +316,17 @@ async function sendPreparedEmail(
     : await resend.emails.send(payload);
 
   if (result.error || !result.data?.id) {
+    const code = result.error?.name;
+    if (code === "daily_quota_exceeded" || code === "monthly_quota_exceeded" || code === "rate_limit_exceeded") {
+      // These explicit HTTP 429 rejections are not ambiguous acceptance.
+      const error = new Error(code === "daily_quota_exceeded"
+        ? "Resend daily email quota exhausted. Retry after midnight UTC."
+        : code === "monthly_quota_exceeded"
+          ? "Resend monthly email quota exhausted. Check the billing/usage page."
+          : "Resend API rate limit reached. Wait briefly before retrying.");
+      error.name = "ResendLimitRejected";
+      throw error;
+    }
     throw new Error(result.error?.message ?? "Resend did not accept the email.");
   }
 

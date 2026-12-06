@@ -376,6 +376,29 @@ test("functional follow-up: ambiguous provider failure is uncertain and never au
   assert.equal(calls,1);
 });
 
+test("explicit provider quota rejection preserves approvals and stops the remaining batch", async () => {
+  const route = await handlers();
+  const env = setup();
+  env.db.sources = [source, {...source, id:"source-002", to_address:"second@example.net"}];
+  await route.POST(context("POST",{action:"create",ids:["source-001","source-002"]}));
+  const ids = [...env.db.drafts.keys()];
+  for (const id of ids) {
+    assert.equal((await route.PATCH(context("PATCH",{action:"approve",id,subject:"Re: Marine engine quotation",body:"Hello"}))).status,200);
+  }
+  let calls = 0;
+  env.send = async () => {calls++; const error = new Error("Resend daily email quota exhausted."); error.name="ResendLimitRejected"; throw error;};
+  const response = await json(await route.POST(context("POST",{action:"send",ids})));
+  assert.equal(calls,1);
+  assert.equal(env.db.sent.length,0);
+  assert.ok((response.results as Row[]).every(r=>r.ok===false&&r.stop===true));
+  assert.ok(ids.every(id=>env.db.drafts.get(id)?.status==="approved"));
+  assert.match(String(env.db.drafts.get(ids[0])?.send_error),/daily email quota/);
+  assert.equal(env.db.drafts.get(ids[1])?.send_error,undefined);
+  env.send = async () => {calls++;return {id:"stored",resendId:"provider"};};
+  assert.equal(((await json(await route.POST(context("POST",{action:"send",ids:[ids[0]]})))).results as Row[])[0].ok,true);
+  assert.equal(calls,2);
+});
+
 test("functional follow-up: fifteen different clients send once each; sixteen rejected", async () => {
   const route = await handlers();
   const env = setup();
