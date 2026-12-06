@@ -11,7 +11,7 @@ import {
   type ContentType
 } from "./repository";
 import { getRuntimeEnv } from "./env";
-import { notifyContentChange } from "./indexnow";
+import { completeIndexNowNotification, notifyContentChange } from "./indexnow";
 import { findProductIdentityConflict } from "../seo";
 
 export async function readJson<T>(request: Request): Promise<T> {
@@ -70,12 +70,7 @@ function queueContentChange(
   type: ContentType,
   slugs: Array<string | undefined>,
 ) {
-  const notification = notifyContentChange(env, type, slugs);
-  if (context.locals.cfContext?.waitUntil) {
-    context.locals.cfContext.waitUntil(notification);
-    return;
-  }
-  void notification;
+  return completeIndexNowNotification(notifyContentChange(env, type, slugs), context.locals.cfContext);
 }
 
 export function createListHandler(type: ContentType): APIRoute {
@@ -112,7 +107,7 @@ export function createListHandler(type: ContentType): APIRoute {
       if (identityError) return identityError;
 
       const item = await createContent(env, type, body);
-      queueContentChange(context, env, type, [item.slug]);
+      await queueContentChange(context, env, type, [item.slug]);
       return Response.json({ item });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Internal server error";
@@ -143,7 +138,7 @@ export function createDetailHandler(type: ContentType): APIRoute {
         await deleteContent(env, type, id);
         if (type !== "blog") await deleteMediaKeys(env.MEDIA_BUCKET, contentMediaKeys(existingItem));
 
-        queueContentChange(context, env, type, [existingItem?.slug]);
+        await queueContentChange(context, env, type, [existingItem?.slug]);
         return Response.json({ ok: true });
       }
 
@@ -163,7 +158,7 @@ export function createDetailHandler(type: ContentType): APIRoute {
       const staleKeys = contentMediaKeys(existingItem).filter((key) => !nextKeys.has(key));
       await deleteMediaKeys(env.MEDIA_BUCKET, staleKeys);
 
-      queueContentChange(context, env, type, [existingItem?.slug, item.slug]);
+      await queueContentChange(context, env, type, [existingItem?.slug, item.slug]);
       return Response.json({ item });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Internal server error";

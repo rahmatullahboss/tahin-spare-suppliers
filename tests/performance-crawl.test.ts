@@ -68,9 +68,12 @@ test("sitemap batches database collections into one Neon transaction", async () 
 test("IndexNow notifications leave the admin response critical path when Cloudflare waitUntil is available", async () => {
   const api = await source("src/lib/server/api.ts");
   const astroEnv = await source("src/env.d.ts");
+  const indexnow = await source("src/lib/server/indexnow.ts");
 
   assert.match(astroEnv, /cfContext\?:/);
-  assert.match(api, /context\.locals\.cfContext\?\.waitUntil/);
+  assert.match(api, /completeIndexNowNotification\(notifyContentChange\(env, type, slugs\), context\.locals\.cfContext\)/);
+  assert.match(indexnow, /executionContext\.waitUntil\(delivery\);\s*return;/);
+  assert.match(indexnow, /await delivery;/);
   assert.match(api, /queueContentChange/);
   assert.doesNotMatch(api, /await notifyContentChange/);
 });
