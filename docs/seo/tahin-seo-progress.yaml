@@ -73,6 +73,16 @@ index_recovery_20261205:
     model_metadata_cache_revision: seo-model-metadata-20261206-165446
     model_metadata_ordinary_cache: verified_miss_hit_4_of_4
     model_metadata_sitemap_lastmod_verified: 4
+    model_metadata_main: ecde613630816111c98995bcb68459c9529fb6d5
+    model_metadata_deploy_run: 47677681857
+    generator_parts_metadata_recovery: docs/seo/generator-parts-metadata-recovery-2026-12-06.md
+    generator_parts_db_verified: 6
+    generator_parts_fresh_http_verified: 6
+    generator_parts_ordinary_http_verified: 6
+    generator_parts_sitemap_lastmod_verified: 6
+    generator_parts_cache_revision: seo-generator-parts-20261206-171417
+    generator_parts_cache_acceptance: fresh_and_ordinary_match_kv_readback_pending
+    yanmar_n18_piston_ring_part_number: original_source_required
     deployment_metadata_smoke_focused_tests: 14
     release_cache_full_tests_passed: 270
     release_cache_evidence: docs/seo/catalogue-release-cache-2026-12-06.md
