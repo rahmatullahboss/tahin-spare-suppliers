@@ -134,6 +134,20 @@ export function findProductIdentityConflict(source: ProductIdentitySource): stri
   return undefined;
 }
 
+/** Describe the real catalogue categories rather than promising every brand's engine and spare-parts range. */
+export function resolveBrandInventorySeo(brand: string, products: ReadonlyArray<{ category?: string }>) {
+  const name = cleanText(brand) || "Marine Equipment";
+  const categories = [...new Map(products.map(product => cleanText(product.category))
+    .filter(category => category && !/^uncategorized$/i.test(category))
+    .map(category => [category.toLowerCase(), category] as const)).values()].sort((a, b) => a.localeCompare(b));
+  const subject = categories.length === 1 ? categories[0] : "Equipment Inventory";
+  const suffix = ` | ${SITE_NAME}`;
+  const title = `${truncateAtWord(`${name} ${subject}`, TITLE_MAX_LENGTH - suffix.length)}${suffix}`;
+  const inventory = categories.length ? categories.slice(0, 3).join(", ") + (categories.length > 3 ? " and other listed equipment" : "") : "equipment";
+  const description = truncateAtWord(`Browse ${name} ${inventory} listings. Request model details, condition, current availability and export quotes from ${SITE_NAME}.`, META_MAX_LENGTH);
+  return { title, description };
+}
+
 export function resolveCategorySeo(source: { slug: string; value: string }): { title: string; description: string } {
   if (source.slug === "spare-parts") {
     return {

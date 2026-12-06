@@ -41,6 +41,14 @@ index_recovery_20261205:
     runner_batch_max: 20
     runner_focused_tests_passed: 11
     runner_full_tests_passed: 266
+    runner_main: 6a82b5b97ed8bb898d78b87141a830c0ceb1b1b2
+    runner_deployment_run: 47632381682
+    runner_deployment: success
+    inventory_backed_brand_metadata: implemented_pending_ci_build
+    brand_metadata_focused_tests_passed: 34
+    brand_metadata_full_tests_passed: 270
+    brand_metadata_build: local_timeout_pending_ci
+    brand_metadata_evidence: docs/seo/brand-inventory-metadata-2026-12-06.md
   content_recovery:
     audited_urls: 66
     http_200: 66
