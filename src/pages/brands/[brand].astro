@@ -2,7 +2,7 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProductGrid from "../../components/ProductGrid.astro";
-import { absoluteUrl, toUrlSlug } from "../../lib/seo";
+import { absoluteUrl, resolveBrandInventorySeo, toUrlSlug } from "../../lib/seo";
 import { canonicalizeBrand } from "../../lib/inventory-quality";
 import { getRuntimeEnv } from "../../lib/server/env";
 import { listBrandProductSummaries } from "../../lib/server/repository";
@@ -30,8 +30,7 @@ if (!brandName || brandProducts.length === 0) {
   });
 }
 
-const title = `${brandName} Marine Engines & Spare Parts | Tahin Spare Suppliers`;
-const description = `Browse ${brandName} marine engine, generator and spare-parts inventory from Tahin Spare Suppliers, Bangladesh. Request specifications, current availability, price and worldwide shipping.`;
+const { title, description, heading } = resolveBrandInventorySeo(brandName, brandProducts.map(product => product.category));
 const canonicalPath = `/brands/${brandSlug}`;
 ---
 
@@ -45,8 +44,8 @@ const canonicalPath = `/brands/${brandSlug}`;
     <div class="overlay"></div>
     <div class="hero-content">
       {managedBrand?.displayLogoUrl && <img class="brand-hero-logo" src={managedBrand.displayLogoUrl} alt={`${brandName} logo`} />}
-      <h1>{brandName} Marine Equipment & Spare Parts</h1>
-      <p>Current listed models and components available for direct quote and worldwide export.</p>
+      <h1>{heading}</h1>
+      <p>Browse listed models and components. Request current availability, quotation and shipping details.</p>
     </div>
   </section>
 
