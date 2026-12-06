@@ -183,7 +183,7 @@ export const POST: APIRoute = async (context) => {
       return Response.json({ error: "Select valid items (up to 50 drafts or 15 sends)." }, { status: 400 });
     }
     const sql = getDb(env);
-    const results: { id: string; ok: boolean; error?: string }[] = [];
+    const results: { id: string; ok: boolean; error?: string; stop?: boolean }[] = [];
     if (action === "create") {
       // A full 50-client batch previously performed all database + provider
       // round trips serially. Bound concurrency to avoid long Worker requests
@@ -227,7 +227,12 @@ export const POST: APIRoute = async (context) => {
     // Only this authenticated explicit action can trigger the provider.
     const signatureSettings = await getEmailSignatureSettings(env);
     const signature = renderEmailSignatureHtml(signatureSettings);
+    let limitError = "";
     for (const id of ids) {
+      if (limitError) {
+        results.push({ id, ok: false, error: "Not attempted: " + limitError, stop: true });
+        continue;
+      }
       let claimed: Draft | undefined;
       let providerAttempted = false;
       try {
@@ -299,23 +304,25 @@ export const POST: APIRoute = async (context) => {
         results.push({ id, ok: true });
       } catch (error) {
         const message = error instanceof Error ? error.message : "Delivery state uncertain.";
+        const limitRejected = error instanceof Error && error.name === "ResendLimitRejected";
+        if (limitRejected) limitError = message;
         if (claimed) {
-          if (providerAttempted) {
+          if (providerAttempted && !limitRejected) {
             // Do not replay an ambiguous send: Resend may already have accepted it.
             await sql.query(
               "UPDATE email_followup_drafts SET status = 'uncertain', send_error = $2, updated_at = NOW() WHERE id = $1 AND status = 'sending'",
               [id, message.slice(0, 1000)]
             ).catch((saveError: unknown) => console.error("Could not persist uncertain send:", saveError));
           } else {
-            // Preflight failed before contacting Resend. The approved draft is
-            // safe to edit and retry after the operator fixes the problem.
+            // No acceptance: preflight failure or explicit provider quota rejection.
+            // Preserve approval; never retry automatically.
             await sql.query(
               "UPDATE email_followup_drafts SET status = 'approved', send_error = $2, updated_at = NOW() WHERE id = $1 AND status = 'sending' AND resend_id = ''",
               [id, message.slice(0, 1000)]
             ).catch((saveError: unknown) => console.error("Could not restore preflight draft:", saveError));
           }
         }
-        results.push({ id, ok: false, error: message });
+        results.push({ id, ok: false, error: message, ...(limitRejected ? { stop: true } : {}) });
       }
     }
     return Response.json({ results });
