@@ -22,4 +22,11 @@ Do not bulk-update inventory data, availability dates, prices, or titles with co
 - Ten of 16 rendered a sold-out badge but shared generic export-ready/verified descriptions. The source templates used fixed text rather than inventory status.
 - Furukawa FL200-1 Japanese H1 describes an excavator, English H1 describes a wheel loader. Verify the stored category, photos and source inventory before correcting the translation.
 - The Ark task branch task/seo-inventory-metadata-20261205 implements shared status-aware bilingual descriptions and removes blanket verification/export-ready claims, without changing stored products, canonical URLs, or deleting sold inventory.
-- Focused tests 12/12; build passed. Full Astro check timed out at 45 seconds; not a type-check PASS. Ark deployment not performed in this checkpoint.
+- Focused tests 12/12; build passed. Full Astro check initially timed out at 45 seconds.
+
+## 2026-12-06 follow-up
+
+- Ark PR #6 merged at e41c19bf; local Astro check (249 files, zero errors/warnings, 25 hints), 330/330 tests, build and Wrangler dry-run passed. Hosted CI did not start due to GitHub billing/spending restrictions. Authorized local Worker deployment succeeded; version b3d15a17-8403-44f3-aa87-4e587e55ace7. All 16 recovery URLs are HTTP 200 with status-aware metadata, correct canonical and three hreflang tags; all ten sold-out pages describe sold-out status.
+- Furukawa FL200-1: Production D1 category wheel_loader, English name and model agree. Independent model listing https://toku-world.com/stock/wheel_loader/1496 corroborates the equipment type (not unit-specific specs). Guarded one-row Japanese label correction from フルカワ FL200-1 油圧ショベル to フルカワ FL200-1 ホイールローダー; updated_at also advanced. English name, slug, brand, model, category, status unchanged. Both localized live pages return 200, correct title/H1 and sold-out wording. No newsletter sent. Other conflicting product facts remain unmodified.
+- Tahin: public Daihatsu spelling issue reconfirmed. No authorized local database connection environment is present; use authenticated CMS for verified corrections. Do not infer conflicting equipment model numbers.
+- IndexNow: added bounded delivery outcome telemetry without exposing credentials, URLs, request/response bodies or exception details; tests distinguish HTTP 200, 202, rejection and network failure. Real external submission not verified; no unchanged content submitted merely to test delivery.

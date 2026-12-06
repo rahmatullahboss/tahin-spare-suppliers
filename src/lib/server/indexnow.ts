@@ -67,8 +67,16 @@ export async function notifyIndexNow(
       }),
     });
 
-    return response.status === 200 || response.status === 202 ? "accepted" : "rejected";
+    const accepted = response.status === 200 || response.status === 202;
+    const outcome = response.status === 200 ? "received" : response.status === 202 ? "validation_pending" : "rejected";
+    // Log only delivery metadata: never the request body, verification value,
+    // response body, or URLs that could contain query parameters.
+    const event = { outcome, httpStatus: response.status, urlCount: urlList.length };
+    if (accepted) console.info("indexnow_submission", event);
+    else console.warn("indexnow_submission", event);
+    return accepted ? "accepted" : "rejected";
   } catch {
+    console.warn("indexnow_submission", { outcome: "network_error", httpStatus: null, urlCount: urlList.length });
     return "error";
   }
 }
