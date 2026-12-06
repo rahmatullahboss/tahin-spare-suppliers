@@ -38,6 +38,21 @@ index_recovery_20261205:
     ark_main: e41c19bfa7056048d434a93e3296d36e490401a3
     ark_furukawa_ja_title_corrected: true
     ark_furukawa_guarded_rows_updated: 1
+    ark_category_release_main: d3ce3930ce3df97b5e506955261c3ebdc69b35ef
+    ark_category_bilingual_metadata_urls: 10
+    ark_category_live_stock_count_matches: 10
+    ark_brand_faq_release_main: ba7f365103a11f1d4fbe74a076437434e1afb9d4
+    ark_brand_faq_worker_version: 2d9dac19-c1ad-491a-b552-87aa5099c206
+    ark_brand_live_title_stock_canonical_matches: 10
+    ark_category_faq_schema_matches: 10
+    ark_replaced_old_faq_lines: 96
+    ark_new_localized_faq_pairs: 30
+    ark_settings_sha256_readback_matches: 4
+    ark_local_regression_tests_passed: 334
+    ark_hosted_ci: blocked_by_account_billing_local_verified
+    ark_recovery_pr: https://github.com/rahmatullahboss/ark-trading-b2b/pull/8
+    tahin_pr20_main: 00d7ca2ef7348327d7ffc334fa7e6032f87f153a
+    tahin_pr20_deployment: success_run_47612462836
     tahin_production_inventory_data_modified: true
     tahin_product_data_access: authorized_supabase_connector_verified_production_project
     tahin_public_copy_rows_updated: 9
