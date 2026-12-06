@@ -46,8 +46,8 @@ index_recovery_20261205:
     tahin_sitemap_lastmod_updated_urls: 9
     tahin_catalogue_revision_write: success
     tahin_catalogue_revision: seo-recovery-20261206-033730
-    tahin_catalogue_revision_readback: propagation_not_confirmed
-    tahin_ordinary_request_fresh_metadata_urls: 1
+    tahin_catalogue_revision_readback: ordinary_request_freshness_verified
+    tahin_ordinary_request_fresh_metadata_urls: 9
     tahin_ordinary_request_http_200_urls: 9
     tahin_public_copy_updated_at_utc: '2026-12-06T03:37:30.218160Z'
     tahin_public_copy_rollback: docs/seo/recovery-product-copy-before-2026-12-06.json
