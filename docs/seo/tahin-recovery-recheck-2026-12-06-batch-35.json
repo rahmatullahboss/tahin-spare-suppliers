@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-12-06T07:19:17.046Z",
+  "property": "sc-domain:tahinspare.com",
+  "rows": [
+    {
+      "url": "https://tahinspare.com/products/yanmar-n21-engine-spare-parts",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-m280-engine-spare-parts",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-dl22-engine-spare-parts",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-dk-32-marine-engine-genuine-spare-parts-for-sale",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/diatshu-d618-engine-spare-parts",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/used-yanmar-6khl-stm-taiyo-350kva-marine-generator-set",
+      "status": "unknown_to_google",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-5l16-24-used-marine-engine-spare-parts",
+      "status": "discovered_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Discovered - currently not indexed",
+      "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+      "lastCrawlTime": null,
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-s165l-sn-450kva-marine-generator",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-09-23T01:23:34Z",
+      "googleCanonical": "https://tahinspare.com/products/yanmar-s165l-sn-450kva-marine-generator",
+      "userCanonical": "https://tahinspare.com/products/yanmar-s165l-sn-450kva-marine-generator"
+    },
+    {
+      "url": "https://tahinspare.com/products/sulzer-rnd76-marine-cylinder-liner",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-09-24T18:05:04Z",
+      "googleCanonical": "https://tahinspare.com/products/sulzer-rnd76-marine-cylinder-liner",
+      "userCanonical": "https://tahinspare.com/products/sulzer-rnd76-marine-cylinder-liner"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-l70mc-marine-cylinder-liner",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-09-05T15:36:15Z",
+      "googleCanonical": "https://tahinspare.com/products/man-bw-l70mc-marine-cylinder-liner",
+      "userCanonical": "https://tahinspare.com/products/man-bw-l70mc-marine-cylinder-liner"
+    },
+    {
+      "url": "https://tahinspare.com/products/bw-k74ef-marine-cylinder-liner",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-09-28T03:06:23Z",
+      "googleCanonical": "https://tahinspare.com/products/bw-k74ef-marine-cylinder-liner",
+      "userCanonical": "https://tahinspare.com/products/bw-k74ef-marine-cylinder-liner"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-k67gf-marine-cylinder-liner",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-09-26T10:44:04Z",
+      "googleCanonical": "https://tahinspare.com/products/man-bw-k67gf-marine-cylinder-liner",
+      "userCanonical": "https://tahinspare.com/products/man-bw-k67gf-marine-cylinder-liner"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-cummins-vta-28-marine-engine",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-09-09T18:44:01Z",
+      "googleCanonical": "https://tahinspare.com/products/used-cummins-vta-28-marine-engine",
+      "userCanonical": "https://tahinspare.com/products/used-cummins-vta-28-marine-engine"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3516-marine-generator-for-sale",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-10-04T16:35:35Z",
+      "googleCanonical": "https://tahinspare.com/products/caterpillar-3516-marine-generator-for-sale",
+      "userCanonical": "https://tahinspare.com/products/caterpillar-3516-marine-generator-for-sale"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-advance-hc1200-marine-gearbox",
+      "status": "crawled_not_indexed",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "pageFetchState": "SUCCESSFUL",
+      "lastCrawlTime": "2026-11-10T11:27:55Z",
+      "googleCanonical": "https://tahinspare.com/products/used-advance-hc1200-marine-gearbox",
+      "userCanonical": "https://tahinspare.com/products/used-advance-hc1200-marine-gearbox"
+    }
+  ]
+}

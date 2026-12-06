@@ -1,0 +1,196 @@
+{
+  "generatedAt": "2026-12-06T07:17:53.115Z",
+  "property": "sc-domain:tahinspare.com",
+  "rows": [
+    {
+      "url": "https://tahinspare.com/products/caterpillar-generator",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-04T05:03:21Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3406di-marine-generator",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-25T05:45:42Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-s165l-en-500kva-marine-generator",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-23T05:00:55Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/used-niigata-6l26hlx-marine-genset",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-22T05:41:33Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/self-starting-motor-for-yanmar-n18-n121",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-25T06:35:40Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/sulzer-rnd90m-marine-cylinder-liner",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-28T23:30:06Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/sulzer-rnd68-marine-cylinder-liner",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-16T06:58:48Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-s60-cylinder-liner-new",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-20T18:21:54Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-c-12-marine-engine-455bhp",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-10T13:09:03Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-d399-marine-engine",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-25T18:18:29Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3512-dita-marine-engine",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-23T01:37:58Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/used-caterpillar-cat-3406-250kva-generator-set",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-09T16:29:13Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/used-tsuji-36-ton-electro-hydraulic-deck-crane",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-05T00:27:09Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/used-tsuji-30-ton-electro-hydraulic-deck-crane",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-20T07:52:33Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/used-macgregor-gl4524-marine-deck-crane-45-ton",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-12T17:42:43Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/hagglunds-motor-mb-84-3800-for-sale",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-19T02:30:33Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-dra-3l-reversible-reduction-gearbox-marine",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-22T15:22:00Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/used-mitsubishi-met53sd-marine-turbocharger",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-26T21:55:25Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    },
+    {
+      "url": "https://tahinspare.com/products/sdmo-john-deere-250kva-diesel-generator-set",
+      "status": "server_error",
+      "verdict": "NEUTRAL",
+      "coverageState": "Server error (5xx)",
+      "pageFetchState": "SERVER_ERROR",
+      "lastCrawlTime": "2026-08-19T02:08:06Z",
+      "googleCanonical": null,
+      "userCanonical": null
+    }
+  ]
+}
