@@ -38,13 +38,32 @@ index_recovery_20261205:
     ark_main: e41c19bfa7056048d434a93e3296d36e490401a3
     ark_furukawa_ja_title_corrected: true
     ark_furukawa_guarded_rows_updated: 1
-    tahin_production_inventory_data_modified: false
-    tahin_product_data_access: authorized_local_database_environment_unavailable
+    tahin_production_inventory_data_modified: true
+    tahin_product_data_access: authorized_supabase_connector_verified_production_project
+    tahin_public_copy_rows_updated: 9
+    tahin_public_copy_live_verified_urls: 9
+    tahin_public_copy_live_verified_mode: no_cache
+    tahin_sitemap_lastmod_updated_urls: 9
+    tahin_catalogue_revision_write: success
+    tahin_catalogue_revision: seo-recovery-20261206-033730
+    tahin_catalogue_revision_readback: ordinary_request_freshness_verified
+    tahin_ordinary_request_fresh_metadata_urls: 9
+    tahin_ordinary_request_http_200_urls: 9
+    tahin_public_copy_updated_at_utc: '2026-12-06T03:37:30.218160Z'
+    tahin_public_copy_rollback: docs/seo/recovery-product-copy-before-2026-12-06.json
+    tahin_daihatsu_spelling_corrected: true
+    tahin_conflicting_model_and_brand_records_unchanged: 5
   indexnow:
     runtime_configured: true
     public_verification_http: 200
-    notification_delivery: pending_real_content_change
-    delivery_observability: implemented_local_verified_pending_deployment
+    notification_delivery: direct_changed_url_submission_accepted_validation_pending
+    direct_submission_http_status: 202
+    direct_submission_url_count: 9
+    direct_submission_at_utc: '2026-12-06T03:38:01.860Z'
+    worker_content_change_delivery: pending_actual_cms_mutation
+    delivery_observability: deployed_ci_smoke_pass
+    delivery_observability_main: c8d69f35a70ad4527ce339f8913b50b202524358
+    delivery_observability_deployment_run: 47589050659
   ark_audit:
     adapter: implemented_smoke_verified
     product_urls: 114
@@ -124,7 +143,7 @@ index_recovery_20261205:
     - ark_remaining_localized_identity_review_if_needed
     - actual_google_recrawl_and_indexing
     - ark_trading_16_nonindexed_url_recovery
-    - indexnow_real_content_change_delivery_verification
+    - indexnow_key_validation_and_worker_cms_notification_verification
 status: client_ui_restoration_production_verified_technical_seo_preserved
 branch: master
 workspace: /home/user/dev/tahin-spare-suppliers
