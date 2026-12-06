@@ -41,6 +41,18 @@ index_recovery_20261205:
     runner_batch_max: 20
     runner_focused_tests_passed: 11
     runner_full_tests_passed: 266
+    runner_main: 6a82b5b97ed8bb898d78b87141a830c0ceb1b1b2
+    runner_deployment: success_run_47632381682
+    inventory_backed_brand_metadata_main: bc82851ad151b050819b14da8491133d5d9d9094
+    brand_metadata_production_deployment: success_run_47634551893
+    brand_metadata_live_verified_urls: 53
+    brand_metadata_cache_mismatch_before: 4
+    brand_metadata_cache_mismatch_after: 0
+    brand_metadata_catalogue_revision: seo-brand-release-bc82851-1796552002449
+    release_cache_namespace: implemented_pending_ci
+    release_cache_focused_tests_passed: 10
+    release_cache_full_tests_passed: 270
+    release_cache_evidence: docs/seo/catalogue-release-cache-2026-12-06.md
   content_recovery:
     audited_urls: 66
     http_200: 66

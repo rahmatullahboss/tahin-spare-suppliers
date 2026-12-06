@@ -4,7 +4,7 @@ import { canUseCatalogueEntryCache, fastPublicNotFound, type CacheEntryEnvironme
 import { addSecurityHeaders } from "./lib/server/security-headers";
 import { servePublicImage, type PublicImageEnvironment } from "./lib/server/public-image";
 
-type WorkerEnvironment = Parameters<typeof handle>[1] & CacheEntryEnvironment & PublicImageEnvironment & { SESSION?: CacheVersionStore };
+type WorkerEnvironment = Parameters<typeof handle>[1] & CacheEntryEnvironment & PublicImageEnvironment & { SESSION?: CacheVersionStore; CF_VERSION_METADATA?: { id: string } };
 
 export default {
   async fetch(request: Request, env: WorkerEnvironment, ctx: ExecutionContext): Promise<Response> {
@@ -20,13 +20,16 @@ export default {
         typeof caches !== "undefined" ? caches.default : undefined, promise => ctx.waitUntil(promise));
       if (image) return image;
     }
-    if (!env.SESSION || !normalRuntime || !isAnonymousCatalogRequest(request)) {
+    const releaseId = env.CF_VERSION_METADATA?.id?.trim();
+    // Never fall back to a previous deployment’s cache namespace.
+    if (!releaseId || !env.SESSION || !normalRuntime || !isAnonymousCatalogRequest(request)) {
       return render();
     }
     const response = await serveCatalogHtml({
       request,
       render,
       versionStore: env.SESSION,
+      releaseId,
       cache: typeof caches !== "undefined" ? caches.default : undefined,
       waitUntil: promise => ctx.waitUntil(promise),
     });
