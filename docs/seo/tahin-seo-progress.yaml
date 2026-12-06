@@ -1,7 +1,7 @@
 project: tahin-spare-suppliers
 initiative: buyer-intent-seo
 started: 2026-08-16
-updated: 2026-12-05
+updated: 2026-12-06
 index_recovery_20261205:
   status: full_same_day_batch_audit_complete_recovery_in_progress
   full_audit_20261205:
@@ -32,11 +32,19 @@ index_recovery_20261205:
     evidence: docs/seo/recovery-content-audit-2026-12-05.json
     correction_queue: docs/seo/recovery-content-review-2026-12-05.md
     ark_sold_out_with_generic_metadata: 10
-    production_inventory_data_modified: false
+    ark_metadata_live_verified_urls: 16
+    ark_sold_out_metadata_corrected_urls: 10
+    ark_deployment_version: b3d15a17-8403-44f3-aa87-4e587e55ace7
+    ark_main: e41c19bfa7056048d434a93e3296d36e490401a3
+    ark_furukawa_ja_title_corrected: true
+    ark_furukawa_guarded_rows_updated: 1
+    tahin_production_inventory_data_modified: false
+    tahin_product_data_access: authorized_local_database_environment_unavailable
   indexnow:
     runtime_configured: true
     public_verification_http: 200
     notification_delivery: pending_real_content_change
+    delivery_observability: implemented_local_verified_pending_deployment
   ark_audit:
     adapter: implemented_smoke_verified
     product_urls: 114
@@ -113,7 +121,7 @@ index_recovery_20261205:
   pending:
     - historical_5xx_archived_evidence_if_available
     - product_identity_correction_and_verified_content_expansion
-    - ark_localized_metadata_release_and_translation_review
+    - ark_remaining_localized_identity_review_if_needed
     - actual_google_recrawl_and_indexing
     - ark_trading_16_nonindexed_url_recovery
     - indexnow_real_content_change_delivery_verification

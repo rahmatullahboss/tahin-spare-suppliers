@@ -91,6 +91,26 @@ test("IndexNow submits only canonical Tahin URLs with explicit key location", as
   });
 });
 
+test("IndexNow delivery telemetry distinguishes receipt, validation, rejection and network failure without sensitive data", async (t) => {
+  const info = t.mock.method(console, "info", () => {});
+  const warn = t.mock.method(console, "warn", () => {});
+  const env = { INDEXNOW_KEY: "fixture-verification-123" };
+  const urls = ["https://tahinspare.com/products/example?query=fixture-private-value"];
+  for (const status of [200, 202, 429]) {
+    const result = await notifyIndexNow(env, urls, async () => new Response(null, { status }));
+    assert.equal(result, status === 429 ? "rejected" : "accepted");
+  }
+  assert.equal(await notifyIndexNow(env, urls, async () => { throw new Error("fixture-private-error"); }), "error");
+  const events = [...info.mock.calls, ...warn.mock.calls].map(call => call.arguments);
+  assert.deepEqual(events, [
+    ["indexnow_submission", { outcome: "received", httpStatus: 200, urlCount: 1 }],
+    ["indexnow_submission", { outcome: "validation_pending", httpStatus: 202, urlCount: 1 }],
+    ["indexnow_submission", { outcome: "rejected", httpStatus: 429, urlCount: 1 }],
+    ["indexnow_submission", { outcome: "network_error", httpStatus: null, urlCount: 1 }],
+  ]);
+  assert.doesNotMatch(JSON.stringify(events), /fixture-|https:\/\//);
+});
+
 test("content admin API notifies IndexNow after create update and delete", async () => {
   const api = await source("src/lib/server/api.ts");
   const keyRoute = await source("src/pages/indexnow-key.txt.ts");
