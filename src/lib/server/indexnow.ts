@@ -81,6 +81,26 @@ export async function notifyIndexNow(
   }
 }
 
+/** Keep a notification alive on Workers; await the bounded delivery when no execution context exists. */
+export async function completeIndexNowNotification(
+  notification: Promise<IndexNowResult>,
+  executionContext?: { waitUntil(promise: Promise<unknown>): void },
+): Promise<void> {
+  const delivery = notification.catch(() => {
+    // An already-committed content write must not become a misleading HTTP 500.
+    console.warn("indexnow_submission", { outcome: "unexpected_error", httpStatus: null });
+  });
+  if (typeof executionContext?.waitUntil === "function") {
+    try {
+      executionContext.waitUntil(delivery);
+      return;
+    } catch {
+      // If scheduling is unavailable, keep the request alive until delivery settles.
+    }
+  }
+  await delivery;
+}
+
 export async function notifyContentChange(
   env: IndexNowEnv,
   type: IndexNowContentType,

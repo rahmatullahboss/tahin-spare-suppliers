@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { requireAdminRequest } from "../../../lib/server/api";
 import { ensureSchema, getDb } from "../../../lib/server/db";
-import { notifyContentChange } from "../../../lib/server/indexnow";
+import { completeIndexNowNotification, notifyContentChange } from "../../../lib/server/indexnow";
 
 export const prerender = false;
 
@@ -37,8 +37,7 @@ export const POST: APIRoute = async (context) => {
     );
     if (!restored.length) return Response.json({ error: "Post is not in Trash." }, { status: 404 });
     const notification = notifyContentChange(env, "blog", [String(restored[0].slug)]);
-    if (context.locals.cfContext?.waitUntil) context.locals.cfContext.waitUntil(notification);
-    else await notification;
+    await completeIndexNowNotification(notification, context.locals.cfContext);
     return Response.json({ ok: true, slug: restored[0].slug });
   } catch (error) {
     console.error("Blog restore error:", error);

@@ -100,7 +100,14 @@ index_recovery_20261205:
     direct_submission_http_status: 202
     direct_submission_url_count: 9
     direct_submission_at_utc: '2026-12-06T03:38:01.860Z'
-    worker_content_change_delivery: pending_actual_cms_mutation
+    worker_content_change_delivery: pending_actual_authenticated_cms_mutation
+    lifecycle_fallback: tested_await_when_wait_until_missing_or_throws
+    lifecycle_focused_tests_passed: 14
+    lifecycle_full_tests_passed: 263
+    lifecycle_full_tests_skipped: 2
+    lifecycle_full_tests_failed: 0
+    lifecycle_build: pass
+    authenticated_live_cms_test: blocked_admin_credential_unavailable
     delivery_observability: deployed_ci_smoke_pass
     delivery_observability_main: c8d69f35a70ad4527ce339f8913b50b202524358
     delivery_observability_deployment_run: 47589050659
