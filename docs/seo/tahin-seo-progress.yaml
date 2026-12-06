@@ -49,8 +49,15 @@ index_recovery_20261205:
     brand_metadata_cache_mismatch_before: 4
     brand_metadata_cache_mismatch_after: 0
     brand_metadata_catalogue_revision: seo-brand-release-bc82851-1796552002449
-    release_cache_namespace: implemented_pending_ci
+    release_cache_namespace: deployed_live_verified
+    release_cache_main: a6b0caa5d62dcf85b2f87552df71a4022ac3636a
+    release_cache_deployment: success_run_47656553197
+    release_cache_live_binding_verified: true
+    release_cache_live_miss_hit_paths: 5
     release_cache_focused_tests_passed: 10
+    production_snapshot_20261206: {urls: 220, http_200: 220, products: 142, brands: 51, categories: 11, blogs: 5, static: 11, technical_anomalies: 0}
+    deployment_metadata_smoke: implemented_live_pass_pending_ci
+    deployment_metadata_smoke_focused_tests: 14
     release_cache_full_tests_passed: 270
     release_cache_evidence: docs/seo/catalogue-release-cache-2026-12-06.md
   content_recovery:

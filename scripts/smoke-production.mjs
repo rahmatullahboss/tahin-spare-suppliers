@@ -1,3 +1,5 @@
+import { checkCatalogueFreshness } from "./smoke-catalogue-freshness.mjs";
+
 const baseUrl = (process.env.SMOKE_BASE_URL || "https://tahinspare.com").replace(/\/$/, "");
 const attempts = Number.parseInt(process.env.SMOKE_ATTEMPTS || "6", 10);
 const delayMs = Number.parseInt(process.env.SMOKE_DELAY_MS || "3000", 10);
@@ -34,6 +36,10 @@ async function checkWithRetry(check) {
       const html = await response.text();
 
       if (response.ok && check.validate(html)) {
+        if (baseUrl === "https://tahinspare.com") {
+          const cache = await checkCatalogueFreshness(`${baseUrl}${check.path}`);
+          console.log(`PASS ${check.path} — ${cache}, fresh metadata matches`);
+        }
         console.log(`PASS ${check.path} (${response.status}) — ${check.description}`);
         return;
       }
