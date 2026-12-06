@@ -46,10 +46,15 @@ const DEFAULT_INTROS: Record<string, Omit<CategoryIntroCopy, "heading">> = {
     uses: "Anchor type, chain grade, link size and overall length are selected to suit vessel requirements and applicable marine standards.",
     guidance: "Confirm anchor weight and type, chain diameter and grade, required length and any class or certification requirements."
   },
+  "turbocharger": {
+    description: "Marine exhaust-gas turbochargers use energy from engine exhaust to compress intake air. Matching the original maker, frame size and configuration is essential when identifying replacements.",
+    uses: "Browse the listed turbochargers for marine diesel engines, including model-specific units and components. Compatibility depends on the engine and turbocharger specification rather than appearance alone.",
+    guidance: "For a quotation, send clear turbocharger and engine nameplate photos, complete model and serial numbers, part numbers and the required scope of supply. Confirm condition and fitment before ordering."
+  },
   "marine-pump": {
     description: "Marine pumps move water, fuel, oil and other fluids through shipboard piping and machinery systems.",
     uses: "Depending on their design, pumps are used for cooling, bilge and ballast duties, firefighting, fuel transfer and other vessel services.",
-    guidance: "For a pump enquiry, share the maker, model, liquid handled, required flow, head or pressure, RPM and material specifications."
+    guidance: "For a pump enquiry, share the maker, model, liquid handled, required flow, head or pressure, RPM, rotation and material specifications. Request a current quotation and check connection dimensions before ordering."
   }
 };
 

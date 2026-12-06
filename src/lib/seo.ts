@@ -144,12 +144,38 @@ export function resolveCategorySeo(source: { slug: string; value: string }): { t
   if (source.slug === "turbocharger") {
     return {
       title: "Marine Turbocharger Supplier | Tahin Spare Suppliers",
-      description: "Browse marine turbocharger listings by brand and model. Request condition, specifications, availability, price and shipping details from Tahin Spare Suppliers."
+      description: "Find marine exhaust-gas turbocharger listings by maker and model. Send the nameplate, engine model and part number for a quote and availability check."
+    };
+  }
+  if (source.slug === "marine-pump") {
+    return {
+      title: "Marine Pump Supplier | Shipboard Pumps | Tahin Spare Suppliers",
+      description: "Browse marine pump listings for cooling, seawater and other shipboard duties. Send maker, model, flow and head for a quote and compatibility check."
     };
   }
   return {
     title: `${source.value} Supplier & Exporter | ${SITE_NAME}`,
     description: `Browse current ${source.value} listings by brand and model. Request specifications, condition, availability, price and worldwide shipping from ${SITE_NAME}.`
+  };
+}
+
+export function resolveBrandInventorySeo(brand: string, categories: readonly string[]): { title: string; description: string; heading: string } {
+  const name = cleanText(brand) || "Marine";
+  const groups = new Set(categories.map(toUrlSlug));
+  const equipment = groups.size === 1 && (groups.has("diesel-gas-generator-set") || groups.has("diesel-generator-set"))
+    ? "Generator Sets"
+    : groups.size === 1 && groups.has("turbocharger") ? "Marine Turbochargers"
+    : groups.size === 1 && groups.has("marine-pump") ? "Marine Pumps"
+    : groups.size === 1 && groups.has("spare-parts") ? "Marine Spare Parts"
+    : groups.size === 1 && (groups.has("marine-propulsion-engine") || groups.has("auxiliary-engine")) ? "Marine Engines"
+    : groups.has("marine-propulsion-engine") && groups.has("spare-parts") ? "Marine Engines & Spare Parts"
+    : "Marine Equipment Listings";
+  const heading = `${name} ${equipment}`;
+  const suffix = ` | ${SITE_NAME}`;
+  return {
+    title: truncateAtWord(heading, TITLE_MAX_LENGTH - suffix.length) + suffix,
+    description: truncateAtWord(`Browse listed ${name} ${equipment.toLowerCase()}. Send your model, part number or technical requirements for a current quotation and availability check.`, META_MAX_LENGTH),
+    heading
   };
 }
 

@@ -9,6 +9,7 @@ import {
   findProductIdentityConflict,
   parseRelatedProductSlugs,
   resolveCategorySeo,
+  resolveBrandInventorySeo,
   resolveLegacyProductRedirect,
   resolveProductSeo,
   schemaConditionUrl,
@@ -126,12 +127,21 @@ test("category SEO resolves commercial search intent without unsupported stock c
   });
   assert.deepEqual(resolveCategorySeo({ slug: "turbocharger", value: "Turbocharger" }), {
     title: "Marine Turbocharger Supplier | Tahin Spare Suppliers",
-    description: "Browse marine turbocharger listings by brand and model. Request condition, specifications, availability, price and shipping details from Tahin Spare Suppliers."
+    description: "Find marine exhaust-gas turbocharger listings by maker and model. Send the nameplate, engine model and part number for a quote and availability check."
   });
   assert.deepEqual(resolveCategorySeo({ slug: "marine-pump", value: "Marine Pump" }), {
-    title: "Marine Pump Supplier & Exporter | Tahin Spare Suppliers",
-    description: "Browse current Marine Pump listings by brand and model. Request specifications, condition, availability, price and worldwide shipping from Tahin Spare Suppliers."
+    title: "Marine Pump Supplier | Shipboard Pumps | Tahin Spare Suppliers",
+    description: "Browse marine pump listings for cooling, seawater and other shipboard duties. Send maker, model, flow and head for a quote and compatibility check."
   });
+});
+
+test("brand SEO uses current inventory categories without claiming unlisted equipment", () => {
+  const generator = resolveBrandInventorySeo("Doosan", ["Diesel & Gas Generator Set"]);
+  assert.match(generator.title, /Doosan Generator Sets/);
+  assert.doesNotMatch(generator.description, /marine engines|in stock/i);
+  assert.match(resolveBrandInventorySeo("Mitsubishi", ["Marine Propulsion Engine", "Spare Parts"]).title, /Mitsubishi Marine Engines & Spare Parts/);
+  assert.match(resolveBrandInventorySeo("Brand", ["Turbocharger"]).title, /Marine Turbochargers/);
+  assert.ok(generator.description.length <= 160);
 });
 
 test("database schema contains the complete product SEO and procurement contract", async () => {
