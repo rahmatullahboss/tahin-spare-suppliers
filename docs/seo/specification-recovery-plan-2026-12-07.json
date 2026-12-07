@@ -1,0 +1,85 @@
+{
+  "scope": "Ten blank technical specification fields; exact row timestamp, original body MD5 and old blank value guards; source transcription only",
+  "rows": [
+    {
+      "id": "2ab6be9d-4745-4af1-9221-c6a830955b31",
+      "slug": "36-ton-macgregor-crane-hook",
+      "updated_at": "2026-12-06 16:54:46.034066+00",
+      "body_md5": "5a072dd133b591f10e8e7590432b3e4d",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nType: Deck crane hook\nListed capacity: 36 ton"
+    },
+    {
+      "id": "ee7c7a94-dc53-4a2e-868e-2902ec3f28db",
+      "slug": "caterpillar-3512-962kva-marine-generator-sale",
+      "updated_at": "2026-09-17 05:47:18.026605+00",
+      "body_md5": "8a580fae23e0ea765d29c831908042c4",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nEngine model: Caterpillar 3512\nManufactured: 2006\nPrime power: 962 kVA / 770 kW\nVoltage: 400 V\nFrequency: 50 Hz\nSpeed: 1500 RPM\nPhase: 3 phase\nGenerator serial number: 7DN00824"
+    },
+    {
+      "id": "b8ff41a5-ec2b-48b0-86f0-429c0470ffa6",
+      "slug": "caterpillar-c-12-marine-engine-455bhp",
+      "updated_at": "2026-12-06 03:37:30.21816+00",
+      "body_md5": "4e37a2410522c45f2b37069316c63c1a",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nPower: 455 BHP at 2100 RPM\nSerial number: NFL02280\nTurbo: 2432561\nOrigin: USA"
+    },
+    {
+      "id": "4bcc34ae-a85e-4a3e-bfdc-96f30114eacc",
+      "slug": "caterpillar-d399-marine-engine",
+      "updated_at": "2026-12-06 03:37:30.21816+00",
+      "body_md5": "efe1286cd0a54047d287ec7d7d9fadd1",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nEngine model: D.399PC\nSerial number: 36Z01757\nArrangement number: 5N7278\nMade in: USA"
+    },
+    {
+      "id": "0c226101-0587-482b-86f7-d5a9ceb0a6fc",
+      "slug": "caterpillar-generator",
+      "updated_at": "2026-12-06 03:37:30.21816+00",
+      "body_md5": "2a567ce4fcbeb3b216cdd8a3ddfa171e",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nSerial number: A17K454460\nRating: 750 kVA / 600 kW\nVoltage: 440 V\nFrequency: 60 Hz\nSpeed: 1800 RPM\nPhase: 3 phase"
+    },
+    {
+      "id": "5aa08aee-eb3c-4bc8-b4d5-d47bb4bde553",
+      "slug": "daiko-pump-cses-1000a-marine-cooling-seawater-pump",
+      "updated_at": "2026-07-28 09:35:47.642075+00",
+      "body_md5": "27fa332781dd60ebd3e57498dd2b1e2c",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nManufacturer: Daiko Kikai Kogyo Co., Ltd. (Japan)\nModel: CSES-1000A\nSerial number: GX-0967-1\nCapacity: 1000 m³/h\nSpeed: 1000 RPM\nDischarge pressure: 7.5 kg/cm²\nSuction pressure: -0.5 kg/cm²\nManufactured: March 1991"
+    },
+    {
+      "id": "2106033d-74bf-4849-aa48-d8e26973beb5",
+      "slug": "ihi-bbc-vtr-201-2-exhaust-gas-turbocharger",
+      "updated_at": "2026-08-09 04:18:29.853313+00",
+      "body_md5": "6329bb34442471b1fb3883203cc36ee8",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: VTR 201-2\nSerial number: 201870\nListed maximum temperature: 650°C\nListed maximum speed: 660 s⁻¹ (39,600 RPM)\nSpecific code: PC K6T18.4I/VCH61W3P\nBearing maintenance: Class 16\nOrigin: Tokyo, Japan"
+    },
+    {
+      "id": "fff6bf21-b9fa-48d7-92c6-2c0f714dde66",
+      "slug": "sdmo-john-deere-250kva-diesel-generator-set",
+      "updated_at": "2026-12-06 03:37:30.21816+00",
+      "body_md5": "d0aedfa058069af51fa9e9a3df9e6947",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nCapacity: 250 kVA prime power\nEngine: John Deere\nSoundproof"
+    },
+    {
+      "id": "ed1d131e-2ae6-473e-92da-554ee6777e63",
+      "slug": "used-caterpillar-cat-3406-250kva-generator-set",
+      "updated_at": "2026-09-10 04:26:25.850862+00",
+      "body_md5": "3e3de4bd286dfbb86249434b335cbb65",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nEngine model: CAT 3406\nEngine serial number: 2WB17680\nArrangement number: 4P-1987\nPerformance/test spec: OT-7512\nEngine rated power: 292 HP (218.0 kW) at 1500 RPM\nHigh idle: 1512 RPM\nFuel timing: 21.0° BTDC\nGenerator rating: 250 kVA / 200 kW\nPower factor: 0.8\nFrequency: 50 Hz\nPhase/wires: 3 phase / 10 wires (Wye series)\nOutput voltage: 380 V AC\nExcitation: 36 V / 6.8 A\nFrame: 449; insulation class H"
+    },
+    {
+      "id": "0a4cceff-cbae-4e77-a1cd-a1f1ff15fc7f",
+      "slug": "used-shinko-few-400d-marine-centrifugal-pump",
+      "updated_at": "2026-07-11 03:21:17.70439+00",
+      "body_md5": "318c2e9829b616f495bf8d79ba5384bb",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: FEW-400D\nFlow capacity: 1250 m³/h\nTotal head: 25 m\nOperating speed: 1150 RPM"
+    }
+  ]
+}
