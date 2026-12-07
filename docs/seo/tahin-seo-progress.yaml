@@ -140,6 +140,11 @@ index_recovery_20261205:
     certification_claim_review_matches: 13
     certification_claim_updated: 4
     certification_claim_cache_acceptance: verified_kv_miss_hit_4_of_4
+    certification_claim_main: e2caf4093402a4626996ef75b49f81e0a614e1b5
+    certification_claim_deploy_run: 47817310977
+    commercial_category_review: docs/seo/commercial-category-review-2026-12-07.md
+    commercial_category_copy: implemented_local_tests_pending_hosted_build
+    commercial_category_copy_focused_tests: 35
     admin_product_quality_review_tests: 12
     category_peer_links_audit: docs/seo/category-peer-links-2026-12-07.md
     buyer_product_search_result_cap: 24
