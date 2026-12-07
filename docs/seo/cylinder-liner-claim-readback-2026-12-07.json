@@ -1,0 +1,74 @@
+[
+  {
+    "id": "c03cc481-95a6-4820-91f3-8eca550591cb",
+    "slug": "bw-k74ef-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "605d9514ff383338d34868b4b4937e7d",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "5d3e9b2a-52ba-4fd2-967f-475668dd8658",
+    "slug": "man-b-w-6l50mc-cylinder-liner-new",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "84b681995194210523197625d5cdb286",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "817458d2-59bf-4af4-b78d-93c67782e665",
+    "slug": "man-bw-k67gf-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "4dd67ef7509e6ac45905e0e7a279f939",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "4381570c-d411-4114-a24b-5552e7b90ecb",
+    "slug": "man-bw-k67gfca-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "414d51c299f7c8bab9e05f307b1831e6",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "25ece585-65c3-4e0f-b6a9-3cb758ae3e4b",
+    "slug": "man-bw-l45gfca-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "7b5b1be8f075767e349062ec2358c5f5",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "b7de4f30-15f8-4195-b89d-8e9c1460ab13",
+    "slug": "man-bw-l70mc-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "1cd4462509ee1754aa29314f10706a0b",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "ac9262f2-2734-4e49-8bd3-d68a80eaef94",
+    "slug": "sulzer-rnd68-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "680a4d9ced8c0063e6e2d6b965bb879b",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "a7747d58-d3b9-4890-a068-2da9cb9965a3",
+    "slug": "sulzer-rnd90m-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:52:20.329116+00",
+    "body_md5": "c06136ef269003b339333231544359f7",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  }
+]

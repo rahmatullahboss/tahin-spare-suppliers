@@ -1031,7 +1031,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/sulzer-rnd76-marine-cylinder-liner",
@@ -1052,7 +1053,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/man-b-w-s50mc-marine-engine-spare-parts",
@@ -1089,7 +1091,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/man-bw-l70mc-marine-cylinder-liner",
@@ -1099,7 +1102,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/bw-k74ef-marine-cylinder-liner",
@@ -1109,7 +1113,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/man-bw-k67gfca-marine-cylinder-liner",
@@ -1119,7 +1124,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/man-bw-k67gf-marine-cylinder-liner",
@@ -1129,7 +1135,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/man-b-w-6l50mc-cylinder-liner-new",
@@ -1137,7 +1144,8 @@
         "in stock"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/cylinder-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-yanmar-6gx-et-520hp-marine-diesel-engine-with-gearbox",
@@ -1177,10 +1185,10 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 20,
+    "correctedDb": 28,
     "liveVerified": 20,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 103,
-    "remainingPriority1": 38
+    "liveVerificationPending": 8,
+    "remainingContextReview": 95,
+    "remainingPriority1": 30
   }
 }
