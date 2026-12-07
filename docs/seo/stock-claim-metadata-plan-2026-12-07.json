@@ -1,0 +1,68 @@
+{
+  "scope": "Seven metadata rows only; prior timestamp and exact metadata and null availability verification guard; retain inventory and all original source content",
+  "rows": [
+    {
+      "id": "da57ba46-1753-4154-a538-a6b1b5a9f69f",
+      "slug": "caterpillar-3412-marine-generator-set-500kva-400kw-for-sale",
+      "updated_at": "2026-09-19 10:47:31.995385+00",
+      "old_title": "Caterpillar 3412 Used Marine Generator Set for Sale – 500 kVA / 400…",
+      "old_description": "Used Caterpillar 3412 marine generator set for sale – 500 kVA/400 kW, 380V, 1500 RPM, 50Hz. Reconditioned, tested, ready to ship. Contact TSS Bangladesh.",
+      "new_title": "Caterpillar 3412 500 kVA Marine Generator | Tahin Spare",
+      "new_description": "Caterpillar 3412 marine generator listing, rated 500 kVA / 400 kW, 380 V, 50 Hz at 1500 RPM. Request condition, availability and a quote."
+    },
+    {
+      "id": "675b217e-77b1-4ce0-8d68-6701cba175c2",
+      "slug": "daihatsu-6dkb-20-diesel-genset-830ps-700kva-ready-to-ship",
+      "updated_at": "2026-09-20 06:14:06.487293+00",
+      "old_title": "Daihatsu 6DKB-20 Diesel Genset – 830 PS / 700 kVA, Ready to Ship for…",
+      "old_description": "Daihatsu 6DKB-20 diesel genset for sale – 830 PS engine, 700 kVA/720 RPM alternator, bore 200mm, 1994. 3 units ready to ship from Bangladesh.",
+      "new_title": "Daihatsu 6DKB-20 700 kVA Marine Genset | Tahin Spare",
+      "new_description": "Daihatsu 6DKB-20 marine diesel genset, listed 830 PS engine and 700 kVA alternator at 720 RPM. Request nameplate details, current availability and price."
+    },
+    {
+      "id": "b37e860a-be82-4f08-b5f6-b4842f2f3b67",
+      "slug": "daihatsu-dk-32-marine-engine-genuine-spare-parts-for-sale",
+      "updated_at": "2026-11-14 06:22:07.130202+00",
+      "old_title": "Daihatsu DK-32 Spare Parts – Piston, Liner, Head, Fuel Pump | TSS",
+      "old_description": "Daihatsu DK-32 marine engine spares in stock: pistons, fuel pumps, piston rings, bearings, liners, nozzles, cylinder heads and jackets. Contact TSS for price and availability.",
+      "new_title": "Daihatsu DK-32 Spare Parts – Piston, Liner, Head, Fuel Pump | TSS",
+      "new_description": "Daihatsu DK-32 marine engine spare parts list includes pistons, liners, cylinder heads, fuel pumps, bearings and nozzles. Confirm availability and price."
+    },
+    {
+      "id": "835fb204-b00d-48aa-b18e-0402fc794adb",
+      "slug": "man-b-w-s26mc-marine-engine-spare-parts",
+      "updated_at": "2026-09-12 06:56:05.501118+00",
+      "old_title": "MAN B&W S26MC Spare Parts – Liner, Valve Seat, Bearing, Piston Rod For Sale",
+      "old_description": "MAN B&W S26MC marine engine spares in stock: valve seats, stuffing boxes, main bearings, piston rod, cylinder cover, fuel pumps, liner. Contact TSS for price and availability.",
+      "new_title": "MAN B&W S26MC Marine Engine Spare Parts | Tahin Spare",
+      "new_description": "MAN B&W S26MC marine engine parts list includes liners, valve seats, main bearings, piston rods and fuel pumps. Request part details and availability."
+    },
+    {
+      "id": "fede7857-6339-4a2f-9a0f-f314eb345176",
+      "slug": "man-bw-5l16-24-used-marine-engine-spare-parts",
+      "updated_at": "2026-09-12 04:33:37.01275+00",
+      "old_title": "MAN B&W 5L16/24 Used Spare Parts – Liner, Head, Piston | TAHIN SPARE SUPPLIERS",
+      "old_description": "Used MAN B&W 5L16/24 marine engine spares in stock: 18 liners, 12 heads, 12 pistons, 8 piston ring sets. Verified condition, ready to ship. Contact TSS for price and availability.",
+      "new_title": "MAN B&W 5L16/24 Used Engine Spare Parts | Tahin Spare",
+      "new_description": "MAN B&W 5L16/24 used marine engine parts list includes cylinder liners, heads, pistons and piston ring sets. Request current quantities and condition."
+    },
+    {
+      "id": "fe6c3d95-600a-4330-83c2-0646ddeffe3a",
+      "slug": "mitsubishi-s6n-mpta-marine-generator-300ps-250kva-taiyo",
+      "updated_at": "2026-09-20 06:45:36.50949+00",
+      "old_title": "Mitsubishi S6N-MPTA Marine Generator Set – 3 Units Ready to Ship for…",
+      "old_description": "Mitsubishi S6N-MPTA Marine Generator Set – 3 Units Ready to Ship available from Tahin Spare Suppliers, Chattogram, Bangladesh. Contact us for specifications,…",
+      "new_title": "Mitsubishi S6N-MPTA 250 kVA Marine Genset | Tahin Spare",
+      "new_description": "Mitsubishi S6N-MPTA marine genset with listed 300 PS engine and Taiyo 250 kVA alternator at 1200 RPM. Request current availability, condition and price."
+    },
+    {
+      "id": "5c7f4831-e42c-4a14-950a-9589a217fca4",
+      "slug": "used-niigata-6l26hlx-marine-genset",
+      "updated_at": "2026-09-17 05:02:56.046497+00",
+      "old_title": "Niigata 6L26HLX Marine Genset Available in… | Tahin Spare Suppliers",
+      "old_description": "Niigata 6L26HLX Marine Genset Available in Stock available from Tahin Spare Suppliers, Bangladesh. Contact us for specifications, current availability, price…",
+      "new_title": "Niigata 6L26HLX Marine Diesel Genset | Tahin Spare",
+      "new_description": "Niigata 6L26HLX marine diesel engine and alternator listing. Request nameplate ratings, configuration, current availability and a quote."
+    }
+  ]
+}

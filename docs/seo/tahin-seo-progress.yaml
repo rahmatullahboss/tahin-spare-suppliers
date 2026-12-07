@@ -89,7 +89,17 @@ index_recovery_20261205:
     buyer_product_search_deploy_run: 47736147209
     buyer_product_search_http_cases: 8
     buyer_product_search_visual_browser: pending_dependency
-    category_peer_links: implemented_local_tests_pending_ci
+    category_peer_links: deployed_live_verified
+    category_peer_links_main: 12bbaf8b92ecd86b7dfbe366dcfbd6ea94d848be
+    category_peer_links_deploy_run: 47741254904
+    category_peer_links_low_inbound_before: 39
+    category_peer_links_low_inbound_after: 3
+    stock_claim_recovery: docs/seo/stock-claim-recovery-2026-12-07.md
+    stock_claim_metadata_updated: 7
+    stock_claim_fresh_http_verified: 7
+    stock_claim_cache_acceptance: verified_kv_miss_hit_7_of_7
+    admin_product_quality_review: implemented_local_tests_pending_ci
+    admin_product_quality_review_tests: 12
     category_peer_links_audit: docs/seo/category-peer-links-2026-12-07.md
     buyer_product_search_result_cap: 24
     yanmar_n18_piston_ring_part_number: original_source_required

@@ -5,6 +5,7 @@ import { getRuntimeEnv } from "../../lib/server/env";
 import { isAuthenticated } from "../../lib/server/session";
 import { listAllCategories, listAllSubcategories } from "../../lib/server/categories";
 import { listBrands } from "../../lib/server/brands";
+import { inventoryVerificationMaxAgeDays } from "../../lib/inventory-quality";
 
 const env = getRuntimeEnv(Astro.locals);
 const authenticated = await isAuthenticated(Astro.cookies, env.SESSION_SECRET);
@@ -29,5 +30,6 @@ const [categories, subcategories, brands] = await Promise.all([
     categories={categories}
     subcategories={subcategories}
     brands={brands}
+    verificationMaxAgeDays={inventoryVerificationMaxAgeDays(env.INVENTORY_VERIFICATION_MAX_AGE_DAYS)}
   />
 </AdminLayout>
