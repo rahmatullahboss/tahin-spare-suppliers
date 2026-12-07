@@ -1,0 +1,61 @@
+{
+  "scope": "Seven blank specification fields, source transcription only, exact timestamp and body fingerprint guards",
+  "rows": [
+    {
+      "id": "3027366b-a806-4f47-afae-c6728a848a34",
+      "slug": "komatsu-generator-250kva",
+      "updated_at": "2026-05-05 09:54:27.328074+00",
+      "body_md5": "a0ac57b97fd84f311628a5b4b84fcb46",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nListed generator capacity: 250 kVA\nRequest exact engine and alternator model, voltage and frequency."
+    },
+    {
+      "id": "dd9f385e-4f19-4796-bfaa-0dab7839abf5",
+      "slug": "new-man-b-w-s80mc-cylinder-liner",
+      "updated_at": "2026-09-12 03:05:12.844691+00",
+      "body_md5": "44023820e276899f92945e4a82797177",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nListed engine series: MAN B&W S80MC\nComponent type: Scavenge-ported cylinder liner (two-stroke design)\nConfirm exact part number, dimensions and engine variant before ordering."
+    },
+    {
+      "id": "e4351795-c315-4085-b1b2-3bc2eee2c3fe",
+      "slug": "reconditioned-yanmar-3kdl-marine-generator-60kva-taiyo",
+      "updated_at": "2026-09-17 05:16:29.427501+00",
+      "body_md5": "119161f2e2f43ed5a60f62815fbb21f5",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nEngine model: Yanmar 3KDL\nListed engine power: 85 HP at 1500 RPM\nGenerator: Taiyo AC generator\nListed output: 60 kVA\nVoltage: 440 V\nFrequency: 50 Hz"
+    },
+    {
+      "id": "50278db2-f752-4010-b820-151c40269961",
+      "slug": "used-advance-hc1200-marine-gearbox",
+      "updated_at": "2026-05-22 04:48:39.428039+00",
+      "body_md5": "3480e4bc6ed8a0ca30c16078020ec92d",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: HC1200 marine gearbox\nManufacturer: Hangzhou Gearbox Works\nListed reduction ratio: 6:1\nConfirm admissible power against the original nameplate."
+    },
+    {
+      "id": "04073d5e-e6c9-4192-bfbc-90e899b14ee1",
+      "slug": "used-macgregor-gl4524-marine-deck-crane-45-ton",
+      "updated_at": "2026-07-04 05:48:24.422165+00",
+      "body_md5": "9238dc5dc00109cdb63a56b6e6ffa6a8",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: Electro-hydraulic deck crane\nListed model configuration: GL 4524 / 4027 / 3630-2\nListed lifting ratings: 45 / 40 / 36 ton\nMotor supply: AC 440 V, 60 Hz\nConfirm individual unit rating, applicable radius and certification from the original load chart."
+    },
+    {
+      "id": "5c7f4831-e42c-4a14-950a-9589a217fca4",
+      "slug": "used-niigata-6l26hlx-marine-genset",
+      "updated_at": "2026-12-07 03:40:01.658099+00",
+      "body_md5": "dc5a4d3d98977c2a6ab771dc3621231d",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nEngine model: Niigata 6L26HLX\nManufacturer: Niigata Engineering Co., Ltd. (Japan)\nListed engine serial numbers: 21284 / 21285\nListed engine output: 1900 PS at 720 RPM\nRequest alternator nameplate and current unit availability."
+    },
+    {
+      "id": "1b7ceb63-11df-41df-b8da-5ea00a291d2b",
+      "slug": "used-nmf-250-ton-heavy-lift-marine-crane",
+      "updated_at": "2026-07-04 05:53:55.237367+00",
+      "body_md5": "119a38bb50d641765f1f28aa2384b85e",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nManufacturer: NMF (Neuenfelder Maschinenfabrik)\nType: Electro-hydraulic heavy-lift marine crane\nListed SWL: 250 ton (applicable radius not provided)\nConfirm exact model, load chart and current certification before operation."
+    }
+  ]
+}
