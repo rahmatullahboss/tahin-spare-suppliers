@@ -98,7 +98,14 @@ index_recovery_20261205:
     stock_claim_metadata_updated: 7
     stock_claim_fresh_http_verified: 7
     stock_claim_cache_acceptance: verified_kv_miss_hit_7_of_7
-    admin_product_quality_review: implemented_local_tests_pending_ci
+    admin_product_quality_review: deployed_authenticated_browser_pending
+    admin_product_quality_main: 12b7e3eec493ea1ce0afbf2f62b0547ad9671879
+    admin_product_quality_deploy_run: 47751526489
+    specification_recovery: docs/seo/specification-recovery-2026-12-07.md
+    specification_recovery_updated: 10
+    specification_fields_missing_before: 72
+    specification_fields_missing_after: 62
+    specification_recovery_cache_acceptance: verified_kv_miss_hit_10_of_10
     admin_product_quality_review_tests: 12
     category_peer_links_audit: docs/seo/category-peer-links-2026-12-07.md
     buyer_product_search_result_cap: 24
