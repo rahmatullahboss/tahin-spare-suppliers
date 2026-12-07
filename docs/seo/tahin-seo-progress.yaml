@@ -134,6 +134,12 @@ index_recovery_20261205:
     editorial_placeholder_matches_before: 3
     editorial_placeholder_matches_after: 0
     editorial_placeholder_cache_acceptance: verified_kv_miss_hit_3_of_3
+    editorial_placeholder_main: 759e6d639337a55dbe036feb214f62b55e846243
+    editorial_placeholder_deploy_run: 47816261771
+    certification_claim_recovery: docs/seo/certification-claim-recovery-2026-12-07.md
+    certification_claim_review_matches: 13
+    certification_claim_updated: 4
+    certification_claim_cache_acceptance: verified_kv_miss_hit_4_of_4
     admin_product_quality_review_tests: 12
     category_peer_links_audit: docs/seo/category-peer-links-2026-12-07.md
     buyer_product_search_result_cap: 24
