@@ -41,3 +41,20 @@ test("category route reuses existing hero and FAQ slots, gates procurement copy 
   assert.match(page,/href="\/enquiry">Request a quotation/);
   assert.match(page,/noindex=\{categoryProducts\.length === 0\}/);
 });
+
+
+test("propulsion, gearbox and crane guidance requests distinct buyer evidence", () => {
+  const cases = [
+    {slug:"marine-gearbox",value:"Marine Gearbox",answer:/reduction ratio.*input power.*RPM.*rotation.*coupling/,meta:/reduction ratio.*engine power.*RPM/},
+    {slug:"marine-propulsion-engine",value:"Marine Propulsion Engine",answer:/rated power.*RPM.*vessel duty.*rotation/,meta:/power.*RPM.*vessel duty/},
+    {slug:"hydraulic-deck-crane-equipment",value:"Hydraulic Deck Crane Equipment",answer:/safe working load.*outreach.*part number.*pressure.*flow.*qualified personnel/,meta:/load or component specifications/}
+  ];
+  for(const item of cases) {
+    const c = getCategoryCommercialCopy(item.slug)!;
+    assert.match(c.answer,item.answer);
+    assert.doesNotMatch(Object.values(c).join(" "), /ready stock|in stock|guaranteed|fully certified|immediate dispatch/i);
+    const seo = resolveCategorySeo(item);
+    assert.match(seo.description,item.meta);
+    assert.ok(seo.title.length<=70 && seo.description.length<=160);
+  }
+});

@@ -135,6 +135,24 @@ export function findProductIdentityConflict(source: ProductIdentitySource): stri
 }
 
 export function resolveCategorySeo(source: { slug: string; value: string }): { title: string; description: string } {
+  if (source.slug === "marine-gearbox") {
+    return {
+      title: "Marine Gearbox Supplier | Tahin Spare Suppliers",
+      description: "Compare marine reduction and reverse gearbox listings by maker and model. Send reduction ratio, engine power and RPM for a quotation."
+    };
+  }
+  if (source.slug === "marine-propulsion-engine") {
+    return {
+      title: "Marine Propulsion Engine Supplier | Tahin Spare Suppliers",
+      description: "Browse marine propulsion engines by maker and model. Send required power, RPM, vessel duty and installation details for a quotation."
+    };
+  }
+  if (source.slug === "hydraulic-deck-crane-equipment") {
+    return {
+      title: "Marine Deck Crane & Hydraulic Equipment | Tahin Spare Suppliers",
+      description: "Browse marine deck crane and hydraulic equipment listings. Send maker, model, load or component specifications for a quotation."
+    };
+  }
   if (source.slug === "spare-parts") {
     return {
       title: "Marine Spare Parts Supplier | Tahin Spare Suppliers",
