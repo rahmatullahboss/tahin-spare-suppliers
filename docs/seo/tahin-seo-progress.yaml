@@ -140,6 +140,15 @@ index_recovery_20261205:
     certification_claim_review_matches: 13
     certification_claim_updated: 4
     certification_claim_cache_acceptance: verified_kv_miss_hit_4_of_4
+    inspection_claim_public_scan: complete_20261207
+    inspection_claim_scan_run: 47837399833
+    inspection_claim_scan_total: 142
+    inspection_claim_scan_success: 142
+    inspection_claim_scan_errors: 0
+    inspection_claim_candidate_count: 123
+    inspection_claim_priority1_count: 58
+    inspection_claim_review_queue: docs/seo/inspection-claim-review-queue-2026-12-07.json
+    inspection_claim_context_review: pending
     certification_claim_main: e2caf4093402a4626996ef75b49f81e0a614e1b5
     certification_claim_deploy_run: 47817310977
     commercial_category_review: docs/seo/commercial-category-review-2026-12-07.md
