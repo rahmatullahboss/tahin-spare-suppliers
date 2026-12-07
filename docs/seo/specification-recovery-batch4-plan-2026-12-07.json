@@ -1,0 +1,101 @@
+{
+  "scope": "12 blank specification fields, existing source transcription, timestamp and body fingerprint guards",
+  "rows": [
+    {
+      "id": "af8c3052-4215-448c-93d8-c862734c66dd",
+      "slug": "reconditioned-hino-ef75-marine-engine",
+      "updated_at": "2026-05-31 07:41:18.821938+00",
+      "body_md5": "e81308566d65c0e59dc795798747248a",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nModel: EF75\nListed engine output: 300 HP at 2200 RPM"
+    },
+    {
+      "id": "9df1bd9a-8565-4461-b5fd-27ee884180ab",
+      "slug": "reconditioned-reintjes-marine-gearbox-560kw",
+      "updated_at": "2026-05-18 14:31:20.437647+00",
+      "body_md5": "4dd6e8eaff7fba614f921a27d7ec56b0",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nListed gearbox power capacity: 560 kW\nReduction ratio: 2.963:1\nListed model field: 66921 (confirm exact type/serial designation)"
+    },
+    {
+      "id": "d73de375-15a6-41bd-a638-27f0163a8411",
+      "slug": "twin-disc-mg521-marine-reverse-gearbox",
+      "updated_at": "2026-05-31 05:55:36.153701+00",
+      "body_md5": "17e13472c09710ce717a685f1704949f",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nModel: MG-521\nType: Marine reverse gearbox\nListed reduction ratio: 4.087:1"
+    },
+    {
+      "id": "8b5c0787-35b0-48d5-a7dc-c3d27ec4f262",
+      "slug": "used-430zj-fuel-valve-test-pump-unit-60mpa",
+      "updated_at": "2026-07-18 09:50:38.265826+00",
+      "body_md5": "4e20545a3bdcc713e468e2fd9a233fbd",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nModel: 430ZJ fuel valve test pump unit\nManufacturer: Changzhou Yongchun Medical Instrument Co., Ltd.\nListed rated pressure: 60 MPa\nPiston diameter: 10 mm\nManufactured: January 2024"
+    },
+    {
+      "id": "cd784b83-ed78-49d6-a007-848db85fab5a",
+      "slug": "used-brevo-4516-marine-gearbox",
+      "updated_at": "2026-05-19 06:06:40.263199+00",
+      "body_md5": "984bbd8ca8a98a6c5937377e8412df34",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: 4516 marine gearbox\nListed reduction ratio: 2.3:1\nListed power: 850 PK at 750 RPM"
+    },
+    {
+      "id": "fa2e2cd4-0bee-47a1-9041-f141ffe544bd",
+      "slug": "used-martek-marine-iecdis-electronic-chart-display",
+      "updated_at": "2026-07-19 08:11:36.588221+00",
+      "body_md5": "8bc3c02a0c950b05f0069947d71f595e",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nManufacturer: Martek Marine Ltd\nType: iECDIS electronic chart display and information system\nListed serial identification: 0575 / 16\nListed minimum compass distances: standard 95 cm; steering 65 cm\nFront USB port and integrated rear heatsink\nConfirm installation requirements and approval documentation before use."
+    },
+    {
+      "id": "430fab5a-a1c4-426d-affa-2cf7d765104d",
+      "slug": "used-mitsubishi-met53sd-marine-turbocharger",
+      "updated_at": "2026-05-30 07:20:33.06046+00",
+      "body_md5": "b1cd8230cf185413bbaba77d0532b01f",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: MET53SD exhaust gas turbocharger\nManufacturer: Mitsubishi Heavy Industries, Ltd. (Japan)\nListed maximum speed: 17,300 RPM\nListed maximum exhaust gas temperature: 580°C"
+    },
+    {
+      "id": "c4330d10-b075-4807-8253-8c9b659b8dd9",
+      "slug": "used-tsuji-30-ton-electro-hydraulic-deck-crane",
+      "updated_at": "2026-07-17 03:05:27.187769+00",
+      "body_md5": "b27279c2aa3f388a96fd68fe5af066da",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nManufacturer: Tsuji Heavy Industries Co., Ltd. (Sasebo, Japan)\nModel/specification: 30 ton x 24M/R\nManufacturing number: 973750\nManufactured: 24 September 1997\nPower supply: AC 440 V, 60 Hz, 3 phase\nListed hook loads: 30 / 18 / 6 ton\nListed grab loads: 24 / 10 ton\nListed working radius: 4.5–24 m\nConfirm load/radius configurations and current certification using original load chart."
+    },
+    {
+      "id": "1c186d56-22fe-41bd-a7e1-d4e5e9147013",
+      "slug": "used-tsuji-36-ton-electro-hydraulic-deck-crane",
+      "updated_at": "2026-07-17 03:13:55.952558+00",
+      "body_md5": "b593554803ead2af097ca1dfaa74bb57",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nManufacturer: Tsuji Heavy Industries Co., Ltd. (Sasebo, Japan)\nModel/specification: 36 ton x 24M/R\nManufacturing number: 983868\nManufactured: 6 March 1998\nPower supply: AC 440 V, 60 Hz, 3 phase\nListed hoisting loads: 353 / 141 kN\nListed working radius: 3–24 m\nConfirm load/radius configurations and current certification using original load chart."
+    },
+    {
+      "id": "550ca292-29e5-4531-98ef-aa6ef838cbca",
+      "slug": "volvo-penta-tamd162c-marine-diesel-engine-for-sale",
+      "updated_at": "2026-08-25 07:22:04.814607+00",
+      "body_md5": "4942ed8e8c4425fa026e9ee7260a42ad",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: TAMD162C\nListed output: 350–360 kW\nSpeed: 25 r/s\nListed serial numbers: 1101052812 / 1101052816 / 1101053350"
+    },
+    {
+      "id": "838a9a7a-0650-489e-b6ba-300e4d50cf37",
+      "slug": "yanmar-6laal-utn-300-kva-marine-diesel-genset",
+      "updated_at": "2026-09-10 04:24:12.31496+00",
+      "body_md5": "d98adb27620aaa474c941834eeed7afd",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nEngine: Yanmar 6LAAL-UTN\nListed engine power: 360 HP\nSpeed: 1200 RPM\nGenerator: Shinko\nCapacity: 300 kVA\nListed turbocharger codes: TD13M-43QRC / TD13M-42B"
+    },
+    {
+      "id": "d000d0f3-09b3-420f-bcc0-f52f40898d5a",
+      "slug": "yanmar-nz61-hydraulic-governor-for-sale",
+      "updated_at": "2026-09-13 17:23:31.596566+00",
+      "body_md5": "5b7b08d4bec50deec94c0b8217ac6569",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nModel: NZ61 (source type field NZ61-)\nSerial number: 7C-56\nBase assembly code: 758510-61430\nType: Hydraulic governor"
+    }
+  ]
+}
