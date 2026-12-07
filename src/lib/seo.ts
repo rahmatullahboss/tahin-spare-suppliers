@@ -153,6 +153,24 @@ export function resolveCategorySeo(source: { slug: string; value: string }): { t
       description: "Browse marine auxiliary diesel engine listings. Send maker, model, rated power, RPM and application for a quotation and availability check."
     };
   }
+  if (source.slug === "marine-generator-set") {
+    return {
+      title: "Marine Generator Set Supplier | Tahin Spare Suppliers",
+      description: "Browse shipboard gensets by engine and alternator model. Request a quote with kVA, voltage, frequency, RPM and duty requirements."
+    };
+  }
+  if (source.slug === "alternator") {
+    return {
+      title: "Marine Alternator Supplier | Tahin Spare Suppliers",
+      description: "Browse marine and industrial alternator listings. Send maker, model, kVA, voltage, frequency and mounting details for a quotation."
+    };
+  }
+  if (source.slug === "navigation-equipment") {
+    return {
+      title: "Marine Navigation & Automation | Tahin Spare Suppliers",
+      description: "Browse marine navigation and automation equipment by maker and model. Request a quote with part number, revision and interface requirements."
+    };
+  }
   if (source.slug === "marine-pump") {
     return {
       title: "Marine Pump Supplier | Shipboard Pumps | Tahin Spare Suppliers",
