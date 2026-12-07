@@ -110,7 +110,8 @@ index_recovery_20261205:
     specification_recovery_deploy_run: 47752576444
     specification_recovery_batch2: docs/seo/specification-recovery-batch2-2026-12-07.md
     specification_recovery_batch2_updated: 10
-    specification_fields_missing_current: 30
+    specification_fields_missing_current: 23
+    specification_fields_evidence_required: docs/seo/specification-evidence-required-2026-12-07.md
     specification_recovery_batch2_cache_acceptance: verified_kv_miss_hit_10_of_10
     specification_recovery_batch2_main: 0c00753eac72c1ed2570bb3073cc6df11ae4a39d
     specification_recovery_batch2_deploy_run: 47758591052
@@ -122,6 +123,11 @@ index_recovery_20261205:
     specification_recovery_batch4: docs/seo/specification-recovery-batch4-2026-12-07.md
     specification_recovery_batch4_updated: 12
     specification_recovery_batch4_cache_acceptance: verified_kv_miss_hit_12_of_12
+    specification_recovery_batch4_main: 353fdaee615ef10ee0a20745cfba34f7063da64c
+    specification_recovery_batch4_deploy_run: 47787576763
+    specification_recovery_batch5: docs/seo/specification-recovery-batch5-2026-12-07.md
+    specification_recovery_batch5_updated: 7
+    specification_recovery_batch5_cache_acceptance: verified_kv_miss_hit_7_of_7
     admin_product_quality_review_tests: 12
     category_peer_links_audit: docs/seo/category-peer-links-2026-12-07.md
     buyer_product_search_result_cap: 24
