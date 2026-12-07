@@ -4,14 +4,35 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getRuntimeEnv } from '../lib/server/env';
 import { listAllCategories } from '../lib/server/categories';
 import { getLayoutOverrides } from '../lib/server/layout-snapshot';
+import { withDatabaseReader } from '../lib/server/db';
+import { normalizeProductSearch, readProductSearch, PRODUCT_SEARCH_MAX_LENGTH } from '../lib/server/product-search';
+import ProductGrid from '../components/ProductGrid.astro';
 
 const env = getRuntimeEnv(Astro.locals);
 const pageOverrides = await getLayoutOverrides(env, Astro.locals, Astro.url.pathname).catch(() => ({}));
-const categories = await listAllCategories(env, Astro.locals);
+const hasSearch = Astro.url.searchParams.has('q');
+const query = normalizeProductSearch(Astro.url.searchParams.get('q'));
+const categories = hasSearch ? [] : await listAllCategories(env, Astro.locals);
+let searchResults: Awaited<ReturnType<typeof readProductSearch>> = { products: [], hasMore: false };
+let searchUnavailable = false;
+if (hasSearch) {
+  Astro.response.headers.set('Cache-Control', 'private, no-store');
+  Astro.response.headers.set('X-Robots-Tag', 'noindex, follow');
+  if (query) {
+    try {
+      searchResults = await withDatabaseReader(env, sql => readProductSearch(sql, query));
+    } catch {
+      searchUnavailable = true;
+      Astro.response.status = 503;
+    }
+  }
+}
 ---
 <MainLayout
   preloadedPageOverrides={pageOverrides}
-  title="Marine Engines, Generators & Spare Parts | Tahin Spare Suppliers"
+  title={hasSearch ? "Search Marine Equipment | Tahin Spare Suppliers" : "Marine Engines, Generators & Spare Parts | Tahin Spare Suppliers"}
+  noindex={hasSearch}
+  canonicalUrl="https://tahinspare.com/products"
   activeNav="products"
   description="Browse marine engines, generators, ship spare parts, gearboxes, deck-crane and hydraulic equipment by category, brand and model. Request current availability and worldwide shipping."
 >
@@ -27,6 +48,25 @@ const categories = await listAllCategories(env, Astro.locals);
 
   <section class="section stock-spares">
     <div class="container">
+      <form action="/products" method="get" role="search" class="catalogue-search">
+        <label for="catalogue-q">Find equipment by name, model or part number</label>
+        <div class="catalogue-search-controls">
+          <input type="search" id="catalogue-q" name="q" value={query ?? ''} minlength="2" maxlength={PRODUCT_SEARCH_MAX_LENGTH} required placeholder="e.g. Yanmar, RR212-6H, 146673-11120" />
+          <button type="submit">Search</button>
+          {hasSearch && <a href="/products">Browse all categories</a>}
+        </div>
+      </form>
+      {hasSearch ? (
+        <section aria-label="Search results">
+          <h2>Search results</h2>
+          {searchUnavailable ? <p>Search is temporarily unavailable. Please try again.</p> : !query ? <p>Enter a name or identifier of 2–80 characters.</p> : searchResults.products.length ? (
+            <>
+              <p>{searchResults.hasMore ? 'Showing the first 24 matches. Refine your search for more specific results.' : `${searchResults.products.length} matching listings`}</p>
+              <ProductGrid products={searchResults.products} />
+            </>
+          ) : <p>No matching listings. Try another model or part number, or <a href="/enquiry">send us an enquiry</a>.</p>}
+        </section>
+      ) : (
       <div class="stock-grid reveal-stagger">
         {categories.map((cat) => (
           <a href={`/category/${cat.slug}`} class="stock-card">
@@ -40,11 +80,18 @@ const categories = await listAllCategories(env, Astro.locals);
           </a>
         ))}
       </div>
+      )}
     </div>
   </section>
 </MainLayout>
 
 <style>
+  .catalogue-search { margin: 20px 0 30px; }
+  .catalogue-search label { display: block; font-weight: 600; margin-bottom: 8px; }
+  .catalogue-search-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .catalogue-search input { flex: 1 1 240px; min-width: 0; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+  .catalogue-search button { background: #b11623; color: #fff; border: 0; border-radius: 6px; padding: 12px 24px; font: inherit; font-weight: 600; cursor: pointer; }
+  .catalogue-search a { color: #b11623; text-decoration: underline; }
   .page-hero {
     position: relative;
     height: 250px;
