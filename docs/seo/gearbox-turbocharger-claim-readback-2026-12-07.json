@@ -1,0 +1,47 @@
+[
+  {
+    "id": "9df1bd9a-8565-4461-b5fd-27ee884180ab",
+    "slug": "reconditioned-reintjes-marine-gearbox-560kw",
+    "updated_at": "2026-12-07 16:43:59.610787+00",
+    "body_md5": "3c1d4bc18f4b274bf22481b018f2430e",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "d73de375-15a6-41bd-a638-27f0163a8411",
+    "slug": "twin-disc-mg521-marine-reverse-gearbox",
+    "updated_at": "2026-12-07 16:43:59.610787+00",
+    "body_md5": "ad7a9143da8e3fbce8650885988dd4d2",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "50278db2-f752-4010-b820-151c40269961",
+    "slug": "used-advance-hc1200-marine-gearbox",
+    "updated_at": "2026-12-07 16:43:59.610787+00",
+    "body_md5": "f2230ed7e68c2d0a636fdb3c524fc859",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "cd784b83-ed78-49d6-a007-848db85fab5a",
+    "slug": "used-brevo-4516-marine-gearbox",
+    "updated_at": "2026-12-07 16:43:59.610787+00",
+    "body_md5": "681618919c58c3d13619e0109b7c1642",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "430fab5a-a1c4-426d-affa-2cf7d765104d",
+    "slug": "used-mitsubishi-met53sd-marine-turbocharger",
+    "updated_at": "2026-12-07 16:43:59.610787+00",
+    "body_md5": "bc6deda9792b0754266f1d7729017cf4",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  }
+]
