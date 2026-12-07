@@ -1,0 +1,1139 @@
+{
+  "source": "GitHub Actions job summary and candidate term log",
+  "runId": 47837399833,
+  "jobId": 146691833577,
+  "artifactId": 16068042160,
+  "scanTimeUtc": "2026-12-07T14:04:16Z",
+  "total": 142,
+  "scanned": 142,
+  "failed": 0,
+  "candidates": 123,
+  "noKeywordFlag": 19,
+  "termCounts": {
+    "working condition": 68,
+    "certification": 8,
+    "certificate": 2,
+    "inspection": 28,
+    "inspected": 35,
+    "reconditioned": 32,
+    "in stock": 15,
+    "tested": 14,
+    "immediate dispatch": 2,
+    "testing": 2,
+    "overhaul": 17,
+    "immediate export": 9,
+    "test reports": 4,
+    "ready-to-run": 1
+  },
+  "priorityCounts": {
+    "P3-context": 56,
+    "P2-document": 9,
+    "P1": 58
+  },
+  "limitations": [
+    "Keyword scan is not proof of false claims or completed manual review.",
+    "P1 is a triage order, not an engineering safety verdict.",
+    "Candidate terms can be condition labels, negated statements or requests for evidence.",
+    "Full field contexts are in original Actions artifact; no database reconciliation or source documents examined."
+  ],
+  "queue": [
+    {
+      "url": "https://tahinspare.com/products/man-b-w-exhaust-gas-turbocharger-nr-26-182-used",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-s60-cylinder-liner-new",
+      "terms": [
+        "certification",
+        "certificate"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/marine-crane-slewing-bearings-30t-45t-macgregor-nmf-ihi",
+      "terms": [
+        "inspection",
+        "certification"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/cummins-kta38-g4-1350hp-generator-like-new-118-hours",
+      "terms": [
+        "working condition",
+        "certification",
+        "certificate"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/mitsubishi-uec-33ls-complete-cylinder-head",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-advance-hc1200-marine-gearbox",
+      "terms": [
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-macgregor-gl4524-marine-deck-crane-45-ton",
+      "terms": [
+        "reconditioned",
+        "inspected",
+        "certification"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-niigata-6l26hlx-marine-genset",
+      "terms": [
+        "in stock",
+        "working condition"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-nmf-250-ton-heavy-lift-marine-crane",
+      "terms": [
+        "reconditioned",
+        "certification"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/komatsu-generator-250kva",
+      "terms": [
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/reconditioned-yanmar-3kdl-marine-generator-60kva-taiyo",
+      "terms": [
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-tsuji-30-ton-electro-hydraulic-deck-crane",
+      "terms": [
+        "inspected",
+        "certification"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-mitsubishi-met53sd-marine-turbocharger",
+      "terms": [
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-nz61-hydraulic-governor-for-sale",
+      "terms": [
+        "working condition",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/volvo-penta-tamd162c-marine-diesel-engine-for-sale",
+      "terms": [
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-martek-marine-iecdis-electronic-chart-display",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-brevo-4516-marine-gearbox",
+      "terms": [
+        "reconditioned",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/twin-disc-mg521-marine-reverse-gearbox",
+      "terms": [
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/reconditioned-reintjes-marine-gearbox-560kw",
+      "terms": [
+        "reconditioned",
+        "inspected",
+        "tested"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-6laal-utn-300-kva-marine-diesel-genset",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-tsuji-36-ton-electro-hydraulic-deck-crane",
+      "terms": [
+        "inspected",
+        "immediate dispatch",
+        "certification"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/reconditioned-hino-ef75-marine-engine",
+      "terms": [
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-430zj-fuel-valve-test-pump-unit-60mpa",
+      "terms": [
+        "testing"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/cummins-vta28-dm-815hp-marine-engine",
+      "terms": [
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-5dk-20-taiyo-500kva-marine-generator",
+      "terms": [
+        "working condition",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/kdu-220-7-inch-fanless-marine-panel-p",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/ihi-ru110-1a-turbocharger-clc7sa00ulr45q48f",
+      "terms": [
+        "working condition",
+        "overhaul"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/ihi-110-exhaust-gas-turbocharger-b8s00ur4029u",
+      "terms": [
+        "working condition",
+        "overhaul"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/reconditioned-discrane-20t-hydraulic-telescopic-crane",
+      "terms": [
+        "certification"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31",
+      "terms": [
+        "working condition",
+        "overhaul"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/genuine-man-bw-s35mc-liner-piston-ring-sets",
+      "terms": [
+        "immediate export",
+        "in stock"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-ihi-30-ton-marine-deck-crane-2008",
+      "terms": [
+        "reconditioned",
+        "inspected",
+        "overhaul"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/macgregor-gl8022-80ton-marine-deck-crane",
+      "terms": [
+        "reconditioned",
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3516-marine-generator-for-sale",
+      "terms": [
+        "working condition",
+        "inspected",
+        "reconditioned"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-dra-3l-reversible-reduction-gearbox-marine",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/cummins-kta38-dm-marine-diesel-genset",
+      "terms": [
+        "working condition",
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/ihi-ishikawajima-harima-exhaust-gas-turbocharger-rh228-5",
+      "terms": [
+        "tested"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-d399-marine-engine",
+      "terms": [
+        "working condition",
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/36-ton-macgregor-crane-hook",
+      "terms": [
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daiko-pump-cses-1000a-marine-cooling-seawater-pump",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-shinko-few-400d-marine-centrifugal-pump",
+      "terms": [
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-caterpillar-cat-3406-250kva-generator-set",
+      "terms": [
+        "working condition",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/sdmo-john-deere-250kva-diesel-generator-set",
+      "terms": [
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/ihi-bbc-vtr-201-2-exhaust-gas-turbocharger",
+      "terms": [
+        "inspected",
+        "working condition"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3512-962kva-marine-generator-sale",
+      "terms": [
+        "working condition",
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-generator",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-c-12-marine-engine-455bhp",
+      "terms": [
+        "working condition",
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-6dkb-20-diesel-genset-830ps-700kva-ready-to-ship",
+      "terms": [
+        "working condition",
+        "inspection",
+        "test reports"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-dk-32-marine-engine-genuine-spare-parts-for-sale",
+      "terms": [
+        "in stock",
+        "reconditioned",
+        "immediate export"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-b-w-s26mc-marine-engine-spare-parts",
+      "terms": [
+        "in stock",
+        "immediate export"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-5l16-24-used-marine-engine-spare-parts",
+      "terms": [
+        "working condition",
+        "in stock",
+        "immediate export",
+        "overhaul"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/mitsubishi-s6n-mpta-marine-generator-300ps-250kva-taiyo",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspection"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3412-marine-generator-set-500kva-400kw-for-sale",
+      "terms": [
+        "reconditioned",
+        "tested",
+        "inspection"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-6hal-htn-marine-generator-set",
+      "terms": [
+        "working condition",
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-6n18l-ul-marine-genset-612ps-500kva-taiyo",
+      "terms": [
+        "working condition",
+        "inspection",
+        "test reports"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-6n18al-en-marine-generator-897ps-800kva-nishishiba-9-units",
+      "terms": [
+        "working condition",
+        "inspection",
+        "tested"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-5dk-26-marine-generator-set-1740ps-1700kva-nishishiba",
+      "terms": [
+        "working condition",
+        "inspection",
+        "test reports"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-6lah-ste3-650ps-marine-diesel-engine-set",
+      "terms": [
+        "ready-to-run",
+        "inspection"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/kelvin-marine-diesel-engine-reconditioned-stock",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/iop-marine-hpu-1500-high-pressure-hydraulic-pump",
+      "terms": [
+        "inspection",
+        "testing"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/nishishiba-ntakl-800kva-marine-brushless-alternator-450v-60hz",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3512-dita-marine-engine",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/diatshu-d618-engine-spare-parts",
+      "terms": [
+        "reconditioned",
+        "overhaul",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-cummins-vta-28-marine-engine",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3406di-marine-generator",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-s165l-sn-diesel-generator-set-450kva-60hz-nishishiba",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/holset-kbb-r3-2-exhaust-gas-turbocharger-made-in-germany",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/mitsui-man-na48-exhaust-gas-turbocharger-marine-turbo",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/niigata-napier-na45gal-turbo-blower-marine-turbocharger",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3512b-dita-marine-diesel-engine-jf325-1-gearbox-for-sale",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3306-marine-generator-set-complete-genset",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-8l32-40-complete-marine-diesel-engine-3840kw",
+      "terms": [
+        "working condition",
+        "in stock",
+        "reconditioned"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-6n21l-sv-marine-generator-set-850kva",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/macgregor-hagglunds-hydraulic-motor-188-1221-801-b",
+      "terms": [
+        "working condition",
+        "in stock",
+        "overhaul"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/macgregor-hagglunds-hydraulic-motor-389-3916-801-a",
+      "terms": [
+        "working condition",
+        "in stock",
+        "overhaul"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/tsuji-crane-gearbox-sumitomo-cphfl-150a-qs-107",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/tsuji-crane-gearbox-sumitomo-cphfl-160a-qs-59",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-t240l-st-marine-diesel-engine-spare",
+      "terms": [
+        "overhaul"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-t240l-st-1100ps-taiyo-937-5kva-generator-set",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-n21-engine-spare-parts",
+      "terms": [
+        "reconditioned",
+        "overhaul",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-m200-engine-spare-parts",
+      "terms": [
+        "reconditioned",
+        "overhaul",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-m330-engine-spare-parts",
+      "terms": [
+        "reconditioned",
+        "overhaul",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-m280-engine-spare-parts",
+      "terms": [
+        "reconditioned",
+        "overhaul",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-dl22-engine-spare-parts",
+      "terms": [
+        "reconditioned",
+        "overhaul",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-dl-20-marine-engine-spare-parts",
+      "terms": [
+        "in stock",
+        "reconditioned",
+        "immediate export"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-ds-22-cylinder-liner-large-stock",
+      "terms": [
+        "overhaul"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-s165-overhaul-spare-parts",
+      "terms": [
+        "overhaul"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/daihatsu-8dk-32-marine-generator-set-3625kva",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-m220l-en-marine-generator-set-1015kva",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-m200l-en-taiyo-575kva-marine-generator",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/heishin-volute-pump-uhy-15l-17m3h-5-5kw",
+      "terms": [
+        "working condition",
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/shinko-ghq100-2m-marine-pump-63m3h-40m-head",
+      "terms": [
+        "working condition",
+        "reconditioned",
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/marine-vertical-centrifugal-pump-esc-150c-11h-100m3h",
+      "terms": [
+        "working condition",
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-g3512e-natural-gas-generator-1250kva-1000kw-brand-new",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/macgregor-45-ton-crane-luffing-winch-hydraulic",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspection"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-yanmar-6khl-stm-taiyo-350kva-marine-generator-set",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspection"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/caterpillar-3512-dita-generator-1300kva-1040kw",
+      "terms": [
+        "working condition",
+        "inspection",
+        "test reports"
+      ],
+      "priority": "P2-document",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/komatsu-6m170b-1-diesel-generator-650-kva",
+      "terms": [
+        "working condition",
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-wartsila-12v200-diesel-generator-set-2100-kw-1200-rpm",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/mitsubishi-s12a2-mtk-830ps-marine-diesel-engine-japan-for-sale",
+      "terms": [
+        "reconditioned",
+        "working condition",
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-s165l-en-500kva-marine-generator",
+      "terms": [
+        "working condition",
+        "reconditioned"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-s165l-sn-450kva-marine-generator",
+      "terms": [
+        "working condition"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/reconditioned-yanmar-6hal-tn-marine-generator-set-for-sale",
+      "terms": [
+        "reconditioned",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/mitsubishi-s6b3f-mtk2-590hp-marine-engine-gearbox",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-s165-marine-engine-crankshaft-std",
+      "terms": [
+        "working condition",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/self-starting-motor-for-yanmar-n18-n121",
+      "terms": [
+        "working condition",
+        "inspected",
+        "tested",
+        "inspection"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/yanmar-6n330l-sv-marine-engine-spare-parts",
+      "terms": [
+        "working condition",
+        "in stock",
+        "immediate export"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/sulzer-rnd90m-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/sulzer-rnd76-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/sulzer-rnd68-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-b-w-s50mc-marine-engine-spare-parts",
+      "terms": [
+        "in stock",
+        "immediate export"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-b-w-70mc-marine-engine-spare-parts",
+      "terms": [
+        "in stock",
+        "immediate export"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-b-w-l35mc-marine-engine-spare-parts-liner-head",
+      "terms": [
+        "in stock",
+        "immediate dispatch"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-l45gfca-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-l70mc-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/bw-k74ef-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-k67gfca-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-bw-k67gf-marine-cylinder-liner",
+      "terms": [
+        "working condition",
+        "tested",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/man-b-w-6l50mc-cylinder-liner-new",
+      "terms": [
+        "in stock"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-yanmar-6gx-et-520hp-marine-diesel-engine-with-gearbox",
+      "terms": [
+        "inspection"
+      ],
+      "priority": "P3-context",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/used-man-bw-7l40-54-marine-diesel-engine",
+      "terms": [
+        "reconditioned",
+        "overhaul",
+        "inspected"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/kyokuto-40x3-4mss-genuine-marine-distillate-pump",
+      "terms": [
+        "working condition",
+        "immediate export"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    },
+    {
+      "url": "https://tahinspare.com/products/hagglunds-motor-mb-84-3800-for-sale",
+      "terms": [
+        "reconditioned",
+        "in stock"
+      ],
+      "priority": "P1",
+      "status": "context_review_pending"
+    }
+  ]
+}
