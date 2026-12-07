@@ -329,7 +329,8 @@
         "in stock"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-ihi-30-ton-marine-deck-crane-2008",
@@ -498,7 +499,8 @@
         "immediate export"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/man-b-w-s26mc-marine-engine-spare-parts",
@@ -507,7 +509,8 @@
         "immediate export"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/man-bw-5l16-24-used-marine-engine-spare-parts",
@@ -518,7 +521,8 @@
         "overhaul"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/mitsubishi-s6n-mpta-marine-generator-300ps-250kva-taiyo",
@@ -629,7 +633,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-cummins-vta-28-marine-engine",
@@ -773,7 +778,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-m200-engine-spare-parts",
@@ -783,7 +789,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-m330-engine-spare-parts",
@@ -793,7 +800,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-m280-engine-spare-parts",
@@ -803,7 +811,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-dl22-engine-spare-parts",
@@ -813,7 +822,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-dl-20-marine-engine-spare-parts",
@@ -823,7 +833,8 @@
         "immediate export"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-spares-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-ds-22-cylinder-liner-large-stock",
@@ -1193,10 +1204,10 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 28,
+    "correctedDb": 39,
     "liveVerified": 28,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 95,
-    "remainingPriority1": 30
+    "liveVerificationPending": 11,
+    "remainingContextReview": 84,
+    "remainingPriority1": 19
   }
 }
