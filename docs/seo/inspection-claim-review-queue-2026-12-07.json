@@ -110,7 +110,8 @@
         "working condition"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-nmf-250-ton-heavy-lift-marine-crane",
@@ -536,7 +537,8 @@
         "inspection"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3412-marine-generator-set-500kva-400kw-for-sale",
@@ -546,7 +548,8 @@
         "inspection"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6hal-htn-marine-generator-set",
@@ -575,7 +578,8 @@
         "tested"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-5dk-26-marine-generator-set-1740ps-1700kva-nishishiba",
@@ -594,7 +598,8 @@
         "inspection"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/kelvin-marine-diesel-engine-reconditioned-stock",
@@ -713,7 +718,8 @@
         "reconditioned"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6n21l-sv-marine-generator-set-850kva",
@@ -943,7 +949,8 @@
         "inspection"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3512-dita-generator-1300kva-1040kw",
@@ -1006,7 +1013,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/mitsubishi-s6b3f-mtk2-590hp-marine-engine-gearbox",
@@ -1193,7 +1201,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/genset-engine-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/kyokuto-40x3-4mss-genuine-marine-distillate-pump",
@@ -1215,10 +1224,10 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 39,
+    "correctedDb": 48,
     "liveVerified": 39,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 84,
-    "remainingPriority1": 19
+    "liveVerificationPending": 9,
+    "remainingContextReview": 75,
+    "remainingPriority1": 10
   }
 }
