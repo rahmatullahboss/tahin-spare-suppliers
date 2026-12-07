@@ -1,0 +1,3 @@
+# Engine spare parts claim review — batch 6 plan
+
+Eleven current source records reviewed. All lack dated availability verification. Qualify blanket inspection, present stock/dispatch and reconditioned claims without changing inventory fields. The Yanmar N21 listing contains an exact M200 body and M200 specification list; preserve these in rollback only, replace with N21-specific enquiry wording without asserting an unverified list or interchangeability. Historical quantities, part types and dimensions otherwise retained; specification list wording qualified. Original inspection documents not examined. Production write/readback and live QA pending.
