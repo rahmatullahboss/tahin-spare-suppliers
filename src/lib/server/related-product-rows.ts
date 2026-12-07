@@ -3,6 +3,20 @@ import { canonicalizeBrand } from "../inventory-quality.ts";
 type Row = Record<string, unknown>;
 type ProductIdentity = { id: string; brand?: string; category?: string; relatedProducts?: string[] };
 
+export function hasCategoryPeerScope(product: ProductIdentity): boolean {
+  return Boolean(product.category?.trim() && product.category !== "Uncategorized");
+}
+
+/** One stable next neighbor across the exact primary category, regardless of brand.
+ * This is a browsing link, never a claim of interchangeability. */
+export function selectCategoryPeer(rows: Row[], product: ProductIdentity): Row | undefined {
+  if (!hasCategoryPeerScope(product)) return undefined;
+  const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+  const peers = rows.filter(row => String(row.id) !== product.id && String(row.category ?? "") === product.category)
+    .sort((a, b) => compare(String(a.id), String(b.id)));
+  return peers.find(row => compare(String(row.id), product.id) > 0) ?? peers[0];
+}
+
 /** Preserve manual priority and legacy brand normalization. Automatic links circulate among relevant peers instead of always pointing at the newest three. */
 export function selectRelatedProductRows(rows: Row[], product: ProductIdentity): Row[] {
   const manualSlugs = new Set(product.relatedProducts ?? []);
