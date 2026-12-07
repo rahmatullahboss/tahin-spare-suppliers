@@ -275,6 +275,7 @@ const { id = "editor", placeholder = "Start writing your blog post...", initialC
       editable: true,
       onUpdate: ({ editor }) => {
         outputInput.value = editor.getHTML();
+        outputInput.dispatchEvent(new Event("input", { bubbles: true }));
       },
       onTransaction: ({ editor }) => {
         toolbar.querySelectorAll("[data-command]").forEach((btn) => {

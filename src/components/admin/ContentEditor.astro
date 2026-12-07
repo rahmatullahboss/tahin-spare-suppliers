@@ -12,9 +12,10 @@ interface Props {
   categories?: DisplayCategory[];
   subcategories?: { id: string; name: string; parentId: string }[];
   brands?: { id: string; name: string }[];
+  verificationMaxAgeDays?: number;
 }
 
-const { type, title, itemLabel, titleLabel, excerptLabel, categories = [], subcategories = [], brands = [] } = Astro.props;
+const { type, title, itemLabel, titleLabel, excerptLabel, categories = [], subcategories = [], brands = [], verificationMaxAgeDays = 30 } = Astro.props;
 const categoryOptions = categories.length > 0 ? categories : mergeCategories();
 ---
 <section class="editor-shell" data-content-editor data-type={type}>
@@ -161,6 +162,11 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
         </div>
         {type === 'products' && (
           <div class="seo-settings">
+            <div data-product-quality-review data-max-age={verificationMaxAgeDays} class="product-quality-review" hidden>
+              <strong>Product data quality review</strong>
+              <p>Advisory only — confirm source information before publishing.</p>
+              <ul data-quality-warnings aria-live="polite"></ul>
+            </div>
             <div class="seo-settings-header">
               <div>
                 <h3>Search Engine Optimization</h3>
@@ -432,6 +438,7 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
       if (type === 'products') renderAdditionalCategories([]);
       if (uploadStatus) uploadStatus.textContent = "";
       drawPreview("");
+      editor.dispatchEvent(new Event("product-quality-refresh"));
     };
 
     const fillForm = (item) => {
@@ -510,6 +517,7 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
       drawPreview(existingImageUrl);
       if (uploadStatus) uploadStatus.textContent = "";
       statusEl.textContent = "";
+      editor.dispatchEvent(new Event("product-quality-refresh"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
@@ -854,6 +862,7 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
         imageAltEl.value = identifiers.length ? `${title}, ${identifiers.join(', ')} product photo` : `${title} product photo`;
       }
       statusEl.textContent = 'SEO defaults generated. Review and edit before saving if needed.';
+      editor.dispatchEvent(new Event("product-quality-refresh"));
     };
 
     editor.querySelector("[data-generate-seo]")?.addEventListener("click", generateSeoDefaults);
@@ -1062,7 +1071,45 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
   }
 </script>
 
+<script>
+  import { reviewProductQuality } from "../../lib/product-quality-review";
+  document.querySelectorAll<HTMLElement>('[data-content-editor][data-type="products"]').forEach(editor => {
+    const panel = editor.querySelector<HTMLElement>("[data-product-quality-review]");
+    const list = panel?.querySelector("[data-quality-warnings]");
+    if (!panel || !list) return;
+    const value = (name: string) => editor.querySelector<HTMLInputElement | HTMLTextAreaElement>("[data-" + name + "]")?.value || "";
+    const refresh = () => {
+      const title = value("title");
+      const active = Boolean(title.trim() || value("id"));
+      const warnings = active ? reviewProductQuality({
+        title, model: value("model"), brand: value("brand"), partNumber: value("part-number"),
+        availability: value("availability"), availabilityVerifiedAt: value("availability-verified-at"),
+        condition: value("condition"), conditionVerifiedAt: value("condition-verified-at"),
+        specifications: value("technical-specifications"), excerpt: value("excerpt"),
+        body: editor.querySelector("[data-editor-content]")?.textContent || value("tiptap-output"),
+        seoTitle: value("seo-title"), metaDescription: value("meta-description"),
+      }, new Date(), Number(panel.dataset.maxAge)) : [];
+      panel.hidden = warnings.length === 0;
+      list.replaceChildren(...warnings.map(warning => {
+        const li = document.createElement("li");
+        li.textContent = warning.message;
+        return li;
+      }));
+    };
+    let pending: ReturnType<typeof setTimeout>;
+    const schedule = () => { clearTimeout(pending); pending = setTimeout(refresh, 150); };
+    editor.addEventListener("input", schedule);
+    editor.addEventListener("change", schedule);
+    editor.addEventListener("product-quality-refresh", refresh);
+    refresh();
+  });
+</script>
+
 <style is:global>
+  .admin-main .product-quality-review { background: #fffbeb; border: 1px solid #e5c67c; color: #78350f; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: .85rem; }
+  .admin-main .product-quality-review p { margin: 5px 0; }
+  .admin-main .product-quality-review ul { padding-left: 20px; margin: 8px 0 0; }
+  .admin-main .product-quality-review li { margin: 5px 0; }
   .admin-main .editor-shell h1 { font-size: 1.5rem; margin: 0; }
   .admin-main .editor-shell > p { color: #64748b; font-size: 0.9rem; margin: 0; }
   .admin-main .editor-header {
