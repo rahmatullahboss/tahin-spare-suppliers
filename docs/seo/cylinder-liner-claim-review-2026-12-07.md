@@ -1,0 +1,3 @@
+# Cylinder liner claim review — batch 5 plan
+
+Eight current database source records reviewed individually. Seven used/ex-vessel liners contain inspection or test assertions; the eighth, 6L50MC, asserts immediate dispatch and current quantity two. All have historical condition checks dated 2026-09-12 and no dated availability verification. Preserve recorded stock/condition fields/dates, identity and historical quantity. Qualify technical quantity and export wording for 6L50MC only; seven empty specification fields remain empty. Original test/inspection records not examined. Exact original and replacement values recorded for rollback before write. Production update/readback and live QA pending.
