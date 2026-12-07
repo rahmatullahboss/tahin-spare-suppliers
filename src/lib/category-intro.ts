@@ -1,5 +1,5 @@
 /**
- * Editorial starter copy for the eight default equipment categories.
+ * Editorial starter copy for established equipment categories.
  * Describes equipment function only; never implies a particular item is in stock.
  * Per-page copy is editable using the existing authenticated UniversalPageEditor.
  */
@@ -50,6 +50,21 @@ const DEFAULT_INTROS: Record<string, Omit<CategoryIntroCopy, "heading">> = {
     description: "Marine exhaust-gas turbochargers use energy from engine exhaust to compress intake air. Matching the original maker, frame size and configuration is essential when identifying replacements.",
     uses: "Browse the listed turbochargers for marine diesel engines, including model-specific units and components. Compatibility depends on the engine and turbocharger specification rather than appearance alone.",
     guidance: "For a quotation, send clear turbocharger and engine nameplate photos, complete model and serial numbers, part numbers and the required scope of supply. Confirm condition and fitment before ordering."
+  },
+  "marine-generator-set": {
+    description: "Marine generator sets combine an engine and alternator to supply electricity for shipboard services. A complete genset must be matched to the vessel's electrical and installation requirements.",
+    uses: "Marine auxiliary and emergency power applications can require different duty ratings, voltage, frequency, cooling arrangements and control systems. The engine and alternator must be assessed together.",
+    guidance: "For a quotation, send the engine and alternator models, required kVA or kW, voltage, frequency, RPM, duty rating and nameplate photos. Ask which inspection or load-test records are available for the specific set."
+  },
+  "alternator": {
+    description: "Marine and industrial alternators convert mechanical input from an engine into electrical power. The required output and mechanical connection must match the installation.",
+    uses: "Alternators are used in generator sets for auxiliary, standby and other electrical supply applications. Voltage, frequency, speed, excitation and mounting arrangements vary by design.",
+    guidance: "Request a quote with the alternator maker, model, kVA rating, voltage, frequency, RPM, mounting and coupling details. Share a nameplate photo and ask what testing evidence is available."
+  },
+  "navigation-equipment": {
+    description: "Marine automation and navigation equipment supports vessel monitoring, control and navigation. Selection depends on the specific equipment model and its integration with the existing vessel system.",
+    uses: "Shipboard systems may include navigation instruments, control modules and monitoring equipment. Power supply, interfaces, hardware revisions and software compatibility can differ even within a maker's range.",
+    guidance: "Send the maker, exact model, part number, hardware revision, power supply and interface requirements with label photos. Confirm compatibility and any available functional evidence before ordering."
   },
   "marine-pump": {
     description: "Marine pumps move water, fuel, oil and other fluids through shipboard piping and machinery systems.",

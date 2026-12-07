@@ -422,3 +422,23 @@ test("unvalidated brand-category programmatic pages cannot become indexable thin
   assert.match(inventoryPage, /noindex=\{true\}/);
   assert.doesNotMatch(inventoryPage, /world's largest|vast stock|Certified Reconditioned|ready for worldwide export/i);
 });
+
+
+test("custom commercial category metadata is distinct and uses relevant RFQ details", () => {
+  const cases = [
+    { slug: "marine-generator-set", value: "Marine Generator Set", expected: /kVA.*voltage.*frequency.*RPM/ },
+    { slug: "alternator", value: "Alternator", expected: /kVA.*voltage.*frequency.*mounting/ },
+    { slug: "navigation-equipment", value: "Automation & Navigation Equipment", expected: /part number.*revision.*interface/ }
+  ];
+  const titles = new Set<string>();
+  for (const { slug, value, expected } of cases) {
+    const meta = resolveCategorySeo({ slug, value });
+    assert.match(meta.description, expected);
+    assert.ok(meta.title.length <= 60);
+    assert.ok(meta.description.length <= 160);
+    assert.doesNotMatch(meta.description, /certified|guaranteed|in stock|ready to ship/i);
+    titles.add(meta.title);
+  }
+  assert.equal(titles.size, cases.length);
+  assert.match(resolveCategorySeo({ slug: "custom-item", value: "Custom Item" }).title, /Custom Item/);
+});

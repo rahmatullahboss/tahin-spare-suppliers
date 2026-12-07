@@ -78,3 +78,19 @@ test("the existing authenticated page editor can update intro text and replace a
   assert.match(overrides, /INSERT INTO page_overrides/);
   assert.match(upload, /requireAdminRequest/);
 });
+
+
+test("established custom categories have distinct technical procurement advice", () => {
+  const cases = [
+    { slug: "marine-generator-set", label: "Marine Generator Set", expected: /kVA or kW.*voltage.*frequency.*RPM.*duty rating/ },
+    { slug: "alternator", label: "Alternator", expected: /kVA.*voltage.*frequency.*RPM.*mounting.*coupling/ },
+    { slug: "navigation-equipment", label: "Automation & Navigation Equipment", expected: /part number.*hardware revision.*power supply.*interface/ }
+  ];
+  for (const { slug, label, expected } of cases) {
+    const intro = getCategoryIntroCopy(slug, label);
+    assert.match(intro.guidance, expected);
+    assert.match(intro.heading, /Understanding/);
+    assert.doesNotMatch(Object.values(intro).join(" "), /certified|guaranteed|in stock|ready to ship/i);
+    assert.match(getCategoryIntroCopy(slug, label, "Parent").description, /Parent/);
+  }
+});
