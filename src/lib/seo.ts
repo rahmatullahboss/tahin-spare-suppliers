@@ -147,6 +147,12 @@ export function resolveCategorySeo(source: { slug: string; value: string }): { t
       description: "Find marine exhaust-gas turbocharger listings by maker and model. Send the nameplate, engine model and part number for a quote and availability check."
     };
   }
+  if (source.slug === "auxiliary-engine") {
+    return {
+      title: "Marine Auxiliary Engine Supplier | Tahin Spare Suppliers",
+      description: "Browse marine auxiliary diesel engine listings. Send maker, model, rated power, RPM and application for a quotation and availability check."
+    };
+  }
   if (source.slug === "marine-pump") {
     return {
       title: "Marine Pump Supplier | Shipboard Pumps | Tahin Spare Suppliers",
