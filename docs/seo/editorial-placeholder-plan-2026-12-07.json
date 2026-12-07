@@ -1,0 +1,59 @@
+{
+  "scope": "Three rows only, content and short description and SEO metadata; no identity/inventory/specification changes",
+  "rows": [
+    {
+      "id": "2a867844-d931-4854-b640-1b24128527c1",
+      "slug": "macgregor-drive-gearbox-mk64-11100-new",
+      "updated_at": "2026-07-28 07:12:07.982062+00",
+      "body_md5": "a582473ccc5429152b62ce0014e2d7f8",
+      "old": {
+        "content": "<p><strong>Tahin Spare Suppliers (TSS)</strong> offers a brand new <strong>MacGregor Drive Gearbox, Model MK64</strong>, Part No. 11100, suitable for marine deck machinery, hatch cover systems, and cargo handling drive units on merchant vessels. This genuine MacGregor gearbox is unused and factory-new condition, making it a reliable choice for shipowners, vessel operators, and ship management companies seeking genuine replacement parts.</p><p>As a leading marine spare parts exporter from Bangladesh, TSS specializes in sourcing new and reconditioned drive gearboxes, marine engine spares, and deck machinery components for vessels worldwide. Whether you're planning scheduled maintenance or need an urgent replacement part, our team ensures fast quotation turnaround, competitive pricing, and secure international shipping.</p><p><strong>Specifications</strong> :</p><ul><li><p>Brand: Hägglunds Drives AB (Sweden)</p></li><li><p>Type: MK 64 11000 AM 0100</p></li><li><p>Displacement: 11000 cm³/r</p></li><li><p>Max Pressure: 320 bar</p></li><li><p>Rated Speed: 70 r/min</p></li><li><p>Max Speed: 120 r/min</p></li><li><p>Max Speed (Free Running): 480 r/min</p></li><li><p>Torque and weight figures on the plate are a bit worn/unclear — worth double-checking those before publishing if you have a datasheet.</p></li></ul><p></p>",
+        "short_description": "Brand new MacGregor Drive Gearbox model MK64 11100, ideal for marine deck machinery and cargo handling systems. Sourced and supplied by TSS with global export support for ship owners and ship management companies",
+        "seo_title": "",
+        "meta_description": ""
+      },
+      "replacement": {
+        "content": "<h2>MacGregor / Hägglunds MK64 drive gearbox</h2><p>This marine deck machinery drive gearbox listing contains two identifiers: part reference 11100 in the existing listing and type MK 64 11000 AM 0100 in the recorded specifications. Confirm the exact type and part number against the original nameplate before ordering.</p><h3>Recorded specifications</h3><ul><li>Brand recorded: Hägglunds Drives AB (Sweden)</li><li>Type recorded: MK 64 11000 AM 0100</li><li>Listed displacement: 11000 cm³/r</li><li>Listed maximum pressure: 320 bar</li><li>Listed rated speed: 70 r/min</li><li>Listed maximum speed: 120 r/min</li><li>Listed maximum free-running speed: 480 r/min</li></ul><p>Torque and weight are not confirmed. Request the original nameplate, applicable operating limits, current condition, availability and quotation from Tahin Spare Suppliers before purchase.</p>",
+        "short_description": "MacGregor / Hägglunds MK64 marine drive gearbox listing. Confirm the 11100 reference, recorded MK 64 11000 AM 0100 type, condition and availability.",
+        "seo_title": "MacGregor Hägglunds MK64 Marine Drive Gearbox | Tahin Spare",
+        "meta_description": "MacGregor / Hägglunds MK64 marine gearbox listing. Confirm the 11100 reference and recorded 11000 type against the nameplate; request a quote."
+      }
+    },
+    {
+      "id": "7bd7c4ae-71b2-4feb-90ed-f7ff85e7d659",
+      "slug": "mitsubishi-uec-33ls-complete-cylinder-head",
+      "updated_at": "2026-09-12 10:17:57.157229+00",
+      "body_md5": "49ea32f5d6e8d74bdaa9ca5d33e73ace",
+      "old": {
+        "content": "<p><strong>Description</strong>:</p><p>Minimize engine downtime and ensure maximum performance with our fully assembled marine engine parts. We have a premium quality Complete Cylinder <strong>Head (including Valve Assembly) for the Mitsubishi UEC 33LS</strong> main engine available in stock.</p><p></p><p>Supplied by <strong>Tahin Spare Suppliers</strong>, this complete unit has been thoroughly inspected to meet stringent maritime standards. Having the valves already assembled means faster installation and reduced maintenance time for your vessel. Stored securely at our Chittagong facility, it is ready for immediate global dispatch to major ports worldwide, including Singapore, the UAE, Greece, and Vietnam.</p><p><strong>⚙️ Technical Specifications:</strong></p><ul><li><p>Engine Builder: Mitsubishi (UEC)</p></li><li><p>Engine Model: 33LS</p></li><li><p>Part Name: Complete Cylinder Head (with Valves)</p></li><li><p>Condition: [Insert Condition: Brand New / Reconditioned / Good Used]</p></li><li><p>Location: Chittagong, Bangladesh (Ready for Worldwide Export)</p></li></ul><p></p>",
+        "short_description": "Buy a complete Mitsubishi UEC 33LS Cylinder Head with valves. Fully assembled marine engine spares ready for global export from Chittagong. Contact Tahin Spare Suppliers",
+        "seo_title": "Mitsubishi UEC 33LS Complete Cylinder Head… | Tahin Spare Suppliers",
+        "meta_description": "Mitsubishi UEC 33LS Complete Cylinder Head with Valves For Sale available from Tahin Spare Suppliers, Bangladesh. Contact us for specifications, current…"
+      },
+      "replacement": {
+        "content": "<h2>Mitsubishi UEC 33LS complete cylinder head</h2><p>This listing covers a complete cylinder head with valve assembly for the Mitsubishi UEC 33LS marine engine.</p><h3>Component details</h3><ul><li>Listed engine builder: Mitsubishi (UEC)</li><li>Engine model: 33LS</li><li>Component: Complete cylinder head with valves</li></ul><p>Request the original part number, assembly configuration, current condition and availability. Confirm fitment with your engine records before ordering. Contact Tahin Spare Suppliers in Chittagong, Bangladesh for a quotation and export arrangements.</p>",
+        "short_description": "Mitsubishi UEC 33LS cylinder head with valve assembly. Request exact part number, current condition, availability and export quotation.",
+        "seo_title": "Mitsubishi UEC 33LS Complete Cylinder Head | Tahin Spare",
+        "meta_description": "Mitsubishi UEC 33LS complete cylinder head with valves. Confirm part number, assembly, condition and availability; request an export quotation."
+      }
+    },
+    {
+      "id": "40a38414-b590-4e73-9a04-5dfe4afd982e",
+      "slug": "mitsubishi-uec-33ls-cylinder-liner-new",
+      "updated_at": "2026-09-12 10:16:10.378301+00",
+      "body_md5": "a533b3791ca8512cd6080125bae130f8",
+      "old": {
+        "content": "<h2>Description:</h2><p>Maintain the highest standards of marine engine performance with our premium replacement parts. We have Brand New Cylinder Liners for the <strong>Mitsubishi 33LS</strong> engine currently in stock and ready for immediate global export.</p><p></p><p>Supplied by <strong>Tahin Spare Suppliers</strong>, this brand new, unused liner ensures optimal combustion efficiency, maximum durability, and extended engine life for your vessel. Stored securely at our Chittagong facility, this unit is fully inspected and prepared for fast-track shipping to major maritime hubs, including Singapore, the UAE, Greece, and Vietnam.</p><p> <strong>Technical Specifications:</strong></p><p></p><ul><li><p>Engine Builder: [Insert Brand Name, e.g., Yanmar / Mitsubishi]</p></li><li><p>Engine Model: 33LS</p></li><li><p>Part Name: Cylinder Liner</p></li><li><p>Condition: Brand New (Unused)</p></li><li><p>Location: Chittagong, Bangladesh (Ready for Worldwide Export)</p></li></ul><p></p>",
+        "short_description": "Buy brand new 33LS Cylinder Liners. High-quality marine engine spares available for immediate global export from Chittagong. Contact Tahin Spare Suppliers for quotes",
+        "seo_title": "New Mitsubishi UEC 33LS Cylinder Liner For… | Tahin Spare Suppliers",
+        "meta_description": "New Mitsubishi UEC 33LS Cylinder Liner For Sale | Tahin spare available from Tahin Spare Suppliers, Bangladesh. Contact us for specifications, current…"
+      },
+      "replacement": {
+        "content": "<h2>Mitsubishi UEC 33LS cylinder liner</h2><p>This listing covers a cylinder liner for the Mitsubishi UEC 33LS marine engine. The existing catalogue records its condition as new; request current condition evidence before purchase.</p><h3>Component details</h3><ul><li>Listed engine series: Mitsubishi UEC 33LS</li><li>Component: Cylinder liner</li></ul><p>Confirm the manufacturer marking, original part number, dimensions and engine fitment. Contact Tahin Spare Suppliers in Chittagong, Bangladesh to check availability, price and export arrangements.</p>",
+        "short_description": "Mitsubishi UEC 33LS cylinder liner, listed as new. Request manufacturer marking, exact dimensions, part number, current availability and price.",
+        "seo_title": "Mitsubishi UEC 33LS Marine Cylinder Liner | Tahin Spare",
+        "meta_description": "Mitsubishi UEC 33LS cylinder liner listed as new. Confirm manufacturer marking, part number, dimensions and current availability before purchase."
+      }
+    }
+  ]
+}
