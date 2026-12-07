@@ -87,7 +87,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-macgregor-gl4524-marine-deck-crane-45-ton",
@@ -150,7 +151,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-nz61-hydraulic-governor-for-sale",
@@ -184,7 +186,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/twin-disc-mg521-marine-reverse-gearbox",
@@ -192,7 +195,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/reconditioned-reintjes-marine-gearbox-560kw",
@@ -202,7 +206,8 @@
         "tested"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6laal-utn-300-kva-marine-diesel-genset",
@@ -1142,9 +1147,9 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 5,
-    "liveVerificationPending": 5,
-    "remainingContextReview": 118,
-    "remainingPriority1": 53
+    "correctedDb": 10,
+    "liveVerificationPending": 10,
+    "remainingContextReview": 113,
+    "remainingPriority1": 48
   }
 }
