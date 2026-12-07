@@ -6,7 +6,7 @@ Ten previously empty technical specification fields populated from existing prod
 
 Database count after: 142 total, 90 populated, 52 empty (previously 62, original 72), 139 missing stock verification dates and 47 missing condition verification dates unchanged.
 
-Fresh HTTP 200 exact specification and canonical 10/10; sitemap lastmod 2026-12-07 10/10; ordinary MISS 10/10 exact text. Guarded catalogue revision write seo-specification-batch2-20261207-045628 returned 200. Initial and subsequent KV readback did not match, but all ten ordinary requests subsequently returned HIT with exact new specifications. Independent KV readback remains pending; observed public content is correct at the test location. No repeated write. Rollback must compare exact new text, source fingerprint and timestamp.
+Fresh HTTP 200 exact specification and canonical 10/10; sitemap lastmod 2026-12-07 10/10; ordinary MISS 10/10 exact text. Guarded catalogue revision write seo-specification-batch2-20261207-045628 returned 200. Initial and subsequent KV readback did not match, but all ten ordinary requests subsequently returned HIT with exact new specifications. Independent KV readback subsequently matched before batch 3; PR37 merged at 0c00753eac72c1ed2570bb3073cc6df11ae4a39d and deployment run 47758591052 succeeded. Observed public content is correct at the test location. No repeated write. Rollback must compare exact new text, source fingerprint and timestamp.
 
 Source review flags:
 - MacGregor MK64 gearbox: title/part wording 11100 versus type MK 64 11000 AM 0100, worn torque/weight label. Preserve existing identity until original evidence reviewed.

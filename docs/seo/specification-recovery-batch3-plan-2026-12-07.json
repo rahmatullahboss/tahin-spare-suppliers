@@ -1,0 +1,85 @@
+{
+  "scope": "Ten empty specification fields; transcribe existing name/model/body only; timestamp and body checksum guards",
+  "rows": [
+    {
+      "id": "3cf08fb6-150d-4b83-82ca-351f88f61ba1",
+      "slug": "cummins-vta28-dm-815hp-marine-engine",
+      "updated_at": "2026-05-31 14:34:33.850976+00",
+      "body_md5": "ca74aa06730b6618b7907ffc0d3da755",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nEngine model: VTA28-DM\nEngine number: 25268232\nListed power: 815 HP"
+    },
+    {
+      "id": "11ad99aa-2447-4b0e-8039-d5ae82a42d39",
+      "slug": "daihatsu-5dk-20-taiyo-500kva-marine-generator",
+      "updated_at": "2026-12-06 16:54:46.034066+00",
+      "body_md5": "544923117b16b57c4100138a99a6126d",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nEngine model: 5DK-20\nEngine number: 5Dk 20Z0372\nListed engine power: 600 HP\nAlternator output: 500 kVA\nFrequency: 50 Hz\nPhase: 3"
+    },
+    {
+      "id": "9e5ab493-aa0e-4048-aeb1-254bbc18533a",
+      "slug": "daihatsu-8dk-32-nozzle-dl145ue559-fuel-injector",
+      "updated_at": "2026-11-14 06:19:35.331698+00",
+      "body_md5": "4d9fffff3af37f23b10a623f0a3bac06",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nListed engine application: Daihatsu 8DK-32\nComponent: Fuel injection nozzle\nModel: DL145UE559\nListed part numbers: E326270320B / E326270320\nOrigin: Japan\nConfirm the exact part number and engine fitment before ordering."
+    },
+    {
+      "id": "7a88a06d-b910-4721-9d47-7725fdb171b3",
+      "slug": "genuine-man-bw-s35mc-liner-piston-ring-sets",
+      "updated_at": "2026-09-12 07:42:41.975382+00",
+      "body_md5": "df19be08ec356f590687eb0d82ed9c13",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nListed engine model: MAN B&W S35MC\nComponents: Cylinder liner and piston ring sets\nListed ring sizes: 9.5 mm (left/right), 8.0 mm (left/right)\nConfirm dimensions, ring configuration and part numbers before ordering."
+    },
+    {
+      "id": "0bf419a6-8490-4c8d-9812-b89fec06eaf2",
+      "slug": "holset-kbb-turbocharger-h3-available-at-tahin-spare-suppliers-for-sale",
+      "updated_at": "2026-08-24 11:47:48.047777+00",
+      "body_md5": "e642583cbae8d7f6f4752672381b975f",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: H3\nRegistration number: 15251\nVariant number: 289.070/44\nListed maximum speed: 25,000 RPM\nListed maximum temperature: 650°C\nWeight: 133 kg\nYear: 1995\nOrigin: Germany"
+    },
+    {
+      "id": "7fd5470d-84b7-478a-9bb3-cf6cb9922170",
+      "slug": "ihi-110-exhaust-gas-turbocharger-b8s00ur4029u",
+      "updated_at": "2026-10-21 07:10:47.697202+00",
+      "body_md5": "3c6c87d761d308d1529f5c850a9a54b5",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: IHI 110 exhaust gas turbocharger\nListed specification code: B8S00UR4029U"
+    },
+    {
+      "id": "f150c77a-31e4-42fd-a406-877bf393f61e",
+      "slug": "ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31",
+      "updated_at": "2026-10-21 07:14:20.068072+00",
+      "body_md5": "54bd1763824d9bcbf2e5046f5859f53b",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: IHI-BBC VTR 160 exhaust gas turbocharger\nListed specification code: HZB7R219C 40A WP31"
+    },
+    {
+      "id": "e299e22d-4103-43af-86b1-4e360e60a09b",
+      "slug": "ihi-ru110-1a-turbocharger-clc7sa00ulr45q48f",
+      "updated_at": "2026-10-21 07:07:15.914284+00",
+      "body_md5": "ed8fac0f94c7bc2752c21c056c581cf4",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nType: IHI RU110-1A exhaust gas turbocharger\nListed specification code: CLC7SA00ULR45Q48F"
+    },
+    {
+      "id": "2a0c103b-713a-4cd1-a4de-b3aeadfe96f6",
+      "slug": "kdu-220-7-inch-fanless-marine-panel-p",
+      "updated_at": "2026-12-06 04:10:26.09444+00",
+      "body_md5": "524e724eaf49713e8c274906131db7fc",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nModel: KDU-220\nType: Fanless marine panel PC\nDisplay: 7 inches\nListed processor: Intel Atom Bay Trail N2930\nListed power input: 9–36 V DC"
+    },
+    {
+      "id": "f1a125ad-7a37-4f2a-937a-53df0126d5db",
+      "slug": "reconditioned-discrane-20t-hydraulic-telescopic-crane",
+      "updated_at": "2026-05-31 14:32:41.13164+00",
+      "body_md5": "feb01e547befde664b789250e08571f8",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nManufacturer: Wuxi Discrane Heavy Machinery Co., Ltd.\nType: Hydraulic telescopic marine crane\nListed SWL: 20 ton at 18 m radius; 10 ton at 24 m radius\nConfirm applicable load ratings and current certification against the original load chart before use."
+    }
+  ]
+}
