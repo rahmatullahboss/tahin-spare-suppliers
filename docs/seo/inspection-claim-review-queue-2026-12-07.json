@@ -127,7 +127,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-generator-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/reconditioned-yanmar-3kdl-marine-generator-60kva-taiyo",
@@ -242,7 +243,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-generator-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-430zj-fuel-valve-test-pump-unit-60mpa",
@@ -258,7 +260,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-generator-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-5dk-20-taiyo-500kva-marine-generator",
@@ -267,7 +270,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-generator-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/kdu-220-7-inch-fanless-marine-panel-p",
@@ -1023,7 +1027,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/engine-generator-liner-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/sulzer-rnd68-marine-cylinder-liner",
@@ -1157,10 +1162,10 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 10,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 113,
-    "remainingPriority1": 48,
-    "liveVerified": 10
+    "correctedDb": 15,
+    "liveVerified": 10,
+    "liveVerificationPending": 5,
+    "remainingContextReview": 108,
+    "remainingPriority1": 43
   }
 }

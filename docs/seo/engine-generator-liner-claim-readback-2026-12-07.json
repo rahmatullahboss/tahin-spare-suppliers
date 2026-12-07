@@ -1,0 +1,47 @@
+[
+  {
+    "id": "3cf08fb6-150d-4b83-82ca-351f88f61ba1",
+    "slug": "cummins-vta28-dm-815hp-marine-engine",
+    "updated_at": "2026-12-07 16:47:37.811341+00",
+    "body_md5": "bdf07d6ad069553730961fc93a89681f",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "11ad99aa-2447-4b0e-8039-d5ae82a42d39",
+    "slug": "daihatsu-5dk-20-taiyo-500kva-marine-generator",
+    "updated_at": "2026-12-07 16:47:37.811341+00",
+    "body_md5": "46b59d518c463dbc38a58b6c03117798",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "3027366b-a806-4f47-afae-c6728a848a34",
+    "slug": "komatsu-generator-250kva",
+    "updated_at": "2026-12-07 16:47:37.811341+00",
+    "body_md5": "2c123500f5a88f60330c1969c9fca486",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "af8c3052-4215-448c-93d8-c862734c66dd",
+    "slug": "reconditioned-hino-ef75-marine-engine",
+    "updated_at": "2026-12-07 16:47:37.811341+00",
+    "body_md5": "d67a5a9ba815acba75260bfc10540eab",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "a0c6d331-2655-49cf-b519-ec0d15e25a00",
+    "slug": "sulzer-rnd76-marine-cylinder-liner",
+    "updated_at": "2026-12-07 16:47:37.811341+00",
+    "body_md5": "26ecf18232e0c9282dcc61de95f5bdbe",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  }
+]
