@@ -3,6 +3,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CategoryIntroSection from '../../components/CategoryIntroSection.astro';
 import { getCategoryIntroCopy, getCategoryIntroImage } from '../../lib/category-intro';
+import { getCategoryCommercialCopy } from '../../lib/category-commercial-copy';
 import { getBrandLogoAsset } from '../../lib/brand-logos';
 import { resolveCategoryBuyerGuide, resolveCategorySeo, toUrlSlug } from '../../lib/seo';
 import { getRuntimeEnv } from '../../lib/server/env';
@@ -50,6 +51,7 @@ const brandSummary = displayBrands.length > 0 ? displayBrands.join(', ') : 'bran
 const categorySeo = resolveCategorySeo({ slug: currentCategory.slug, value: currentCategory.value });
 const categoryBuyerGuide = categoryProducts.length > 0 ? resolveCategoryBuyerGuide(currentCategory.slug) : undefined;
 const categoryIntro = getCategoryIntroCopy(currentCategory.slug, currentCategory.value);
+const commercialCopy = categoryProducts.length > 0 ? getCategoryCommercialCopy(currentCategory.slug) : undefined;
 const categoryIntroImage = getCategoryIntroImage(currentCategory.imageUrl, categoryProducts.map((product) => product.imageUrl));
 
 const brandModelDirectory = showBrandModelDirectory ? [...categoryProducts.reduce((groups, product) => {
@@ -100,7 +102,7 @@ const brandModelDirectory = showBrandModelDirectory ? [...categoryProducts.reduc
     <div class="page-hero-accent"></div>
     <div class="page-hero-content">
       <h1 class="reveal">{currentCategory.value}</h1>
-      <p class="hero-subtitle reveal">Browse our inventory of {currentCategory.value}</p>
+      <p class="hero-subtitle reveal">{commercialCopy?.subtitle ?? `Browse our inventory of ${currentCategory.value}`}</p>
     </div>
   </section>
 
@@ -241,8 +243,8 @@ const brandModelDirectory = showBrandModelDirectory ? [...categoryProducts.reduc
           <p>Current online listings for {currentCategory.value} include {brandSummary}. If your required maker is not listed, send the exact model or part number for an inventory check.</p>
         </div>
         <div class="faq-item reveal">
-          <h4>What is the condition of the {currentCategory.value}?</h4>
-          <p>Condition varies by listing. Each product page shows the recorded condition and availability where supplied; contact Tahin Spare Suppliers to confirm the current item before purchase.</p>
+          <h4>{commercialCopy?.question ?? `What is the condition of the ${currentCategory.value}?`}</h4>
+          <p>{commercialCopy?.answer ?? "Condition varies by listing. Each product page shows the recorded condition and availability where supplied; contact Tahin Spare Suppliers to confirm the current item before purchase."}{commercialCopy && <> <a class="category-rfq-link" href="/enquiry">Request a quotation</a>.</>}</p>
         </div>
       </div>
     </div>
@@ -254,6 +256,7 @@ const brandModelDirectory = showBrandModelDirectory ? [...categoryProducts.reduc
 <style>
   .category-guide-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin: 2rem 0; padding: 1rem 1.25rem; background: #f8fafc; border-left: 3px solid #b11623; border-radius: 5px; }
   .category-guide-link strong { color: #1f2937; }
+  .category-rfq-link { color: #b11623; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .category-guide-link a { font-weight: 700; color: #b11623; text-underline-offset: 3px; }
   .page-hero {
     position: relative;
