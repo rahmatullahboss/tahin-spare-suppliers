@@ -87,8 +87,9 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-macgregor-gl4524-marine-deck-crane-45-ton",
@@ -98,8 +99,9 @@
         "certification"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-niigata-6l26hlx-marine-genset",
@@ -142,8 +144,9 @@
         "certification"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-mitsubishi-met53sd-marine-turbocharger",
@@ -151,8 +154,9 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-nz61-hydraulic-governor-for-sale",
@@ -186,8 +190,9 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/twin-disc-mg521-marine-reverse-gearbox",
@@ -195,8 +200,9 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/reconditioned-reintjes-marine-gearbox-560kw",
@@ -206,8 +212,9 @@
         "tested"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/gearbox-turbocharger-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6laal-utn-300-kva-marine-diesel-genset",
@@ -225,8 +232,9 @@
         "certification"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/reconditioned-hino-ef75-marine-engine",
@@ -321,8 +329,9 @@
         "overhaul"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/macgregor-gl8022-80ton-marine-deck-crane",
@@ -882,8 +891,9 @@
         "inspection"
       ],
       "priority": "P1",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-batches-1-2-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-yanmar-6khl-stm-taiyo-350kva-marine-generator-set",
@@ -1148,8 +1158,9 @@
   ],
   "contextReview": {
     "correctedDb": 10,
-    "liveVerificationPending": 10,
+    "liveVerificationPending": 0,
     "remainingContextReview": 113,
-    "remainingPriority1": 48
+    "remainingPriority1": 48,
+    "liveVerified": 10
   }
 }

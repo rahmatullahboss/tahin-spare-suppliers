@@ -1,0 +1,3 @@
+# Public live QA — batches 1 and 2
+
+On 2026-12-07, direct workspace Node fetches tested all ten URLs in the crane and gearbox/turbocharger correction plans. First pass fresh Cache-Control no-cache bypass, ordinary MISS and warm HIT: 30/30 HTTP 200 with exact decoded SEO title, meta description and canonical. Second pass fresh and two ordinary HIT responses: 30/30 HTTP 200 with normalized expected excerpt, body and technical specification text in the product information section (empty expected fields not asserted). Fresh sitemap lastmod 2026-12-07 for 10/10 URLs. No manual cache invalidation needed. Observed from one network location; not global propagation or ranking proof. Product source documents not independently verified.
