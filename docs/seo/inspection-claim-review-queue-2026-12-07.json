@@ -167,7 +167,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/generator-turbo-governor-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/volvo-penta-tamd162c-marine-diesel-engine-for-sale",
@@ -358,7 +359,8 @@
         "reconditioned"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/generator-turbo-governor-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-dra-3l-reversible-reduction-gearbox-marine",
@@ -383,7 +385,8 @@
         "tested"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/generator-turbo-governor-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-d399-marine-engine",
@@ -425,7 +428,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/generator-turbo-governor-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/sdmo-john-deere-250kva-diesel-generator-set",
@@ -442,7 +446,8 @@
         "working condition"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/generator-turbo-governor-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3512-962kva-marine-generator-sale",
@@ -1167,10 +1172,10 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 15,
+    "correctedDb": 20,
     "liveVerified": 15,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 108,
-    "remainingPriority1": 43
+    "liveVerificationPending": 5,
+    "remainingContextReview": 103,
+    "remainingPriority1": 38
   }
 }
