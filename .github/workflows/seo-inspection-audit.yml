@@ -1,0 +1,76 @@
+name: Public Inspection Claim Audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/seo-inspection-audit.yml'
+      - 'scripts/seo-inspection-claims.mjs'
+      - 'scripts/seo-growth-snapshot.mjs'
+      - 'tests/seo-inspection-claims.test.ts'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tahin-public-inspection-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+
+      - name: Test audit scanner
+        run: node --experimental-strip-types --test tests/seo-inspection-claims.test.ts
+
+      - name: Read-only public product audit
+        id: crawl
+        continue-on-error: true
+        run: node scripts/seo-inspection-claims.mjs > inspection-claims.json
+
+      - name: Summarize audit coverage
+        if: always()
+        run: |
+          node --input-type=module - <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const r = JSON.parse(readFileSync('inspection-claims.json', 'utf8'));
+          const summary = [
+            '## Public inspection claim audit',
+            '',
+            'Sitemap product URLs: ' + r.total,
+            'Successfully scanned: ' + r.scanned,
+            'Candidate listings: ' + r.candidateCount,
+            'Failed requests or parse errors: ' + r.errors.length,
+            'Complete sitemap scan: ' + r.complete,
+            '',
+            'Candidate matches do not verify certificates, tests, stock, or equipment condition.'
+          ].join('\n');
+          console.log(summary);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+          console.log(JSON.stringify(r.candidates.map(row => ({url: row.url, terms: [...new Set(row.matches.map(m => m.term.toLowerCase()))]}))));
+          NODE
+
+      - name: Retain audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-inspection-claims
+          path: inspection-claims.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Flag incomplete audit
+        if: steps.crawl.outcome != 'success'
+        run: exit 1
