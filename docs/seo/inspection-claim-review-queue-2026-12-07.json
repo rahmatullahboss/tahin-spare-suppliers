@@ -97,7 +97,8 @@
         "certification"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-niigata-6l26hlx-marine-genset",
@@ -140,7 +141,8 @@
         "certification"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-mitsubishi-met53sd-marine-turbocharger",
@@ -218,7 +220,8 @@
         "certification"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/reconditioned-hino-ef75-marine-engine",
@@ -313,7 +316,8 @@
         "overhaul"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/macgregor-gl8022-80ton-marine-deck-crane",
@@ -873,7 +877,8 @@
         "inspection"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/crane-inspection-claim-review-2026-12-07.md"
     },
     {
       "url": "https://tahinspare.com/products/used-yanmar-6khl-stm-taiyo-350kva-marine-generator-set",
@@ -1135,5 +1140,11 @@
       "priority": "P1",
       "status": "context_review_pending"
     }
-  ]
+  ],
+  "contextReview": {
+    "correctedDb": 5,
+    "liveVerificationPending": 5,
+    "remainingContextReview": 118,
+    "remainingPriority1": 53
+  }
 }
