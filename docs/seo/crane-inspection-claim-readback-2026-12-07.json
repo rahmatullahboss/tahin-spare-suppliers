@@ -1,0 +1,42 @@
+[
+  {
+    "id": "05788c7c-73eb-4e61-83ac-88d822b8f6c8",
+    "slug": "macgregor-45-ton-crane-luffing-winch-hydraulic",
+    "updated_at": "2026-12-07 16:19:43.530655+00",
+    "body_md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true
+  },
+  {
+    "id": "0ac100cf-13fe-41b2-8684-f57902396ed6",
+    "slug": "used-ihi-30-ton-marine-deck-crane-2008",
+    "updated_at": "2026-12-07 16:19:43.530655+00",
+    "body_md5": "73c56a32cf8c5a556e023c0fc07f8ba3",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true
+  },
+  {
+    "id": "04073d5e-e6c9-4192-bfbc-90e899b14ee1",
+    "slug": "used-macgregor-gl4524-marine-deck-crane-45-ton",
+    "updated_at": "2026-12-07 16:19:43.530655+00",
+    "body_md5": "8043f77379fda058ca5d3ba51ab455de",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true
+  },
+  {
+    "id": "c4330d10-b075-4807-8253-8c9b659b8dd9",
+    "slug": "used-tsuji-30-ton-electro-hydraulic-deck-crane",
+    "updated_at": "2026-12-07 16:19:43.530655+00",
+    "body_md5": "91a7885e6153d8ef6a9762c2f825215a",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true
+  },
+  {
+    "id": "1c186d56-22fe-41bd-a7e1-d4e5e9147013",
+    "slug": "used-tsuji-36-ton-electro-hydraulic-deck-crane",
+    "updated_at": "2026-12-07 16:19:43.530655+00",
+    "body_md5": "7734530b71c6d56d7b3ce89aa4b0ce73",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true
+  }
+]
