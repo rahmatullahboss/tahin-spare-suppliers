@@ -1,0 +1,85 @@
+{
+  "scope": "Ten empty specification fields; source transcription only; exact prior timestamp and body fingerprint guard",
+  "rows": [
+    {
+      "id": "22a7eaac-926d-42be-bfbe-81e2b495845a",
+      "slug": "bbc-brown-boveri-turbocharger-rr212-6h",
+      "updated_at": "2026-12-06 16:54:46.034066+00",
+      "body_md5": "c649faa12eaa4fb3aacc988c54be3fac",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: RR212-6H\nHT No.: 343278\nSpecification: NC3D28.4 / QM3F50.9\nListed maximum speed: 45,000 RPM\nListed maximum temperature: 700°C\nOrigin: Switzerland"
+    },
+    {
+      "id": "778f2f08-9652-4218-9aaf-f2304a6b107d",
+      "slug": "bbc-brown-boveri-turbocharger-vtr-320n-tahin-spare-suppliers",
+      "updated_at": "2026-08-24 12:04:26.861462+00",
+      "body_md5": "91a5add82414afc8d1e45570cce97067",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nType: VTR 320N\nHT No.: 368500\nListed maximum speed: 22,000/min\nListed maximum temperature: 650°C\nSpecification: ZB4R series\nOrigin: Switzerland"
+    },
+    {
+      "id": "6ea4cdb6-f46b-4ac5-bdfb-97a15f59696e",
+      "slug": "caterpillar-3516-marine-generator-for-sale",
+      "updated_at": "2026-09-10 04:22:54.62536+00",
+      "body_md5": "f8861b60ed19cbd791b5d399162dda6e",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nEngine model: Caterpillar 3516\nListed unit 01: Engine serial S2R00208; alternator Leroy-Somer LSA; alternator serial LYO 0601310/01\nListed unit 02: Engine serial S2R00198; alternator Leroy-Somer LSA 52.2 M60/4P; alternator serial LYO 0601310/02\nArrangement number (both listed units): 232-2521\nEngine speed: 1800 RPM\nFrequency: 60 Hz"
+    },
+    {
+      "id": "0d5f0517-0a98-411c-9003-d2fc9aa24d52",
+      "slug": "cummins-kta38-dm-marine-diesel-genset",
+      "updated_at": "2026-09-17 05:49:10.998523+00",
+      "body_md5": "94718025524b06159ddf04b41e285b1b",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: KTA38-D(M)\nEngine reference: PVK380M10-11\nCPL: 1542\nListed advertised power: 1491 HP at 1800 RPM\nIdle speed: 575–650 RPM\nManufacturer: Cummins Engine Co. Ltd, Great Britain"
+    },
+    {
+      "id": "83246319-36a7-41a0-a898-a953da5601c8",
+      "slug": "daihatsu-dra-3l-reversible-reduction-gearbox-marine",
+      "updated_at": "2026-06-23 06:05:27.147552+00",
+      "body_md5": "a2752a1202cbca96b57ddee3fe41c53a",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nManufacturer: Daihatsu Diesel Mfg. Co., Ltd. (Japan)\nType: DRA-3L reversible reduction gearbox\nAhead reduction ratio: 2.056\nAstern reduction ratio: 1.810\nNet weight: 1300 kg\nManufactured: April 1976"
+    },
+    {
+      "id": "e2065f85-dd4c-4fd7-9ad3-18bf666d6e4f",
+      "slug": "hagglunds-mk64-16300-hydraulic-drive-motor-new",
+      "updated_at": "2026-07-28 07:17:01.174774+00",
+      "body_md5": "a3ff79727b189ae51714e2ab74052591",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nType: MK 64 16300 AM LN 0102\nID No.: 6 33155\nDisplacement: 16340 cm³/r\nListed maximum pressure: 250 bar\nTorque: 260 Nm/bar\nWeight: 750 kg\nRated speed: 50 r/min\nListed maximum speed: 100 r/min\nListed maximum free-running speed: 600 r/min"
+    },
+    {
+      "id": "a380c036-70fc-4a13-8bbe-5b79819c8f28",
+      "slug": "ihi-ishikawajima-harima-exhaust-gas-turbocharger-rh228-5",
+      "updated_at": "2026-08-24 17:10:06.764178+00",
+      "body_md5": "ae8c3698976a1e53dd68a1d460bf03f4",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nType: RH228.5\nSerial number: 102800\nSpecification: II76NFL20\nManufacturer: Ishikawajima-Harima Heavy Industries Co., Ltd., Tokyo, Japan"
+    },
+    {
+      "id": "034f5aa4-9b69-44c1-befd-93a3232bba5c",
+      "slug": "macgregor-gl8022-80ton-marine-deck-crane",
+      "updated_at": "2026-12-06 16:54:46.034066+00",
+      "body_md5": "ba0e6ac252aafa358f82574acae01399",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: GL8022/MLC/5033-3\nManufacturing number: 525 08 766\nManufactured: 2014\nListed SWL ratings: 80 ton / 55 ton\nListed maximum operating radii: 22 m / 33 m\nListed minimum operating radii: 5 m / 2.7 m\nMotor: AC 440 V, 60 Hz\nConfirm the applicable load/radius combination using the original load chart."
+    },
+    {
+      "id": "cdd0713e-9038-4fcb-b3ab-0ffff1d88378",
+      "slug": "taiyo-fe35d-8-300-kva-brushless-ac-generator-alternator",
+      "updated_at": "2026-08-20 07:41:29.960559+00",
+      "body_md5": "c3e1ff3007d1fb6441e18400e1755526",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: FE35D-8\nType: Brushless AC synchronous alternator\nOutput: 300 kVA\nVoltage: 450 V\nFrequency: 60 Hz\nSpeed: 900 RPM\nPhase: 3 phase\nPoles: 8\nPower factor: 0.8\nArmature and field insulation: Class F\nYear: 1985"
+    },
+    {
+      "id": "0ac100cf-13fe-41b2-8684-f57902396ed6",
+      "slug": "used-ihi-30-ton-marine-deck-crane-2008",
+      "updated_at": "2026-07-19 07:18:47.842182+00",
+      "body_md5": "dbbe5305bbcbe58571eb869ba5a4f01b",
+      "old_specs": "",
+      "new_specs": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nManufacturer: IHI Corporation (Japan)\nType: Electro-hydraulic marine deck crane\nListed nominal capacity: 30.7 ton (hook), 24 ton (grab)\nYear: 2008\nListed maximum slewing radius: 20 m\nConfirm ratings and applicable operating radius from original load chart."
+    }
+  ]
+}
