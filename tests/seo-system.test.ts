@@ -9,6 +9,8 @@ import {
   findProductIdentityConflict,
   parseRelatedProductSlugs,
   resolveCategorySeo,
+  resolveCategoryBuyerGuide,
+  resolveAdditionalProductBuyerLinks,
   resolveBrandInventorySeo,
   resolveBrandBuyerSeo,
   resolveLegacyProductRedirect,
@@ -515,4 +517,30 @@ test("marine turbocharger guide answers diagram intent without creating another 
   assert.match(layout, /modifiedDate = publishedDate/);
   assert.match(layout, /"datePublished": publishedDate/);
   assert.match(layout, /"dateModified": modifiedDate/);
+});
+
+test("spare parts and auxiliary engine buyer links reuse existing category and guide authorities", async () => {
+  const spare = resolveAdditionalProductBuyerLinks("spare-parts");
+  const auxiliary = resolveAdditionalProductBuyerLinks("auxiliary-engine");
+  assert.equal(spare?.categoryHref, "/category/spare-parts");
+  assert.equal(spare?.guide.href, "/blog/marine-spare-parts-identification-checklist");
+  assert.equal(auxiliary?.categoryHref, "/category/auxiliary-engine");
+  assert.equal(auxiliary?.guide.href, "/blog/reconditioned-marine-engine-buying-checklist");
+  assert.equal(resolveCategoryBuyerGuide("auxiliary-engine")?.href, auxiliary?.guide.href);
+  for (const slug of ["turbocharger", "marine-pump", "diesel-generator-set", "marine-propulsion-engine", "", "unknown"]) {
+    assert.equal(resolveAdditionalProductBuyerLinks(slug), undefined);
+  }
+  const product = await source("src/pages/products/[slug].astro");
+  assert.match(product, /resolveAdditionalProductBuyerLinks\(categorySlug\)/);
+  assert.match(product, /additionalBuyerLinks &&/);
+  assert.match(product, /href=\{additionalBuyerLinks\.categoryHref\}/);
+  assert.match(product, /href=\{additionalBuyerLinks\.guide\.href\}/);
+  const spareGuide = await source("src/pages/blog/marine-spare-parts-identification-checklist.astro");
+  const engineGuide = await source("src/pages/blog/reconditioned-marine-engine-buying-checklist.astro");
+  assert.match(spareGuide, /href="\/products\/yanmar-n18-genuine-marine-engine-spare-parts"/);
+  assert.match(spareGuide, /href="\/products\/daihatsu-dk-20-genuine-spare-parts-full-stock-worldwide"/);
+  assert.match(spareGuide, /href="\/products\/yanmar-nz61-hydraulic-governor-for-sale"/);
+  assert.match(engineGuide, /href="\/category\/auxiliary-engine"/);
+  assert.match(engineGuide, /href="\/products\/cummins-vta28-dm-815hp-marine-engine"/);
+  assert.match(engineGuide, /href="\/products\/caterpillar-3512-dita-marine-engine"/);
 });
