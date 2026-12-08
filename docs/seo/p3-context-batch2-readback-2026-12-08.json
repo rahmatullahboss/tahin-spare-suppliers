@@ -1,0 +1,111 @@
+{
+  "corrected": [
+    {
+      "id": "2ab6be9d-4745-4af1-9221-c6a830955b31",
+      "slug": "36-ton-macgregor-crane-hook",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "4e5e23878ee9e480321792760fa29a27",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "ee7c7a94-dc53-4a2e-868e-2902ec3f28db",
+      "slug": "caterpillar-3512-962kva-marine-generator-sale",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "81dbd8d9fbdafb40e68bbf78f7b46165",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "b8ff41a5-ec2b-48b0-86f0-429c0470ffa6",
+      "slug": "caterpillar-c-12-marine-engine-455bhp",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "03576df2290988db2aa86f441f7b296e",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "0c226101-0587-482b-86f7-d5a9ceb0a6fc",
+      "slug": "caterpillar-generator",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "a74ced72d4c59f3d29e67d01ff41c4ef",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "5aa08aee-eb3c-4bc8-b4d5-d47bb4bde553",
+      "slug": "daiko-pump-cses-1000a-marine-cooling-seawater-pump",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "fef57f04688b4937a5baa074c36d19e4",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "59cd4909-a11f-4ced-9a2d-27ea4dc62441",
+      "slug": "iop-marine-hpu-1500-high-pressure-hydraulic-pump",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "b86e82e4de8f9277981bb2d5082dcc55",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "fff6bf21-b9fa-48d7-92c6-2c0f714dde66",
+      "slug": "sdmo-john-deere-250kva-diesel-generator-set",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "b398a36b420d6d53a706fd05d61760de",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "0a4cceff-cbae-4e77-a1cd-a1f1ff15fc7f",
+      "slug": "used-shinko-few-400d-marine-centrifugal-pump",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "ebcc1f75c1cd2f6afc8b0ed97f359e40",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "17ff7065-799d-4519-982c-d45615b21488",
+      "slug": "yanmar-6hal-htn-marine-generator-set",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "body_md5": "1677a8b689575cfa2733d41d98a37887",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    }
+  ],
+  "noChange": [
+    {
+      "id": "6543560b-2695-4018-9840-aa92b96d0844",
+      "slug": "caterpillar-3512-dita-marine-engine",
+      "updated_at": "2026-12-06 03:37:30.21816+00",
+      "body_md5": "463317c30b001edc0cbda6cd4ba34513",
+      "unchanged": true,
+      "reason": "Existing copy identifies recorded ratings and requests current condition; working-condition keyword is in existing inventory condition field."
+    },
+    {
+      "id": "d02c1dd4-9d18-4393-ad07-7cdfb485cce2",
+      "slug": "kelvin-marine-diesel-engine-reconditioned-stock",
+      "updated_at": "2026-12-06 04:11:47.59273+00",
+      "body_md5": "3f27eef67703c8c5da94be36ddb72fba",
+      "unchanged": true,
+      "reason": "Existing copy requests condition and inspection details; recorded engine and gearbox details only; historical slug retained."
+    },
+    {
+      "id": "d3d9becc-d9cd-439e-a3b4-41e475d57077",
+      "slug": "nishishiba-ntakl-800kva-marine-brushless-alternator-450v-60hz",
+      "updated_at": "2026-12-06 04:10:26.09444+00",
+      "body_md5": "fcf7247d8d51f8dd4fb2046af1460b1a",
+      "unchanged": true,
+      "reason": "Existing copy distinguishes photographed nameplate ratings and requests condition and compatibility; working-condition keyword is in inventory condition field, not a completed functional test."
+    }
+  ]
+}
