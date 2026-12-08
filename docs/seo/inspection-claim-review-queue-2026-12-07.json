@@ -718,7 +718,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3406di-marine-generator",
@@ -726,7 +727,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-s165l-sn-diesel-generator-set-450kva-60hz-nishishiba",
@@ -734,7 +736,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/holset-kbb-r3-2-exhaust-gas-turbocharger-made-in-germany",
@@ -742,7 +745,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/mitsui-man-na48-exhaust-gas-turbocharger-marine-turbo",
@@ -750,7 +754,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/niigata-napier-na45gal-turbo-blower-marine-turbocharger",
@@ -758,7 +763,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3512b-dita-marine-diesel-engine-jf325-1-gearbox-for-sale",
@@ -766,7 +772,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3306-marine-generator-set-complete-genset",
@@ -774,7 +781,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/man-bw-8l32-40-complete-marine-diesel-engine-3840kw",
@@ -794,7 +802,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/macgregor-hagglunds-hydraulic-motor-188-1221-801-b",
@@ -826,7 +835,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/tsuji-crane-gearbox-sumitomo-cphfl-160a-qs-59",
@@ -834,7 +844,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-t240l-st-marine-diesel-engine-spare",
@@ -842,7 +853,8 @@
         "overhaul"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch3-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-t240l-st-1100ps-taiyo-937-5kva-generator-set",
@@ -1316,11 +1328,11 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 85,
-    "reviewedNoChange": 9,
+    "correctedDb": 95,
+    "reviewedNoChange": 11,
     "liveVerified": 85,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 29,
+    "liveVerificationPending": 10,
+    "remainingContextReview": 17,
     "remainingPriority1": 0,
     "remainingPriority2": 0
   }
