@@ -444,7 +444,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/daiko-pump-cses-1000a-marine-cooling-seawater-pump",
@@ -452,7 +453,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-shinko-few-400d-marine-centrifugal-pump",
@@ -460,7 +462,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-caterpillar-cat-3406-250kva-generator-set",
@@ -479,7 +482,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/ihi-bbc-vtr-201-2-exhaust-gas-turbocharger",
@@ -499,7 +503,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-generator",
@@ -507,7 +512,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-c-12-marine-engine-455bhp",
@@ -516,7 +522,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-6dkb-20-diesel-genset-830ps-700kva-ready-to-ship",
@@ -597,7 +604,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6n18l-ul-marine-genset-612ps-500kva-taiyo",
@@ -652,7 +660,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/iop-marine-hpu-1500-high-pressure-hydraulic-pump",
@@ -661,7 +670,8 @@
         "testing"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/nishishiba-ntakl-800kva-marine-brushless-alternator-450v-60hz",
@@ -669,7 +679,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3512-dita-marine-engine",
@@ -677,7 +688,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch2-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/diatshu-d618-engine-spare-parts",
@@ -1295,11 +1307,11 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 76,
-    "reviewedNoChange": 6,
+    "correctedDb": 85,
+    "reviewedNoChange": 9,
     "liveVerified": 76,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 41,
+    "liveVerificationPending": 9,
+    "remainingContextReview": 29,
     "remainingPriority1": 0,
     "remainingPriority2": 0
   }
