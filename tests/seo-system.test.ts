@@ -10,6 +10,7 @@ import {
   parseRelatedProductSlugs,
   resolveCategorySeo,
   resolveBrandInventorySeo,
+  resolveBrandBuyerSeo,
   resolveLegacyProductRedirect,
   resolveProductSeo,
   schemaConditionUrl,
@@ -441,4 +442,37 @@ test("custom commercial category metadata is distinct and uses relevant RFQ deta
   }
   assert.equal(titles.size, cases.length);
   assert.match(resolveCategorySeo({ slug: "custom-item", value: "Custom Item" }).title, /Custom Item/);
+});
+
+test("targeted brand buyer SEO uses actual inventory evidence and preserves generic fallback", async () => {
+  const iop = "IOP Marine / Obel P Products (Made in Denmark)";
+  const hpu = { slug: "iop-marine-hpu-1500-high-pressure-hydraulic-pump", category: "Marine Pump" };
+  const doosan = { slug: "doosan-350kw-diesel-generator-set", category: "Diesel & Gas Generator Set" };
+  const mitsubishi = [{ slug: "engine", category: "Marine Propulsion Engine" }, { slug: "part", category: "Spare Parts" }];
+  const a = resolveBrandBuyerSeo(iop, [hpu]);
+  const b = resolveBrandBuyerSeo("Mitsubishi", mitsubishi);
+  const c = resolveBrandBuyerSeo("Doosan", [doosan]);
+  assert.match(a.title, /IOP Marine HPU 1500.*Obel P Products/);
+  assert.doesNotMatch(a.title, /…/);
+  assert.match(a.enquiryPrompt ?? "", /model number alone does not establish the rated pressure/);
+  assert.match(b.description, /price and fitment/);
+  assert.match(c.heading, /^Doosan Diesel Generator Sets$/);
+  assert.match(c.subtitle ?? "", /spare parts not shown here/);
+  assert.match(c.enquiryPrompt ?? "", /not a confirmation of stock/);
+  for (const meta of [a,b,c]) {
+    assert.ok(meta.title.length <= 70);
+    assert.ok(meta.description.length <= 160);
+    assert.doesNotMatch(meta.title + meta.description, /in stock|ready to ship|certified|authorized dealer/i);
+  }
+  assert.deepEqual(resolveBrandBuyerSeo(iop, [{slug:"other",category:"Marine Pump"}]), resolveBrandInventorySeo(iop, ["Marine Pump"]));
+  assert.deepEqual(resolveBrandBuyerSeo("Mitsubishi", [mitsubishi[0]]), resolveBrandInventorySeo("Mitsubishi", ["Marine Propulsion Engine"]));
+  const extra = {slug:"part",category:"Spare Parts"};
+  assert.deepEqual(resolveBrandBuyerSeo("Doosan", [doosan,extra]), resolveBrandInventorySeo("Doosan", [doosan.category,extra.category]));
+  assert.deepEqual(resolveBrandBuyerSeo("Other Brand", [hpu]), resolveBrandInventorySeo("Other Brand", [hpu.category]));
+  const page = await source("src/pages/brands/[brand].astro");
+  assert.match(page, /resolveBrandBuyerSeo\(brandName, brandProducts\)/);
+  assert.match(page, /enquiryPrompt &&/);
+  assert.match(page, /canonicalUrl=\{absoluteUrl\(canonicalPath\)\}/);
+  assert.match(page, /brandProducts\.length === 0/);
+  assert.match(page, /encodeURIComponent\(brandName\)/);
 });
