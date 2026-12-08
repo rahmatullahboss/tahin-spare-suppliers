@@ -221,6 +221,52 @@ export function resolveBrandInventorySeo(brand: string, categories: readonly str
   };
 }
 
+
+export type BrandBuyerSeo = ReturnType<typeof resolveBrandInventorySeo> & {
+  subtitle?: string;
+  enquiryPrompt?: string;
+};
+
+/** Only specialize known buyer intent while the matching catalogue evidence exists. */
+export function resolveBrandBuyerSeo(
+  brand: string,
+  products: readonly { slug: string; category: string }[]
+): BrandBuyerSeo {
+  const fallback = resolveBrandInventorySeo(brand, products.map(product => product.category));
+  const key = toUrlSlug(brand);
+  const slugs = new Set(products.map(product => product.slug));
+  const groups = new Set(products.map(product => toUrlSlug(product.category)));
+  if (key === "iop-marine-obel-p-products-made-in-denmark" && slugs.has("iop-marine-hpu-1500-high-pressure-hydraulic-pump")) {
+    return {
+      title: "IOP Marine HPU 1500 | Obel P Products | Tahin Spare Suppliers",
+      description: "Browse IOP Marine (Obel P Products) HPU 1500 hydraulic power unit. Request a quote with rated pressure, flow, connections and nameplate details.",
+      heading: "IOP Marine / Obel P Products Hydraulic Equipment",
+      subtitle: "Explore the listed HPU 1500 hydraulic power unit and request current condition, availability and a quotation.",
+      enquiryPrompt: "Send the exact HPU model, serial number, required pressure and flow, connection details and nameplate photos. The model number alone does not establish the rated pressure. For other units or parts, request an availability check."
+    };
+  }
+  if (key === "mitsubishi" && groups.has("marine-propulsion-engine") && groups.has("spare-parts")) {
+    return {
+      title: "Mitsubishi Marine Engines & Spare Parts | Request Quote",
+      description: "Compare listed Mitsubishi marine engines and spare parts. Send engine model, serial number, part number or required power for price and fitment checks.",
+      heading: "Mitsubishi Marine Engines & Spare Parts",
+      subtitle: "Browse Mitsubishi marine equipment listings and request pricing, compatibility and current availability for your required model.",
+      enquiryPrompt: "For engines, send the exact model, rated power, RPM and gearbox requirements. For replacement parts, send engine serial and part numbers. Request item-specific photos and documentation; prices and condition depend on the offered item."
+    };
+  }
+  if (key === "doosan" && slugs.has("doosan-350kw-diesel-generator-set") && groups.size === 1 &&
+      (groups.has("diesel-gas-generator-set") || groups.has("diesel-generator-set"))) {
+    return {
+      title: "Doosan Diesel Generator Sets | Request Quote",
+      description: "Browse the listed Doosan diesel generator. Need Doosan engine parts? Send the model and part number for an enquiry; confirm current availability.",
+      heading: "Doosan Diesel Generator Sets",
+      subtitle: "View the listed Doosan generator. For engine spare parts not shown here, send a separate sourcing enquiry.",
+      enquiryPrompt: "For a generator, send the engine and alternator models, required kW or kVA, voltage, frequency and duty. For spare parts, send the engine serial and exact part number. A sourcing enquiry is not a confirmation of stock."
+    };
+  }
+  return fallback;
+}
+
 export type CategoryBuyerGuide = Readonly<{
   href: string;
   title: string;
