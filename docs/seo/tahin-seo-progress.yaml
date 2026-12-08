@@ -162,6 +162,12 @@ index_recovery_20261205:
     residual_title_claim_review: docs/seo/residual-title-claim-review-2026-12-08.md
     residual_title_claim_db_corrected: 28
     residual_title_claim_live_verified: 28
+    ctr_product_pilot: docs/seo/ctr-product-pilot-review-2026-12-08.md
+    ctr_product_pilot_baseline: docs/seo/ctr-product-pilot-baseline-2026-12-08.json
+    ctr_product_pilot_db_corrected: 6
+    ctr_product_pilot_live_verified: 6
+    ctr_product_pilot_http_checks: 18
+    ctr_product_pilot_post_recrawl_measurement: pending
     residual_title_claim_http_checks: 84
     residual_title_claim_additional_ex_stock_listing: 1
     historical_5xx_recheck_20261208: docs/seo/gsc-historical-5xx-recheck-2026-12-08.json
