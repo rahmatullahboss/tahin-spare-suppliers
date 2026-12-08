@@ -158,7 +158,15 @@ index_recovery_20261205:
     inspection_claim_final_rescan_new_candidates: 0
     inspection_claim_final_technical_sitemap_urls: 220
     inspection_claim_final_technical_anomalies: 0
-    inspection_claim_historical_title_inventory_evidence: pending
+    inspection_claim_historical_title_inventory_evidence: targeted_title_cleanup_complete_original_evidence_pending
+    residual_title_claim_review: docs/seo/residual-title-claim-review-2026-12-08.md
+    residual_title_claim_db_corrected: 28
+    residual_title_claim_live_verified: 28
+    residual_title_claim_http_checks: 84
+    residual_title_claim_additional_ex_stock_listing: 1
+    historical_5xx_recheck_20261208: docs/seo/gsc-historical-5xx-recheck-2026-12-08.json
+    historical_5xx_recheck_unchanged: 19
+    historical_5xx_recheck_new_crawl: 0
     inspection_claim_gsc_baseline: docs/seo/inspection-claim-gsc-baseline-2026-12-08.json
     inspection_claim_post_change_organic_impact: not_yet_measurable
     certification_claim_main: e2caf4093402a4626996ef75b49f81e0a614e1b5
