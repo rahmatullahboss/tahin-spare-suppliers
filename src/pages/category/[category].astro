@@ -101,7 +101,7 @@ const brandModelDirectory = showBrandModelDirectory ? [...categoryProducts.reduc
   <section class="page-hero">
     <div class="page-hero-accent"></div>
     <div class="page-hero-content">
-      <h1 class="reveal">{currentCategory.value}</h1>
+      <h1 class="reveal">{currentCategory.slug === "turbocharger" ? "Marine Turbochargers" : currentCategory.value}</h1>
       <p class="hero-subtitle reveal">{commercialCopy?.subtitle ?? `Browse our inventory of ${currentCategory.value}`}</p>
     </div>
   </section>
@@ -229,6 +229,14 @@ const brandModelDirectory = showBrandModelDirectory ? [...categoryProducts.reduc
           <strong>{categoryBuyerGuide.prompt}</strong>
           <a href={categoryBuyerGuide.href}>{categoryBuyerGuide.title} →</a>
         </p>
+      )}
+
+      {currentCategory.slug === "turbocharger" && categoryProducts.length > 0 && currentPage === 1 && (
+        <div class="faq-item reveal">
+          <h3>Request a marine turbocharger by model or part number</h3>
+          <p>For a complete exhaust-gas turbocharger or a replacement component, send the full type and specification code, engine model and the required scope of supply. If your maker or model is not listed, request a sourcing check rather than assuming interchangeability or stock.</p>
+          <a class="category-rfq-link" href="/enquiry">Request a marine turbocharger quotation</a>
+        </div>
       )}
 
       <!-- FAQ Section for AI SEO -->
