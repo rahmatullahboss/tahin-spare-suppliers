@@ -1,0 +1,84 @@
+[
+  {
+    "id": "da57ba46-1753-4154-a538-a6b1b5a9f69f",
+    "slug": "caterpillar-3412-marine-generator-set-500kva-400kw-for-sale",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "00f95bb0e19f7a73556a242d38189558",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "9444681b-1d6e-46fd-a12d-43cf8655cf1b",
+    "slug": "man-bw-8l32-40-complete-marine-diesel-engine-3840kw",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "7283f8764a35ae8289fab790b6af152a",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "fe6c3d95-600a-4330-83c2-0646ddeffe3a",
+    "slug": "mitsubishi-s6n-mpta-marine-generator-300ps-250kva-taiyo",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "627033b03d9aedf109f4e12cf301fb6a",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "2a3060a1-46b3-41c0-88b3-15ef474deae2",
+    "slug": "reconditioned-yanmar-6hal-tn-marine-generator-set-for-sale",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "ca7916f6c320347e582490104ec9ae26",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "e6b3ca1e-1066-416a-b94b-ca1e5221100e",
+    "slug": "used-man-bw-7l40-54-marine-diesel-engine",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "1d2140e1f40ca14fa86c3d5e2f559e94",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "5c7f4831-e42c-4a14-950a-9589a217fca4",
+    "slug": "used-niigata-6l26hlx-marine-genset",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "ea6efffbfad8a57cf298e9f690c151d3",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "7aaa72f4-f146-4201-afa4-c7d90f845714",
+    "slug": "used-yanmar-6khl-stm-taiyo-350kva-marine-generator-set",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "1b13b8bfe169f88ee9de57f0610f0003",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true,
+    "conflict_disclosed": true
+  },
+  {
+    "id": "6bb8e71f-11da-495c-a28c-80178b85eaa4",
+    "slug": "yanmar-6lah-ste3-650ps-marine-diesel-engine-set",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "709739e3dda472da0caca369075a14b0",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "e2c50632-aa9b-41da-8ad2-97e2dcdf2c67",
+    "slug": "yanmar-6n18al-en-marine-generator-897ps-800kva-nishishiba-9-units",
+    "updated_at": "2026-12-07 17:20:18.697455+00",
+    "body_md5": "b2e3d5a4d07a2f6d24f675c55ead5033",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  }
+]
