@@ -1,0 +1,3 @@
+# P3 context review — batch 4 plan
+
+Nine source records reviewed. Three generator listings contain LR, ABS or NK classification references; request original documentation rather than assert current class. Daihatsu 8DK-32 engine number and alternator model are illustrative placeholders, not verified identifiers. Pumps require condition and reconditioning evidence; spare part listings require current stock and fitment confirmation. Historical ratings, part numbers and inventory fields preserved. Original documents not examined. Exact old/new fields stored before update; database and live QA pending.
