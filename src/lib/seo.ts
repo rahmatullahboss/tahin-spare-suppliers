@@ -289,6 +289,11 @@ const CATEGORY_BUYER_GUIDES: Readonly<Record<string, CategoryBuyerGuide>> = Obje
     title: "Marine gearbox identification checklist",
     prompt: "Checking gearbox ratio, rotation and serial number?"
   },
+  "auxiliary-engine": {
+    href: "/blog/reconditioned-marine-engine-buying-checklist",
+    title: "Marine engine condition and buying checklist",
+    prompt: "Comparing an auxiliary engine quotation and documented condition?"
+  },
   "marine-propulsion-engine": {
     href: "/blog/reconditioned-marine-engine-buying-checklist",
     title: "Reconditioned marine-engine buying checklist",
@@ -303,6 +308,27 @@ const CATEGORY_BUYER_GUIDES: Readonly<Record<string, CategoryBuyerGuide>> = Obje
 
 export function resolveCategoryBuyerGuide(slug: string): CategoryBuyerGuide | undefined {
   return CATEGORY_BUYER_GUIDES[slug];
+}
+
+
+export function resolveAdditionalProductBuyerLinks(slug: string): { categoryHref: string; categoryLabel: string; heading: string; copy: string; guide: CategoryBuyerGuide } | undefined {
+  if (slug !== "spare-parts" && slug !== "auxiliary-engine") return undefined;
+  const guide = resolveCategoryBuyerGuide(slug);
+  if (!guide) return undefined;
+  if (slug === "spare-parts") return {
+    categoryHref: "/category/spare-parts",
+    categoryLabel: "Browse marine spare parts by maker and model",
+    heading: "Check marine spare-parts identification",
+    copy: "Send the equipment model, serial number, exact part reference and quantity for an enquiry. Similar appearance or a shared model family does not establish compatibility.",
+    guide
+  };
+  return {
+    categoryHref: "/category/auxiliary-engine",
+    categoryLabel: "Browse marine auxiliary engine listings",
+    heading: "Compare auxiliary engine specifications",
+    copy: "Confirm the exact engine model, serial number, output, RPM, driven equipment and included accessories. Request the offered unit's current condition and any available test evidence.",
+    guide
+  };
 }
 
 const LEGACY_PRODUCT_REDIRECTS: Readonly<Record<string, string>> = Object.freeze({

@@ -3,7 +3,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProductGrid from "../../components/ProductGrid.astro";
 import { getCategorySlug } from "../../lib/categories";
-import { absoluteUrl, resolveCategoryBuyerGuide, resolveLegacyProductRedirect, schemaConditionUrl } from "../../lib/seo";
+import { absoluteUrl, resolveAdditionalProductBuyerLinks, resolveCategoryBuyerGuide, resolveLegacyProductRedirect, schemaConditionUrl } from "../../lib/seo";
 import { inventoryVerificationMaxAgeDays, resolvePublicAvailability } from "../../lib/inventory-quality";
 import { getRuntimeEnv } from "../../lib/server/env";
 import { getProductPageData } from "../../lib/server/repository";
@@ -23,6 +23,7 @@ if (!product) {
 }
 
 const categorySlug = getCategorySlug(product.category ?? "");
+const additionalBuyerLinks = resolveAdditionalProductBuyerLinks(categorySlug);
 const turbochargerGuide = categorySlug === "turbocharger" ? resolveCategoryBuyerGuide(categorySlug) : undefined;
 const productImages = [
   ...(product.imageUrl ? [{ url: product.imageUrl, alt: product.imageAlt || product.title }] : []),
@@ -194,6 +195,16 @@ const breadcrumbs = [
         <h2 id="turbocharger-buyer-heading">Compare marine turbochargers and check fitment</h2>
         <p>Compare full maker and model codes before requesting a replacement. Send the engine and turbocharger nameplates and confirm the exact configuration; a similar model is not proof of compatibility.</p>
         <p><a href="/category/turbocharger">Browse marine turbocharger listings</a> · <a href={turbochargerGuide.href}>{turbochargerGuide.title}</a></p>
+      </div>
+    </section>
+  )}
+
+  {additionalBuyerLinks && (
+    <section class="section turbocharger-buyer-links" aria-labelledby="additional-buyer-heading">
+      <div class="container">
+        <h2 id="additional-buyer-heading">{additionalBuyerLinks.heading}</h2>
+        <p>{additionalBuyerLinks.copy}</p>
+        <p><a href={additionalBuyerLinks.categoryHref}>{additionalBuyerLinks.categoryLabel}</a> · <a href={additionalBuyerLinks.guide.href}>{additionalBuyerLinks.guide.title}</a></p>
       </div>
     </section>
   )}
