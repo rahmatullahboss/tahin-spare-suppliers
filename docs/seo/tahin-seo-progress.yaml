@@ -1,7 +1,7 @@
 project: tahin-spare-suppliers
 initiative: buyer-intent-seo
 started: 2026-08-16
-updated: 2026-12-06
+updated: 2026-12-08
 index_recovery_20261205:
   status: full_same_day_batch_audit_complete_recovery_in_progress
   full_audit_20261205:
@@ -148,7 +148,19 @@ index_recovery_20261205:
     inspection_claim_candidate_count: 123
     inspection_claim_priority1_count: 58
     inspection_claim_review_queue: docs/seo/inspection-claim-review-queue-2026-12-07.json
-    inspection_claim_context_review: pending
+    inspection_claim_context_review: all_123_source_reviews_complete
+    inspection_claim_db_corrected: 112
+    inspection_claim_no_change: 11
+    inspection_claim_new_corrections_live_verified: 112
+    inspection_claim_final_rescan: docs/seo/inspection-claim-final-rescan-2026-12-08.json
+    inspection_claim_final_rescan_products: 142
+    inspection_claim_final_rescan_keyword_candidates: 117
+    inspection_claim_final_rescan_new_candidates: 0
+    inspection_claim_final_technical_sitemap_urls: 220
+    inspection_claim_final_technical_anomalies: 0
+    inspection_claim_historical_title_inventory_evidence: pending
+    inspection_claim_gsc_baseline: docs/seo/inspection-claim-gsc-baseline-2026-12-08.json
+    inspection_claim_post_change_organic_impact: not_yet_measurable
     certification_claim_main: e2caf4093402a4626996ef75b49f81e0a614e1b5
     certification_claim_deploy_run: 47817310977
     commercial_category_review: docs/seo/commercial-category-review-2026-12-07.md
