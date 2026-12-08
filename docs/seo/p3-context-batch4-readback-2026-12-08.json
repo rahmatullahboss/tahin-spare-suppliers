@@ -1,0 +1,85 @@
+{
+  "corrected": [
+    {
+      "id": "a0de5b07-d0a7-4d25-9e59-33e5fee53bbd",
+      "slug": "daihatsu-8dk-32-marine-generator-set-3625kva",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "960f2581047936c273e66ee54e6fdd65",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "3255d854-c21b-463d-a16a-fbcfc1642ff2",
+      "slug": "daihatsu-ds-22-cylinder-liner-large-stock",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "cb4d90d21bef4e31ebd16bcde6f0956c",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "f2dcdba0-9590-4410-bbd9-8e5c9797561f",
+      "slug": "heishin-volute-pump-uhy-15l-17m3h-5-5kw",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "5ebeb080495a5729f4c2e6230bbcb206",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "37d4e1b2-9bd5-4ab5-adcd-7639baab5769",
+      "slug": "marine-vertical-centrifugal-pump-esc-150c-11h-100m3h",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "15a5aa052c4cb1b756b50bb935cdd125",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "8cc81f69-4df5-41f9-8fa1-accb3be39261",
+      "slug": "shinko-ghq100-2m-marine-pump-63m3h-40m-head",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "d959501acefec27ce605de28fcfdca22",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "3d696a19-5c95-42c4-8f2a-656fa8df2ca0",
+      "slug": "yanmar-m200l-en-taiyo-575kva-marine-generator",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "f8209f04aa99f6bd66c8114969f8fa4a",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "d00fc006-0d7a-43a4-9b94-d8b20b78b2de",
+      "slug": "yanmar-m220l-en-marine-generator-set-1015kva",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "c7bd5469ad412dc0092bf08a971953d3",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "cc10587c-009c-4f21-93a2-b44ba05559da",
+      "slug": "yanmar-s165-overhaul-spare-parts",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "a59d65e8ee78a4a7ccfd0b6a13b38d97",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "0b4b1736-3b45-4ddb-8f53-266da1db3137",
+      "slug": "yanmar-t240l-st-1100ps-taiyo-937-5kva-generator-set",
+      "updated_at": "2026-12-08 09:03:18.233578+00",
+      "body_md5": "051ea45bfd4854982c5cc105efa7cf4a",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    }
+  ]
+}
