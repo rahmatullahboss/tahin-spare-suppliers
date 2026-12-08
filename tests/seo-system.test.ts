@@ -476,3 +476,23 @@ test("targeted brand buyer SEO uses actual inventory evidence and preserves gene
   assert.match(page, /brandProducts\.length === 0/);
   assert.match(page, /encodeURIComponent\(brandName\)/);
 });
+
+test("turbocharger category and product guidance reinforce the existing canonical buyer guide", async () => {
+  const [category, product, guide, directory] = await Promise.all([
+    source("src/pages/category/[category].astro"),
+    source("src/pages/products/[slug].astro"),
+    source("src/pages/blog/how-to-identify-marine-turbocharger.astro"),
+    source("src/lib/category-brand-directory.ts"),
+  ]);
+  assert.match(category, /currentCategory\.slug === "turbocharger" \? "Marine Turbochargers"/);
+  assert.match(category, /currentCategory\.slug === "turbocharger" && categoryProducts\.length > 0 && currentPage === 1/);
+  assert.match(category, /noindex=\{categoryProducts\.length === 0\}/);
+  assert.match(product, /categorySlug === "turbocharger" \? resolveCategoryBuyerGuide\(categorySlug\) : undefined/);
+  assert.match(product, /turbochargerGuide &&/);
+  assert.match(product, /href="\/category\/turbocharger">Browse marine turbocharger listings/);
+  assert.match(product, /href=\{turbochargerGuide\.href\}/);
+  assert.match(guide, /href="\/products\/ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31"/);
+  assert.match(guide, /href="\/products\/holset-kbb-r3-2-exhaust-gas-turbocharger-made-in-germany"/);
+  assert.match(guide, /href="\/products\/bbc-brown-boveri-turbocharger-vtr-320n-tahin-spare-suppliers"/);
+  assert.doesNotMatch(directory, /"turbocharger"/);
+});

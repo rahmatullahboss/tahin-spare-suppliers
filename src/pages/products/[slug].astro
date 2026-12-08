@@ -3,7 +3,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProductGrid from "../../components/ProductGrid.astro";
 import { getCategorySlug } from "../../lib/categories";
-import { absoluteUrl, resolveLegacyProductRedirect, schemaConditionUrl } from "../../lib/seo";
+import { absoluteUrl, resolveCategoryBuyerGuide, resolveLegacyProductRedirect, schemaConditionUrl } from "../../lib/seo";
 import { inventoryVerificationMaxAgeDays, resolvePublicAvailability } from "../../lib/inventory-quality";
 import { getRuntimeEnv } from "../../lib/server/env";
 import { getProductPageData } from "../../lib/server/repository";
@@ -23,6 +23,7 @@ if (!product) {
 }
 
 const categorySlug = getCategorySlug(product.category ?? "");
+const turbochargerGuide = categorySlug === "turbocharger" ? resolveCategoryBuyerGuide(categorySlug) : undefined;
 const productImages = [
   ...(product.imageUrl ? [{ url: product.imageUrl, alt: product.imageAlt || product.title }] : []),
   ...(product.galleryImages ?? []).map((image, index) => ({
@@ -187,6 +188,16 @@ const breadcrumbs = [
     </div>
   </section>
 
+  {turbochargerGuide && (
+    <section class="section turbocharger-buyer-links" aria-labelledby="turbocharger-buyer-heading">
+      <div class="container">
+        <h2 id="turbocharger-buyer-heading">Compare marine turbochargers and check fitment</h2>
+        <p>Compare full maker and model codes before requesting a replacement. Send the engine and turbocharger nameplates and confirm the exact configuration; a similar model is not proof of compatibility.</p>
+        <p><a href="/category/turbocharger">Browse marine turbocharger listings</a> · <a href={turbochargerGuide.href}>{turbochargerGuide.title}</a></p>
+      </div>
+    </section>
+  )}
+
   {relatedProducts.length > 0 && (
     <section class="section related-section">
       <div class="container">
@@ -199,6 +210,10 @@ const breadcrumbs = [
 </MainLayout>
 
 <style>
+  .turbocharger-buyer-links { background: #f8fafc; }
+  .turbocharger-buyer-links h2 { color: #111827; font-size: 1.4rem; margin: 0 0 12px; }
+  .turbocharger-buyer-links p { color: #475569; line-height: 1.7; }
+  .turbocharger-buyer-links a { color: #b11623; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .page-hero { position: relative; min-height: 300px; background: url('/images/warehouse-yard.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
   .page-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
   .page-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.66); z-index: 1; }
