@@ -1,0 +1,3 @@
+# Final P1 claim review — batch 8 plan
+
+Ten source rows reviewed; qualify inspection/condition/stock and dispatch claims. Preserve historical condition and availability fields/dates. Hägglunds MB 84 listing has conflicting model and serial references; Yanmar starter has N121 vs N21 and unconfirmed starter type/fitment. Kyokuto manufacturer references differ. Yanmar 6N330L-SV metadata previously named cylinder head alone, despite multi-part listing. Do not guess identity or compatibility. Original fields and replacements saved for guarded update and rollback; no original reports examined. DB and live QA pending.
