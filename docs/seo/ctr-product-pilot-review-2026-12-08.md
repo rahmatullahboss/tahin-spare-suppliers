@@ -1,0 +1,9 @@
+# GSC CTR optimization — six-product pilot, 2026-12-08
+
+Read-only Search Console baseline: 2026-11-08 through 2026-12-05, 109 page rows, 95 visible queries and 102 page-query rows. Six candidates: IOP HPU 1500 (83 impressions/3 clicks), MacGregor GL8022 (81/0), Yanmar 6N18L-UL (74/1), NZ61 (42/2), N18 parts (20/0), 6LAH-STE3 (18/0). Combined page rows 318 impressions and six clicks (1.89%); average positions 5.57–9.43. Query rows are sparse; page-level data supports prioritization, not proof of why users did not click. Baseline predates Dec 7–8 edits.
+
+Five products changed only SEO title and meta description. N18 also clarifies historical stock/origin and preserves all 106 numbered part entries; historical scientific-notation piston ring identifier 7.4667E+10 explicitly unconfirmed. No fabricated part number, price, stock, certification or test results. All six retain original IDs, canonical slugs, stock/condition fields and verification dates.
+
+All-or-none guarded update of six matching rows at 2026-12-08 11:08:36.313473 UTC. Independent DB readback 6/6 exact, identity/inventory unchanged. Live checks 18/18 HTTP 200, exact decoded H1/title/description/canonical, normalized excerpt/body/specification, fresh bypass then MISS/HIT; sitemap lastmod Dec 8 all six. Exact rollback plan retained. One network location; not proof of global propagation or organic performance improvement.
+
+Hold recently optimized category pages pending recrawl; turbocharger position 43.30 makes ranking the larger issue. Review IOP brand truncation and Doosan query/catalogue mismatch separately. Measure the six-page pilot after fresh Google crawl and a comparable settled 28-day window, including position, impressions, click counts and query mix. Do not infer causal uplift from a low-volume before/after comparison. No claim of measured CTR gain yet.
