@@ -172,7 +172,7 @@ index_recovery_20261205:
     ctr_brand_buyer_intent_targets: 3
     ctr_brand_buyer_intent_live_acceptance: pass_3_of_3
     turbocharger_internal_linking_pilot: docs/seo/turbocharger-internal-linking-pilot-2026-12-08.md
-    turbocharger_internal_linking_live_acceptance: pending
+    turbocharger_internal_linking_live_acceptance: pass_17_of_17
     turbocharger_diagram_guide: docs/seo/turbocharger-diagram-guide-2026-12-08.md
     turbocharger_diagram_guide_live_acceptance: pending
     residual_title_claim_http_checks: 84
