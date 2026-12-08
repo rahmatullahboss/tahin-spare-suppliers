@@ -1,0 +1,112 @@
+{
+  "corrected": [
+    {
+      "id": "5c172871-dd35-4cc5-b3e9-7e59d82d89c5",
+      "slug": "caterpillar-3306-marine-generator-set-complete-genset",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "87407d8d9313aaf93ea8c30e60208094",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "cbdaa8cf-20c0-46ec-91f1-bce89e7720d8",
+      "slug": "caterpillar-3406di-marine-generator",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "495e66cd79dfda717019cae6743aadc7",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "a0ab0610-4177-4a1a-a88e-41f5b68b61fb",
+      "slug": "caterpillar-3512b-dita-marine-diesel-engine-jf325-1-gearbox-for-sale",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "faec25e8e2942b144d5b01b5ce93cf17",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "c7596d28-a288-4bdb-b823-9229142805f8",
+      "slug": "holset-kbb-r3-2-exhaust-gas-turbocharger-made-in-germany",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "bdd9980d54bfd7b6accb5b1025a34b49",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "ccbfcc13-7dba-49b9-981b-bfaf604e3123",
+      "slug": "mitsui-man-na48-exhaust-gas-turbocharger-marine-turbo",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "96f8c7dca44d1999a3571f6c6eb6849c",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "4e008201-8078-44d0-b894-a01a3e6c1dec",
+      "slug": "niigata-napier-na45gal-turbo-blower-marine-turbocharger",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "71f10662319951d02c5f0a571ef9573f",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "00ea4b6f-a120-439c-a354-080bdcce1b7d",
+      "slug": "used-cummins-vta-28-marine-engine",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "549aa4cdc9a64b88448d12bc0269e2ad",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "4dcee39f-ba71-49cc-b221-28b00e80ad13",
+      "slug": "yanmar-6n21l-sv-marine-generator-set-850kva",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "eeed1c6542ceeadcad897a920c407a1f",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "f3576760-e4e0-4c40-ae7d-0c07c88f84d9",
+      "slug": "yanmar-s165l-sn-diesel-generator-set-450kva-60hz-nishishiba",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "7e1df7141e073535aa37af4725a0abb2",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "59085f81-1e64-4f1b-a5f8-19b4799e1b4c",
+      "slug": "yanmar-t240l-st-marine-diesel-engine-spare",
+      "updated_at": "2026-12-08 06:55:08.565664+00",
+      "body_md5": "9316a44c117fb3554a4b8004edbbabe1",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    }
+  ],
+  "noChange": [
+    {
+      "id": "7597d2a2-ee7b-4fbb-9433-46d31d8dec17",
+      "slug": "tsuji-crane-gearbox-sumitomo-cphfl-150a-qs-107",
+      "updated_at": "2026-11-24 02:29:40.757724+00",
+      "body_md5": "545a0164d2e6b414b5dbc28e9c369329",
+      "unchanged": true,
+      "reason": "Existing text describes design and recorded specifications, requests availability; working-condition keyword is in inventory field, no completed test assertion."
+    },
+    {
+      "id": "83aafc0f-a08f-47ce-b5ca-2427673fd900",
+      "slug": "tsuji-crane-gearbox-sumitomo-cphfl-160a-qs-59",
+      "updated_at": "2026-11-24 02:25:40.177754+00",
+      "body_md5": "9fa0994de46437002eb22d430a7a79bc",
+      "unchanged": true,
+      "reason": "Existing text describes design and recorded specifications, requests availability; working-condition keyword is in inventory field, no completed test assertion."
+    }
+  ]
+}
