@@ -1038,7 +1038,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/macgregor-45-ton-crane-luffing-winch-hydraulic",
@@ -1083,7 +1084,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-wartsila-12v200-diesel-generator-set-2100-kw-1200-rpm",
@@ -1091,7 +1093,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/mitsubishi-s12a2-mtk-830ps-marine-diesel-engine-japan-for-sale",
@@ -1101,7 +1104,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-s165l-en-500kva-marine-generator",
@@ -1110,7 +1114,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-s165l-sn-450kva-marine-generator",
@@ -1118,7 +1123,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/reconditioned-yanmar-6hal-tn-marine-generator-set-for-sale",
@@ -1137,7 +1143,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-s165-marine-engine-crankshaft-std",
@@ -1318,7 +1325,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-final-batch-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-man-bw-7l40-54-marine-diesel-engine",
@@ -1356,11 +1364,11 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 104,
+    "correctedDb": 112,
     "reviewedNoChange": 11,
     "liveVerified": 104,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 8,
+    "liveVerificationPending": 8,
+    "remainingContextReview": 0,
     "remainingPriority1": 0,
     "remainingPriority2": 0
   }
