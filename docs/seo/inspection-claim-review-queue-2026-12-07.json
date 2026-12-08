@@ -124,8 +124,9 @@
         "certification"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/komatsu-generator-250kva",
@@ -317,8 +318,9 @@
         "certification"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31",
@@ -497,8 +499,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-dk-32-marine-engine-genuine-spare-parts-for-sale",
@@ -577,8 +580,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6n18al-en-marine-generator-897ps-800kva-nishishiba-9-units",
@@ -600,8 +604,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6lah-ste3-650ps-marine-diesel-engine-set",
@@ -979,8 +984,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/komatsu-6m170b-1-diesel-generator-650-kva",
@@ -1264,8 +1270,8 @@
   "contextReview": {
     "correctedDb": 64,
     "reviewedNoChange": 3,
-    "liveVerified": 58,
-    "liveVerificationPending": 6,
+    "liveVerified": 64,
+    "liveVerificationPending": 0,
     "remainingContextReview": 56,
     "remainingPriority1": 0,
     "remainingPriority2": 0
