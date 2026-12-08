@@ -1,0 +1,138 @@
+{
+  "corrected": [
+    {
+      "id": "4bcc34ae-a85e-4a3e-bfdc-96f30114eacc",
+      "slug": "caterpillar-d399-marine-engine",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "54bbfac59feb7e24e5a773d8d71f9894",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "0d5f0517-0a98-411c-9003-d2fc9aa24d52",
+      "slug": "cummins-kta38-dm-marine-diesel-genset",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "8030c009e37cf397429bd87337904ea2",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "83246319-36a7-41a0-a898-a953da5601c8",
+      "slug": "daihatsu-dra-3l-reversible-reduction-gearbox-marine",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "12c5202d450b369e20649d869097729b",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "7fd5470d-84b7-478a-9bb3-cf6cb9922170",
+      "slug": "ihi-110-exhaust-gas-turbocharger-b8s00ur4029u",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "709e87f2545ce645687ccf7ffa46cc21",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "f150c77a-31e4-42fd-a406-877bf393f61e",
+      "slug": "ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "0e48a8d0b0084d4680318d3e2381d85b",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "e299e22d-4103-43af-86b1-4e360e60a09b",
+      "slug": "ihi-ru110-1a-turbocharger-clc7sa00ulr45q48f",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "a0bed83cd2a71eb10c66a8732b119d25",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "034f5aa4-9b69-44c1-befd-93a3232bba5c",
+      "slug": "macgregor-gl8022-80ton-marine-deck-crane",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "dabf1b19184e9090dce94b777fb7e6b7",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "e4351795-c315-4085-b1b2-3bc2eee2c3fe",
+      "slug": "reconditioned-yanmar-3kdl-marine-generator-60kva-taiyo",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "51a582786e2702adcc72c1f321674c77",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "8b5c0787-35b0-48d5-a7dc-c3d27ec4f262",
+      "slug": "used-430zj-fuel-valve-test-pump-unit-60mpa",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "d046cd35a91b2dd83be42ecf44279d5e",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "fa2e2cd4-0bee-47a1-9041-f141ffe544bd",
+      "slug": "used-martek-marine-iecdis-electronic-chart-display",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "49b820d5b87be88fd87b8cc4762f7978",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "550ca292-29e5-4531-98ef-aa6ef838cbca",
+      "slug": "volvo-penta-tamd162c-marine-diesel-engine-for-sale",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "d453dde77aa90fe4456d5baff61a15e7",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "838a9a7a-0650-489e-b6ba-300e4d50cf37",
+      "slug": "yanmar-6laal-utn-300-kva-marine-diesel-genset",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "body_md5": "09d7768bc2d1a6a4ea260bc75ddf0ad4",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    }
+  ],
+  "noChange": [
+    {
+      "id": "2a0c103b-713a-4cd1-a4de-b3aeadfe96f6",
+      "slug": "kdu-220-7-inch-fanless-marine-panel-p",
+      "updated_at": "2026-12-07 05:46:17.763828+00",
+      "body_md5": "524e724eaf49713e8c274906131db7fc",
+      "unchanged": true,
+      "reason": "Existing copy distinguishes listed hardware and requests condition and interface confirmation; no claim of tested readiness. Export offer not a dispatch guarantee."
+    },
+    {
+      "id": "bc9f8b45-ce80-44a4-84ae-05d3e370df27",
+      "slug": "man-b-w-exhaust-gas-turbocharger-nr-26-182-used",
+      "updated_at": "2026-12-07 12:05:33.181743+00",
+      "body_md5": "cf57ff61ae752a1ab3193e5e91ebf2a8",
+      "unchanged": true,
+      "reason": "Already-qualified type-test and condition requests; keyword occurs in historical condition field."
+    },
+    {
+      "id": "7bd7c4ae-71b2-4feb-90ed-f7ff85e7d659",
+      "slug": "mitsubishi-uec-33ls-complete-cylinder-head",
+      "updated_at": "2026-12-07 11:20:31.953904+00",
+      "body_md5": "20a8e098c446ad242f04c13ffe981dfc",
+      "unchanged": true,
+      "reason": "Existing content requests current condition and compatibility; keyword comes from condition field."
+    }
+  ]
+}

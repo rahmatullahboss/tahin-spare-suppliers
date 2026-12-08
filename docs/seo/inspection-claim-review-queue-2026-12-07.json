@@ -43,7 +43,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/man-bw-s60-cylinder-liner-new",
@@ -82,7 +83,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-advance-hc1200-marine-gearbox",
@@ -124,8 +126,9 @@
         "certification"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/komatsu-generator-250kva",
@@ -143,7 +146,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-tsuji-30-ton-electro-hydraulic-deck-crane",
@@ -183,7 +187,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-martek-marine-iecdis-electronic-chart-display",
@@ -191,7 +196,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-brevo-4516-marine-gearbox",
@@ -232,7 +238,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/used-tsuji-36-ton-electro-hydraulic-deck-crane",
@@ -262,7 +269,8 @@
         "testing"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/cummins-vta28-dm-815hp-marine-engine",
@@ -291,7 +299,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_no_change_required",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/ihi-ru110-1a-turbocharger-clc7sa00ulr45q48f",
@@ -300,7 +309,8 @@
         "overhaul"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/ihi-110-exhaust-gas-turbocharger-b8s00ur4029u",
@@ -309,7 +319,8 @@
         "overhaul"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/reconditioned-discrane-20t-hydraulic-telescopic-crane",
@@ -317,8 +328,9 @@
         "certification"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31",
@@ -327,7 +339,8 @@
         "overhaul"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/genuine-man-bw-s35mc-liner-piston-ring-sets",
@@ -359,7 +372,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-3516-marine-generator-for-sale",
@@ -379,7 +393,8 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/cummins-kta38-dm-marine-diesel-genset",
@@ -388,7 +403,8 @@
         "reconditioned"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/ihi-ishikawajima-harima-exhaust-gas-turbocharger-rh228-5",
@@ -407,7 +423,8 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/p3-context-batch1-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/36-ton-macgregor-crane-hook",
@@ -497,8 +514,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-dk-32-marine-engine-genuine-spare-parts-for-sale",
@@ -577,8 +595,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6n18al-en-marine-generator-897ps-800kva-nishishiba-9-units",
@@ -600,8 +619,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6lah-ste3-650ps-marine-diesel-engine-set",
@@ -979,8 +999,9 @@
         "test reports"
       ],
       "priority": "P2-document",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p2-documentary-claim-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p2-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/komatsu-6m170b-1-diesel-generator-650-kva",
@@ -1262,11 +1283,11 @@
     }
   ],
   "contextReview": {
-    "correctedDb": 64,
-    "reviewedNoChange": 3,
-    "liveVerified": 58,
-    "liveVerificationPending": 6,
-    "remainingContextReview": 56,
+    "correctedDb": 76,
+    "reviewedNoChange": 6,
+    "liveVerified": 64,
+    "liveVerificationPending": 12,
+    "remainingContextReview": 41,
     "remainingPriority1": 0,
     "remainingPriority2": 0
   }
