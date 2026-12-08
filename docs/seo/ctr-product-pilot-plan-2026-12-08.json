@@ -1,0 +1,155 @@
+{
+  "scope": "Six product snippet experiments based on historical GSC page-level opportunity and recorded specifications. No new inventory/price/test assertion; original body preserved except N18 stock and genuine claim clarification. Existing product ID and canonical URLs retained.",
+  "rows": [
+    {
+      "id": "59cd4909-a11f-4ced-9a2d-27ea4dc62441",
+      "slug": "iop-marine-hpu-1500-high-pressure-hydraulic-pump",
+      "updated_at": "2026-12-08 06:16:03.064166+00",
+      "condition": "",
+      "availability": "",
+      "availability_verified_at": null,
+      "condition_verified_at": null,
+      "old": {
+        "name": "IOP Marine HPU 1500 High-Pressure Hydraulic Pump",
+        "content": "<h2>IOP Marine HPU 1500 Hydraulic Power Unit</h2><p>Historical listing identifies IOP Marine (Obel P Products) HPU 1500 high-pressure hydraulic power unit. No numerical pressure rating is confirmed by the listing; do not infer one from the model designation. Request original documentation, applicable ratings, connection requirements and any calibration or test records.</p><p>Request item-specific inspection or test records where applicable, current condition, availability and a delivery quotation before ordering.</p>",
+        "short_description": "IOP Marine HPU 1500 hydraulic power unit. Confirm actual rated pressure, connections, inspection, condition and availability.",
+        "seo_title": "IOP Marine HPU 1500 Hydraulic Power Unit | Tahin Spare",
+        "meta_description": "IOP Marine HPU 1500 hydraulic power unit. Confirm actual rated pressure, connections, inspection, condition and availability.",
+        "technical_specifications": ""
+      },
+      "replacement": {
+        "name": "IOP Marine HPU 1500 High-Pressure Hydraulic Pump",
+        "content": "<h2>IOP Marine HPU 1500 Hydraulic Power Unit</h2><p>Historical listing identifies IOP Marine (Obel P Products) HPU 1500 high-pressure hydraulic power unit. No numerical pressure rating is confirmed by the listing; do not infer one from the model designation. Request original documentation, applicable ratings, connection requirements and any calibration or test records.</p><p>Request item-specific inspection or test records where applicable, current condition, availability and a delivery quotation before ordering.</p>",
+        "short_description": "IOP Marine HPU 1500 hydraulic power unit. Confirm actual rated pressure, connections, inspection, condition and availability.",
+        "seo_title": "IOP Marine HPU 1500 Hydraulic Power Unit | Request Quote",
+        "meta_description": "IOP Marine (Obel P Products) HPU 1500 hydraulic power unit. Request a quote, rated pressure, connection details and current condition.",
+        "technical_specifications": ""
+      }
+    },
+    {
+      "id": "034f5aa4-9b69-44c1-befd-93a3232bba5c",
+      "slug": "macgregor-gl8022-80ton-marine-deck-crane",
+      "updated_at": "2026-12-08 06:11:03.620244+00",
+      "condition": "",
+      "availability": "",
+      "availability_verified_at": null,
+      "condition_verified_at": null,
+      "old": {
+        "name": "MacGREGOR GL8022 80-Ton Marine Deck Crane for Sale",
+        "content": "<h2>MacGregor GL8022 80/55 Ton Deck Crane</h2><p>Recorded model GL8022/MLC/5033-3, manufacturing number 525 08 766, year 2014, listed SWL 80/55 ton, minimum radii 5/2.7 m and maximum radii 22/33 m, motor AC 440 V at 60 Hz. Confirm the applicable load/radius combinations using the original load chart. Request any reconditioning records and applicable current certification; the listing does not establish fitness for operation.</p><p>Request item-specific inspection or test records where applicable, current condition, availability and a delivery quotation before ordering.</p>",
+        "short_description": "MacGregor GL8022/MLC/5033-3 deck crane, listed 80/55 ton ratings, year 2014. Request original load chart, inspection and certification.",
+        "seo_title": "MacGregor GL8022 80/55 Ton Deck Crane | Tahin Spare",
+        "meta_description": "MacGregor GL8022/MLC/5033-3 deck crane, listed 80/55 ton ratings, year 2014. Request original load chart, inspection and certification.",
+        "technical_specifications": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: GL8022/MLC/5033-3\nManufacturing number: 525 08 766\nManufactured: 2014\nListed SWL ratings: 80 ton / 55 ton\nListed maximum operating radii: 22 m / 33 m\nListed minimum operating radii: 5 m / 2.7 m\nMotor: AC 440 V, 60 Hz\nConfirm the applicable load/radius combination using the original load chart."
+      },
+      "replacement": {
+        "name": "MacGREGOR GL8022 80-Ton Marine Deck Crane for Sale",
+        "content": "<h2>MacGregor GL8022 80/55 Ton Deck Crane</h2><p>Recorded model GL8022/MLC/5033-3, manufacturing number 525 08 766, year 2014, listed SWL 80/55 ton, minimum radii 5/2.7 m and maximum radii 22/33 m, motor AC 440 V at 60 Hz. Confirm the applicable load/radius combinations using the original load chart. Request any reconditioning records and applicable current certification; the listing does not establish fitness for operation.</p><p>Request item-specific inspection or test records where applicable, current condition, availability and a delivery quotation before ordering.</p>",
+        "short_description": "MacGregor GL8022/MLC/5033-3 deck crane, listed 80/55 ton ratings, year 2014. Request original load chart, inspection and certification.",
+        "seo_title": "MacGregor GL8022 80/55 Ton Marine Deck Crane | RFQ",
+        "meta_description": "MacGregor GL8022/MLC/5033-3 ship deck crane, listed 80/55 ton ratings, 2014. Request a quote, original load chart and inspection records.",
+        "technical_specifications": "Listed specifications (from existing product details; confirm against nameplate before purchase):\nModel: GL8022/MLC/5033-3\nManufacturing number: 525 08 766\nManufactured: 2014\nListed SWL ratings: 80 ton / 55 ton\nListed maximum operating radii: 22 m / 33 m\nListed minimum operating radii: 5 m / 2.7 m\nMotor: AC 440 V, 60 Hz\nConfirm the applicable load/radius combination using the original load chart."
+      }
+    },
+    {
+      "id": "6bb8e71f-11da-495c-a28c-80178b85eaa4",
+      "slug": "yanmar-6lah-ste3-650ps-marine-diesel-engine-set",
+      "updated_at": "2026-12-07 17:20:18.697455+00",
+      "condition": "Used good and running condition",
+      "availability": "In Stock",
+      "availability_verified_at": null,
+      "condition_verified_at": "2026-09-11",
+      "old": {
+        "name": "Used Yanmar 6LAH-STE3 Marine Diesel Engine Set",
+        "content": "<h2>Yanmar 6LAH-STE3 Marine Engine Set</h2><p>The listing records engine no. 6431, listed output 650 PS at 1850 RPM and YX180L gearbox with 4:1 ratio. Confirm original nameplates and compatibility.</p><p>Request running-test evidence, condition, scope of supply and availability before purchase.</p>",
+        "short_description": "Yanmar 6LAH-STE3, listed 650 PS at 1850 RPM, with YX180L 4:1 gearbox. Request nameplates, inspection and current condition.",
+        "seo_title": "Yanmar 6LAH-STE3 650 PS Marine Engine | Tahin Spare",
+        "meta_description": "Yanmar 6LAH-STE3, listed 650 PS at 1850 RPM, with YX180L 4:1 gearbox. Request nameplates, inspection and current condition.",
+        "technical_specifications": "Key Specifications:\nEngine Model: Yanmar 6LAH-STE3\nContinuous Rated Output: 650 PS\nCrankshaft Speed: 1,850 RPM\nEngine No.: 6431\nManufacturer: Yanmar Diesel Engine Co., Ltd., Japan\nGearbox Model: YX180L\nGearbox Ratio: 4:1"
+      },
+      "replacement": {
+        "name": "Used Yanmar 6LAH-STE3 Marine Diesel Engine Set",
+        "content": "<h2>Yanmar 6LAH-STE3 Marine Engine Set</h2><p>The listing records engine no. 6431, listed output 650 PS at 1850 RPM and YX180L gearbox with 4:1 ratio. Confirm original nameplates and compatibility.</p><p>Request running-test evidence, condition, scope of supply and availability before purchase.</p>",
+        "short_description": "Yanmar 6LAH-STE3, listed 650 PS at 1850 RPM, with YX180L 4:1 gearbox. Request nameplates, inspection and current condition.",
+        "seo_title": "Yanmar 6LAH-STE3 650 PS Marine Engine with Gearbox | RFQ",
+        "meta_description": "Yanmar 6LAH-STE3, listed 650 PS at 1850 RPM with YX180L 4:1 gearbox. Request price, scope of supply, condition and current availability.",
+        "technical_specifications": "Key Specifications:\nEngine Model: Yanmar 6LAH-STE3\nContinuous Rated Output: 650 PS\nCrankshaft Speed: 1,850 RPM\nEngine No.: 6431\nManufacturer: Yanmar Diesel Engine Co., Ltd., Japan\nGearbox Model: YX180L\nGearbox Ratio: 4:1"
+      }
+    },
+    {
+      "id": "ae4decc3-e053-41a9-a0e7-c6d1067c0a32",
+      "slug": "yanmar-6n18l-ul-marine-genset-612ps-500kva-taiyo",
+      "updated_at": "2026-12-08 10:38:24.224583+00",
+      "condition": "Used good and working condition",
+      "availability": "In Stock",
+      "availability_verified_at": null,
+      "condition_verified_at": "2026-09-20",
+      "old": {
+        "name": "Yanmar 6N18L-UL Marine Diesel Genset – 612 PS / 500 kVA, Taiyo Alternator",
+        "content": "<h2>Yanmar 6N18L-UL 500 kVA Marine Genset</h2><p>The listing records a Yanmar 6N18L-UL engine, 612 PS at 720 RPM, coupled to a Taiyo Electric 500 kVA alternator at 720 RPM. Confirm original nameplates, duty requirements and configuration.</p><p>Request any available item-specific test reports, current condition, availability and a delivery quotation. Availability of original test reports is not confirmed.</p>",
+        "short_description": "Yanmar 6N18L-UL, listed 612 PS at 720 RPM and Taiyo 500 kVA alternator. Request nameplates, test records and current availability.",
+        "seo_title": "Yanmar 6N18L-UL 500 kVA Marine Genset | Tahin Spare",
+        "meta_description": "Yanmar 6N18L-UL, listed 612 PS at 720 RPM and Taiyo 500 kVA alternator. Request nameplates, test records and current availability.",
+        "technical_specifications": "Engine Model: Yanmar 6N18L-UL\nType: Marine Auxiliary Diesel Generator\nEngine Power: 612 PS\nEngine Speed: 720 RPM\nAlternator Make: Taiyo Electric Co., Ltd.\nAlternator Output: 500 kVA\nAlternator Speed: 720 RPM\nCondition: used; confirm current working condition\nAvailability: confirm current stock and shipping arrangements"
+      },
+      "replacement": {
+        "name": "Yanmar 6N18L-UL Marine Diesel Genset – 612 PS / 500 kVA, Taiyo Alternator",
+        "content": "<h2>Yanmar 6N18L-UL 500 kVA Marine Genset</h2><p>The listing records a Yanmar 6N18L-UL engine, 612 PS at 720 RPM, coupled to a Taiyo Electric 500 kVA alternator at 720 RPM. Confirm original nameplates, duty requirements and configuration.</p><p>Request any available item-specific test reports, current condition, availability and a delivery quotation. Availability of original test reports is not confirmed.</p>",
+        "short_description": "Yanmar 6N18L-UL, listed 612 PS at 720 RPM and Taiyo 500 kVA alternator. Request nameplates, test records and current availability.",
+        "seo_title": "Yanmar 6N18L-UL 500 kVA Marine Generator | Request Quote",
+        "meta_description": "Yanmar 6N18L-UL, listed 612 PS at 720 RPM with Taiyo 500 kVA alternator. Request price, current availability and any test records.",
+        "technical_specifications": "Engine Model: Yanmar 6N18L-UL\nType: Marine Auxiliary Diesel Generator\nEngine Power: 612 PS\nEngine Speed: 720 RPM\nAlternator Make: Taiyo Electric Co., Ltd.\nAlternator Output: 500 kVA\nAlternator Speed: 720 RPM\nCondition: used; confirm current working condition\nAvailability: confirm current stock and shipping arrangements"
+      }
+    },
+    {
+      "id": "9ca18146-93a3-431c-8ee8-838fb301c81b",
+      "slug": "yanmar-n18-genuine-marine-engine-spare-parts",
+      "updated_at": "2026-12-06 17:14:17.751245+00",
+      "condition": "New",
+      "availability": "In Stock",
+      "availability_verified_at": null,
+      "condition_verified_at": "2026-09-12",
+      "old": {
+        "name": "Genuine Yanmar N18 Marine Engine Spare Parts",
+        "content": "<p><strong>Tahin Spare Suppliers (TSS) </strong>offers genuine spare parts for Yanmar N18 marine diesel engines. We have various spare parts available, including items beyond the listed parts. Please share your requirements, and we will provide you with our best quotation.</p>",
+        "short_description": "Tahin Spare Suppliers (TSS) maintains a comprehensive, genuine spare parts inventory for the Yanmar N18 marine auxiliary diesel engine — trusted by shipowners and ship management companies for reliable, ready supply worldwide.",
+        "seo_title": "Yanmar N18 Marine Engine Spare Parts | Tahin Spare",
+        "meta_description": "Yanmar N18 engine spare parts list includes exhaust valve 146673-11120 and suction valve 146673-11721. Confirm part numbers, availability and price.",
+        "technical_specifications": "Yanmar N18 - Genuine Spare Parts Stock List\n\nVALVE TRAIN\n1. Exhaust Valve - P/N: 146673-11120 - 24 Pcs\n2. Suction Valve - P/N: 146673-11721 - 24 Pcs\n3. Exhaust Seat - P/N: 146673-11090 - 36 Pcs\n4. Suction Seat - 36 Pcs\n5. Valve Guide - P/N: 141616-11171 - 18 Pcs\n6. Guide Valve - P/N: 153623-15320 - 6 Pcs\n7. Valve Spring A - P/N: 145610-11121 - 12 Pcs\n8. Valve Spring B - P/N: 145610-11131 - 12 Pcs\n9. Rocker Arm - P/N: 146673-11410 - 3 Pcs\n10. Bush, Rocker Arm - P/N: 146673-11420 - 27 Pcs\n11. Stud, Rocker Arm - P/N: 146673-11360 - 2 Pcs\n12. Push Rod - P/N: 146673-14550 - 4 Pcs\n13. Roller, Tappet - P/N: 141616-14220 - 2 Pcs\n14. Valve Air Vent - P/N: 146673-55370 - 4 Pcs\n\nPISTON & CONNECTING ROD\n15. Piston Ring Set - P/N: 7.4667E+10 - 22 Sets\n16. Piston Pin - P/N: 146673-22300 - 2 Pcs\n17. Piston Pin Bush - P/N: 146673-23120 - 4 Pcs\n18. Con Rod Bolt - P/N: 146673-23220 - 6 Pcs\n19. Anti-Polishing Ring - 6 Pcs\n20. Stem Seal - P/N: 141616-11751 - 40 Pcs\n\nBEARINGS\n21. Main Bearing - 2 Pairs\n22. Thrust Bearing - P/N: 146673-02371 - 4 Pcs\n23. Dry Bush - P/N: 24550-031150 - 12 Pcs\n\nCYLINDER HEAD & GASKETS\n24. Head Gasket - P/N: 146644-01340 - 17 Pcs\n25. Cylinder Head Stud - P/N: 146673-01200 - 10 Pcs\n26. Gasket, Head Outlet - P/N: 146673-13210 - 24 Pcs\n27. Gasket, Bellows - P/N: 147673-13250 - 16 Pcs\n28. Gasket, Head - P/N: 146678-18900 - 12 Pcs\n29. Packing Bonnet - P/N: 146673-11280 - 6 Pcs\n30. Door Packing - P/N: 146673-01411 - 5 Pcs\n31. Stud - P/N: 26216-120352 - 12 Pcs\n32. Stud - P/N: 26216-060382 - 24 Pcs\n\nFUEL INJECTION SYSTEM\n33. Fuel Rack - P/N: 146673-51502 - 10 Pcs\n34. High Pressure Pipe (Japanese) - 1 Pc\n35. Needle Valve - P/N: 43600-006951 - 9 Pcs\n36. Spring, Plunger - P/N: 151673-51170 - 2 Pcs\n37. Pipe, F.O. Detec - P/N: 146673-597710 - 6 Pcs\n38. Pipe, F.O. Overflow - P/N: 146673-59672 - 2 Pcs\n39. Element Assy, Oil - P/N: 146673-36140 - 1 Pc\n\nCOOLING & LUBRICATION SYSTEM\n40. Impeller, Water Pump - 2 Pcs\n41. Shaft, Water Pump - 2 Pcs\n42. Pipe, Cooling Water - P/N: 147676-01410 - 12 Pcs\n43. Bush, L.O. Pump - P/N: 146673-32140 - 2 Pcs\n44. Mechanical Seal - P/N: 148620-42330 - 3 Pcs\n45. Bush - P/N: 151605-52210 - 4 Pcs\n\nFITTINGS, GAUGES & MISC\n46. Indicator Cock - P/N: 146623-15201 - 5 Pcs\n47. Pipe, Pressure Gauge - P/N: 146673-91850 - 5 Pcs\n48. Pipe, Pressure Gauge - P/N: 146673-91840 - 4 Pcs\n49. Pipe, Pressure Gauge - P/N: 146676-91830 - 2 Pcs\n50. Gauge, Miter - P/N: 28886-040000 - 6 Pcs\n51. Resistance Valve - P/N: 46150-066950 - 3 Pcs\n52. Joint, Elbow Type - P/N: 46150-005191 - 3 Pcs\n53. Flange - P/N: 41632-002160 - 6 Pcs\n54. Lock Nut - P/N: 45511-005210 - 12 Pcs\n55. Zinc, 40x40 - P/N: 220068605 - 14 Pcs\n56. Cotter - P/N: 27310-140000 - 20 Sets\n57. Bolt - P/N: 146673-66530 - 12 Pcs\n58. Bolt - P/N: 26156-160352 - 10 Pcs\n59. Joint - P/N: 146673-66560 - 10 Pcs\n60. Retainer - P/N: 139653-11530 - 6 Pcs\n\nO-RINGS\n61. O-Ring, Base - P/N: 753605-35230 - 13 Pcs\n62. O-Ring, Rotor - P/N: 753605-35220 - 25 Pcs\n63. O-Ring - P/N: 146673-53900 - 20 Pcs\n64. O-Ring - P/N: 24316-000210 - 50 Pcs\n65. O-Ring - P/N: 24321-00800 - 20 Pcs\n66. Oil Seal - P/N: 24421-355511 - 6 Pcs\n67. O-Ring, Strainer - P/N: 753605-35230 - 5 Pcs\n\nGASKETS\n68. Gasket - P/N: 142613-03541 - 10 Pcs\n69. Gasket Case - P/N: 146673-48020 - 3 Pcs\n70. Gasket - P/N: 140623-12190 - 6 Pcs\n71. Packing - P/N: 146613-01301 - 16 Pcs\n\nPACKING (Assorted Part Numbers)\n72. Packing - P/N: 148616-35130 - 17 Pcs\n73. Packing - P/N: 146673-11280 - 17 Pcs\n74. Packing - P/N: 146673-01411 - 17 Pcs\n75. Packing - P/N: 148616-35220 - 17 Pcs\n76. Packing - 17 Pcs\n77. Packing - P/N: 145610-11121 - 17 Pcs\n78. Packing - P/N: 153605-15310 - 17 Pcs\n79. Packing - P/N: 146673-23120 - 17 Pcs\n80. Packing - P/N: 24326-001050 - 17 Pcs\n81. Packing - P/N: 24311-011800 - 17 Pcs\n82. Packing - P/N: 146623-13950 - 17 Pcs\n83. Packing - P/N: 146678-18890 - 17 Pcs\n84. Packing - P/N: 44100-019500 - 17 Pcs\n85. Packing - P/N: 24316-000750 - 17 Pcs\n86. Packing - P/N: 1466-53150 - 17 Pcs\n87. Packing - P/N: 146673-51310 - 17 Pcs\n88. Packing - P/N: 23887-120002 - 17 Pcs\n89. Packing - P/N: 26450-100402 - 17 Pcs\n90. Packing - P/N: 22252-000750 - 17 Pcs\n91. Packing - P/N: 26156-160352 - 17 Pcs\n92. Packing - P/N: 146673-53160 - 17 Pcs\n93. Packing - P/N: 22137-160000 - 17 Pcs\n94. Packing - P/N: 27200-400400 - 17 Pcs\n95. Packing - P/N: 146673-01720 - 17 Pcs\n96. Packing - P/N: 41632-004480 - 17 Pcs\n97. Packing - P/N: 139653-11390 - 17 Pcs\n98. Packing - P/N: 146673-66600 - 17 Pcs\n99. Packing - P/N: 141616-38150 - 3 Pcs\n100. Packing - 12 Pcs\n101. Packing - P/N: 153672-59980 - 30 Pcs\n102. Packing - P/N: 145673-52100 - 2 Pcs\n103. Packing - P/N: 141616-38210 - 4 Pcs\n104. Packing - P/N: 26216-120302 - 12 Pcs\n105. Packing - P/N: 24316-00240 - 50 Pcs\n106. Packing - P/N: 146673-11370 - 2 Pcs"
+      },
+      "replacement": {
+        "name": "Yanmar N18 Marine Engine Spare Parts",
+        "content": "<h2>Yanmar N18 Marine Engine Spare Parts</h2><p>The historical list includes 106 entries covering valve train, piston and connecting rod, bearings, cylinder head, gaskets, fuel injection, cooling and lubrication components. Listed exhaust valve 146673-11120 and suction valve 146673-11721 are historical part references; confirm exact fitment against engine documentation.</p><p>Send engine serial, exact part numbers and required quantities for a quotation. Historical quantities do not establish current stock. Request current condition, origin documentation and availability. The piston ring set reference is stored as 7.4667E+10 in the historical list; request the original part number rather than treating this notation as a verified identifier.</p>",
+        "short_description": "Yanmar N18 marine engine spare parts, including valves, bearings, gaskets and fuel injection parts. Confirm exact part numbers and current availability.",
+        "seo_title": "Yanmar N18 Marine Engine Spare Parts & Part Numbers | RFQ",
+        "meta_description": "Yanmar N18 parts list: valves, bearings, gaskets and fuel injection parts. Request a quote by part number and confirm current availability.",
+        "technical_specifications": "Yanmar N18 - Historical Spare Parts List (confirm part numbers, condition and current quantities)\n\nVALVE TRAIN\n1. Exhaust Valve - P/N: 146673-11120 - 24 Pcs\n2. Suction Valve - P/N: 146673-11721 - 24 Pcs\n3. Exhaust Seat - P/N: 146673-11090 - 36 Pcs\n4. Suction Seat - 36 Pcs\n5. Valve Guide - P/N: 141616-11171 - 18 Pcs\n6. Guide Valve - P/N: 153623-15320 - 6 Pcs\n7. Valve Spring A - P/N: 145610-11121 - 12 Pcs\n8. Valve Spring B - P/N: 145610-11131 - 12 Pcs\n9. Rocker Arm - P/N: 146673-11410 - 3 Pcs\n10. Bush, Rocker Arm - P/N: 146673-11420 - 27 Pcs\n11. Stud, Rocker Arm - P/N: 146673-11360 - 2 Pcs\n12. Push Rod - P/N: 146673-14550 - 4 Pcs\n13. Roller, Tappet - P/N: 141616-14220 - 2 Pcs\n14. Valve Air Vent - P/N: 146673-55370 - 4 Pcs\n\nPISTON & CONNECTING ROD\n15. Piston Ring Set - historical P/N notation: 7.4667E+10 (original identifier unconfirmed) - 22 Sets\n16. Piston Pin - P/N: 146673-22300 - 2 Pcs\n17. Piston Pin Bush - P/N: 146673-23120 - 4 Pcs\n18. Con Rod Bolt - P/N: 146673-23220 - 6 Pcs\n19. Anti-Polishing Ring - 6 Pcs\n20. Stem Seal - P/N: 141616-11751 - 40 Pcs\n\nBEARINGS\n21. Main Bearing - 2 Pairs\n22. Thrust Bearing - P/N: 146673-02371 - 4 Pcs\n23. Dry Bush - P/N: 24550-031150 - 12 Pcs\n\nCYLINDER HEAD & GASKETS\n24. Head Gasket - P/N: 146644-01340 - 17 Pcs\n25. Cylinder Head Stud - P/N: 146673-01200 - 10 Pcs\n26. Gasket, Head Outlet - P/N: 146673-13210 - 24 Pcs\n27. Gasket, Bellows - P/N: 147673-13250 - 16 Pcs\n28. Gasket, Head - P/N: 146678-18900 - 12 Pcs\n29. Packing Bonnet - P/N: 146673-11280 - 6 Pcs\n30. Door Packing - P/N: 146673-01411 - 5 Pcs\n31. Stud - P/N: 26216-120352 - 12 Pcs\n32. Stud - P/N: 26216-060382 - 24 Pcs\n\nFUEL INJECTION SYSTEM\n33. Fuel Rack - P/N: 146673-51502 - 10 Pcs\n34. High Pressure Pipe (Japanese) - 1 Pc\n35. Needle Valve - P/N: 43600-006951 - 9 Pcs\n36. Spring, Plunger - P/N: 151673-51170 - 2 Pcs\n37. Pipe, F.O. Detec - P/N: 146673-597710 - 6 Pcs\n38. Pipe, F.O. Overflow - P/N: 146673-59672 - 2 Pcs\n39. Element Assy, Oil - P/N: 146673-36140 - 1 Pc\n\nCOOLING & LUBRICATION SYSTEM\n40. Impeller, Water Pump - 2 Pcs\n41. Shaft, Water Pump - 2 Pcs\n42. Pipe, Cooling Water - P/N: 147676-01410 - 12 Pcs\n43. Bush, L.O. Pump - P/N: 146673-32140 - 2 Pcs\n44. Mechanical Seal - P/N: 148620-42330 - 3 Pcs\n45. Bush - P/N: 151605-52210 - 4 Pcs\n\nFITTINGS, GAUGES & MISC\n46. Indicator Cock - P/N: 146623-15201 - 5 Pcs\n47. Pipe, Pressure Gauge - P/N: 146673-91850 - 5 Pcs\n48. Pipe, Pressure Gauge - P/N: 146673-91840 - 4 Pcs\n49. Pipe, Pressure Gauge - P/N: 146676-91830 - 2 Pcs\n50. Gauge, Miter - P/N: 28886-040000 - 6 Pcs\n51. Resistance Valve - P/N: 46150-066950 - 3 Pcs\n52. Joint, Elbow Type - P/N: 46150-005191 - 3 Pcs\n53. Flange - P/N: 41632-002160 - 6 Pcs\n54. Lock Nut - P/N: 45511-005210 - 12 Pcs\n55. Zinc, 40x40 - P/N: 220068605 - 14 Pcs\n56. Cotter - P/N: 27310-140000 - 20 Sets\n57. Bolt - P/N: 146673-66530 - 12 Pcs\n58. Bolt - P/N: 26156-160352 - 10 Pcs\n59. Joint - P/N: 146673-66560 - 10 Pcs\n60. Retainer - P/N: 139653-11530 - 6 Pcs\n\nO-RINGS\n61. O-Ring, Base - P/N: 753605-35230 - 13 Pcs\n62. O-Ring, Rotor - P/N: 753605-35220 - 25 Pcs\n63. O-Ring - P/N: 146673-53900 - 20 Pcs\n64. O-Ring - P/N: 24316-000210 - 50 Pcs\n65. O-Ring - P/N: 24321-00800 - 20 Pcs\n66. Oil Seal - P/N: 24421-355511 - 6 Pcs\n67. O-Ring, Strainer - P/N: 753605-35230 - 5 Pcs\n\nGASKETS\n68. Gasket - P/N: 142613-03541 - 10 Pcs\n69. Gasket Case - P/N: 146673-48020 - 3 Pcs\n70. Gasket - P/N: 140623-12190 - 6 Pcs\n71. Packing - P/N: 146613-01301 - 16 Pcs\n\nPACKING (Assorted Part Numbers)\n72. Packing - P/N: 148616-35130 - 17 Pcs\n73. Packing - P/N: 146673-11280 - 17 Pcs\n74. Packing - P/N: 146673-01411 - 17 Pcs\n75. Packing - P/N: 148616-35220 - 17 Pcs\n76. Packing - 17 Pcs\n77. Packing - P/N: 145610-11121 - 17 Pcs\n78. Packing - P/N: 153605-15310 - 17 Pcs\n79. Packing - P/N: 146673-23120 - 17 Pcs\n80. Packing - P/N: 24326-001050 - 17 Pcs\n81. Packing - P/N: 24311-011800 - 17 Pcs\n82. Packing - P/N: 146623-13950 - 17 Pcs\n83. Packing - P/N: 146678-18890 - 17 Pcs\n84. Packing - P/N: 44100-019500 - 17 Pcs\n85. Packing - P/N: 24316-000750 - 17 Pcs\n86. Packing - P/N: 1466-53150 - 17 Pcs\n87. Packing - P/N: 146673-51310 - 17 Pcs\n88. Packing - P/N: 23887-120002 - 17 Pcs\n89. Packing - P/N: 26450-100402 - 17 Pcs\n90. Packing - P/N: 22252-000750 - 17 Pcs\n91. Packing - P/N: 26156-160352 - 17 Pcs\n92. Packing - P/N: 146673-53160 - 17 Pcs\n93. Packing - P/N: 22137-160000 - 17 Pcs\n94. Packing - P/N: 27200-400400 - 17 Pcs\n95. Packing - P/N: 146673-01720 - 17 Pcs\n96. Packing - P/N: 41632-004480 - 17 Pcs\n97. Packing - P/N: 139653-11390 - 17 Pcs\n98. Packing - P/N: 146673-66600 - 17 Pcs\n99. Packing - P/N: 141616-38150 - 3 Pcs\n100. Packing - 12 Pcs\n101. Packing - P/N: 153672-59980 - 30 Pcs\n102. Packing - P/N: 145673-52100 - 2 Pcs\n103. Packing - P/N: 141616-38210 - 4 Pcs\n104. Packing - P/N: 26216-120302 - 12 Pcs\n105. Packing - P/N: 24316-00240 - 50 Pcs\n106. Packing - P/N: 146673-11370 - 2 Pcs"
+      }
+    },
+    {
+      "id": "d000d0f3-09b3-420f-bcc0-f52f40898d5a",
+      "slug": "yanmar-nz61-hydraulic-governor-for-sale",
+      "updated_at": "2026-12-07 16:50:03.139669+00",
+      "condition": "Used good and working condition",
+      "availability": "In Stock",
+      "availability_verified_at": null,
+      "condition_verified_at": "2026-09-12",
+      "old": {
+        "name": "Yanmar NZ61 Hydraulic Governor for Sale",
+        "content": "<h2>Genuine Used Yanmar NZ61 Hydraulic Governor</h2><p>The listing records a used NZ61 hydraulic governor. Confirm engine compatibility and request item-specific inspection, calibration and functional test records before ordering.</p><p><strong>Technical Specifications</strong></p><p>(Historical listed details; confirm against original manufacturer documentation)</p><p></p><ul><li><p>Brand: YANMAR</p></li><li><p>Model Type: NZ61-</p></li><li><p>Serial Number: 7C-56</p></li><li><p>Base Assembly Code: 758510-61430</p></li><li><p>Recommended Hydraulic Oil: SAE 20~40</p></li><li><p>Maintenance Guideline: Oil change initial change at 1000 hrs, then every 3000 hrs.</p></li><li><p>Adjustment Settings: Features built-in Droop Adjustment Range &amp; Compensating Adjustment.</p></li></ul><p>Condition: second-hand listing; confirm current condition and availability. Request documented functional checks and manufacturer maintenance instructions for the exact unit.</p>",
+        "short_description": "Used Yanmar NZ61 hydraulic governor, serial 7C-56, assembly 758510-61430. Request nameplate, inspection records, condition and availability.",
+        "seo_title": "Yanmar NZ61 Hydraulic Governor | Tahin Spare",
+        "meta_description": "Used Yanmar NZ61 hydraulic governor, serial 7C-56, assembly 758510-61430. Request nameplate, inspection records, condition and availability.",
+        "technical_specifications": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nModel: NZ61 (source type field NZ61-)\nSerial number: 7C-56\nBase assembly code: 758510-61430\nType: Hydraulic governor"
+      },
+      "replacement": {
+        "name": "Yanmar NZ61 Hydraulic Governor for Sale",
+        "content": "<h2>Genuine Used Yanmar NZ61 Hydraulic Governor</h2><p>The listing records a used NZ61 hydraulic governor. Confirm engine compatibility and request item-specific inspection, calibration and functional test records before ordering.</p><p><strong>Technical Specifications</strong></p><p>(Historical listed details; confirm against original manufacturer documentation)</p><p></p><ul><li><p>Brand: YANMAR</p></li><li><p>Model Type: NZ61-</p></li><li><p>Serial Number: 7C-56</p></li><li><p>Base Assembly Code: 758510-61430</p></li><li><p>Recommended Hydraulic Oil: SAE 20~40</p></li><li><p>Maintenance Guideline: Oil change initial change at 1000 hrs, then every 3000 hrs.</p></li><li><p>Adjustment Settings: Features built-in Droop Adjustment Range &amp; Compensating Adjustment.</p></li></ul><p>Condition: second-hand listing; confirm current condition and availability. Request documented functional checks and manufacturer maintenance instructions for the exact unit.</p>",
+        "short_description": "Used Yanmar NZ61 hydraulic governor, serial 7C-56, assembly 758510-61430. Request nameplate, inspection records, condition and availability.",
+        "seo_title": "Yanmar NZ61 Hydraulic Governor 758510-61430 | RFQ",
+        "meta_description": "Yanmar NZ61 hydraulic governor, listed assembly 758510-61430, serial 7C-56. Request price, compatibility, calibration records and availability.",
+        "technical_specifications": "Listed specifications (from existing product records; confirm against nameplate before purchase):\nModel: NZ61 (source type field NZ61-)\nSerial number: 7C-56\nBase assembly code: 758510-61430\nType: Hydraulic governor"
+      }
+    }
+  ]
+}
