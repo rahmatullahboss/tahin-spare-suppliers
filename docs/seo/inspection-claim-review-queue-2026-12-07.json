@@ -872,8 +872,9 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-n21-engine-spare-parts",
@@ -953,8 +954,9 @@
         "overhaul"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-s165-overhaul-spare-parts",
@@ -962,8 +964,9 @@
         "overhaul"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/daihatsu-8dk-32-marine-generator-set-3625kva",
@@ -971,8 +974,9 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-m220l-en-marine-generator-set-1015kva",
@@ -980,8 +984,9 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-m200l-en-taiyo-575kva-marine-generator",
@@ -989,8 +994,9 @@
         "working condition"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/heishin-volute-pump-uhy-15l-17m3h-5-5kw",
@@ -999,8 +1005,9 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/shinko-ghq100-2m-marine-pump-63m3h-40m-head",
@@ -1010,8 +1017,9 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/marine-vertical-centrifugal-pump-esc-150c-11h-100m3h",
@@ -1020,8 +1028,9 @@
         "inspection"
       ],
       "priority": "P3-context",
-      "status": "context_reviewed_db_corrected_live_pending",
-      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md"
+      "status": "context_reviewed_db_corrected_live_verified",
+      "evidence": "docs/seo/p3-context-batch4-review-2026-12-08.md",
+      "liveEvidence": "docs/seo/inspection-claim-live-qa-p3-batch4-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/caterpillar-g3512e-natural-gas-generator-1250kva-1000kw-brand-new",
@@ -1349,8 +1358,8 @@
   "contextReview": {
     "correctedDb": 104,
     "reviewedNoChange": 11,
-    "liveVerified": 95,
-    "liveVerificationPending": 9,
+    "liveVerified": 104,
+    "liveVerificationPending": 0,
     "remainingContextReview": 8,
     "remainingPriority1": 0,
     "remainingPriority2": 0
