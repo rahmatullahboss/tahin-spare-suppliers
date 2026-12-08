@@ -1,0 +1,76 @@
+{
+  "corrected": [
+    {
+      "id": "bf44a549-6444-479c-a2da-4b85010ede5f",
+      "slug": "caterpillar-g3512e-natural-gas-generator-1250kva-1000kw-brand-new",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "efed717c233eb456e3e6f1460810c4c5",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "19004273-b406-4526-bfba-487e52c87c5e",
+      "slug": "komatsu-6m170b-1-diesel-generator-650-kva",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "05cc95133bd9149a9e8aceab1bda7c46",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    },
+    {
+      "id": "5b430916-d6fd-4e9a-90d7-2544c49120ad",
+      "slug": "mitsubishi-s12a2-mtk-830ps-marine-diesel-engine-japan-for-sale",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "5a618a5a4c66bcbeff6443ca9219cb2c",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "2da0e7bf-8931-41c5-99b1-2ce34b713af4",
+      "slug": "mitsubishi-s6b3f-mtk2-590hp-marine-engine-gearbox",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "9587e4994929ff6a2b117cf6b68f00aa",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "94da83ae-64d6-4b97-9abb-2a7c0c261021",
+      "slug": "used-wartsila-12v200-diesel-generator-set-2100-kw-1200-rpm",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "aa44a5eb58a8f85115681c691ae6994c",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "3ec77974-3335-4b35-a52f-6a6b152f32f6",
+      "slug": "used-yanmar-6gx-et-520hp-marine-diesel-engine-with-gearbox",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "3b680a4970b8d782bc19944c5c351abf",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "d76013dd-7377-48dc-bd80-cab6c15dba94",
+      "slug": "yanmar-s165l-en-500kva-marine-generator",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "47969cade5dfecd60e54d80e21df40a6",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": false
+    },
+    {
+      "id": "dc3c96c0-081d-428d-b33e-fa1a09fb61c7",
+      "slug": "yanmar-s165l-sn-450kva-marine-generator",
+      "updated_at": "2026-12-08 09:09:59.252553+00",
+      "body_md5": "08ec2d83f7b3d732c88bd4ec9557ce33",
+      "exact_replacement_readback": true,
+      "identity_stock_condition_preserved": true,
+      "technical_specifications_preserved": true
+    }
+  ]
+}
