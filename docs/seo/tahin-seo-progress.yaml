@@ -173,6 +173,8 @@ index_recovery_20261205:
     ctr_brand_buyer_intent_live_acceptance: pass_3_of_3
     turbocharger_internal_linking_pilot: docs/seo/turbocharger-internal-linking-pilot-2026-12-08.md
     turbocharger_internal_linking_live_acceptance: pending
+    turbocharger_diagram_guide: docs/seo/turbocharger-diagram-guide-2026-12-08.md
+    turbocharger_diagram_guide_live_acceptance: pending
     residual_title_claim_http_checks: 84
     residual_title_claim_additional_ex_stock_listing: 1
     historical_5xx_recheck_20261208: docs/seo/gsc-historical-5xx-recheck-2026-12-08.json
