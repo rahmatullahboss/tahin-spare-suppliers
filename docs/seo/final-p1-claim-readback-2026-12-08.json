@@ -1,0 +1,92 @@
+[
+  {
+    "id": "19251000-4f7b-45b4-b15c-beccfd6911e7",
+    "slug": "hagglunds-motor-mb-84-3800-for-sale",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "27fed8795ac5f2b2d95343d2c43f671a",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "68eb1dcb-fc55-4d6d-ba76-ee24fd614b61",
+    "slug": "kyokuto-40x3-4mss-genuine-marine-distillate-pump",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "f295bfdde94b23ad79ea366cb9faae14",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "27e4fd13-e297-43b3-96f4-1e30e2cd9064",
+    "slug": "macgregor-hagglunds-hydraulic-motor-188-1221-801-b",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "03a4a2327969746bdbfebf3ef549f5cc",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "ee898c34-32ba-4342-87d5-01ae94d62ae0",
+    "slug": "macgregor-hagglunds-hydraulic-motor-389-3916-801-a",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "ccaec04c190918b7808a49ac5c098d5c",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "bafeea72-b075-4757-8323-6c3e2f747d83",
+    "slug": "man-b-w-70mc-marine-engine-spare-parts",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "0d0c3652d5bc3898b4289f4be92b39e4",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "671d0120-9ddc-46f8-9e4f-0d64e1435682",
+    "slug": "man-b-w-l35mc-marine-engine-spare-parts-liner-head",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "31480592fcf8210a14031f67ce02895d",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "d336b0a6-2bdd-4260-9e10-48bf71dfb981",
+    "slug": "man-b-w-s50mc-marine-engine-spare-parts",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "afa24a29972239d685534d557bf8057b",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "107101c0-e13e-4329-aa3e-e89674cf5ebd",
+    "slug": "self-starting-motor-for-yanmar-n18-n121",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "6f54a278294726b7f7c90fe0ef54aa62",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  },
+  {
+    "id": "9020b7f8-83f0-466d-a927-0fbdfbb8210f",
+    "slug": "yanmar-6n330l-sv-marine-engine-spare-parts",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "e1b8cea110786da961cc5bf7a5783c9b",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": false
+  },
+  {
+    "id": "080298bb-6522-4e4f-91e4-d536cc4a76e9",
+    "slug": "yanmar-s165-marine-engine-crankshaft-std",
+    "updated_at": "2026-12-08 03:52:44.345104+00",
+    "body_md5": "ffce016e4b4228d4cb7918672cedaf95",
+    "exact_replacement_readback": true,
+    "identity_stock_condition_preserved": true,
+    "technical_specifications_preserved": true
+  }
+]

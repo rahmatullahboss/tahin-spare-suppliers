@@ -743,7 +743,8 @@
         "overhaul"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/macgregor-hagglunds-hydraulic-motor-389-3916-801-a",
@@ -753,7 +754,8 @@
         "overhaul"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/tsuji-crane-gearbox-sumitomo-cphfl-150a-qs-107",
@@ -1039,7 +1041,8 @@
         "inspected"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/self-starting-motor-for-yanmar-n18-n121",
@@ -1050,7 +1053,8 @@
         "inspection"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/yanmar-6n330l-sv-marine-engine-spare-parts",
@@ -1060,7 +1064,8 @@
         "immediate export"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/sulzer-rnd90m-marine-cylinder-liner",
@@ -1103,7 +1108,8 @@
         "immediate export"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/man-b-w-70mc-marine-engine-spare-parts",
@@ -1112,7 +1118,8 @@
         "immediate export"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/man-b-w-l35mc-marine-engine-spare-parts-liner-head",
@@ -1121,7 +1128,8 @@
         "immediate dispatch"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/man-bw-l45gfca-marine-cylinder-liner",
@@ -1220,7 +1228,8 @@
         "immediate export"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     },
     {
       "url": "https://tahinspare.com/products/hagglunds-motor-mb-84-3800-for-sale",
@@ -1229,14 +1238,15 @@
         "in stock"
       ],
       "priority": "P1",
-      "status": "context_review_pending"
+      "status": "context_reviewed_db_corrected_live_pending",
+      "evidence": "docs/seo/final-p1-claim-review-2026-12-08.md"
     }
   ],
   "contextReview": {
-    "correctedDb": 48,
+    "correctedDb": 58,
     "liveVerified": 48,
-    "liveVerificationPending": 0,
-    "remainingContextReview": 75,
-    "remainingPriority1": 10
+    "liveVerificationPending": 10,
+    "remainingContextReview": 65,
+    "remainingPriority1": 0
   }
 }
