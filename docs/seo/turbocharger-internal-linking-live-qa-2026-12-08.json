@@ -1,0 +1,143 @@
+{
+  "commit": "59a1922afaceffc134cbeba80c8effb833167ba9",
+  "deployRun": 48062360048,
+  "observedDate": "2026-12-08",
+  "cats": [
+    {
+      "path": "/category/turbocharger",
+      "status": 200,
+      "canonical": true,
+      "h1": true,
+      "rfq": true,
+      "productCount": 12,
+      "guide": true
+    },
+    {
+      "path": "/category/turbocharger?page=2",
+      "status": 200,
+      "canonical": true,
+      "h1": true,
+      "rfq": true,
+      "productCount": 1,
+      "guide": true
+    }
+  ],
+  "results": [
+    {
+      "path": "/products/niigata-napier-na45gal-turbo-blower-marine-turbocharger",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/holset-kbb-r3-2-exhaust-gas-turbocharger-made-in-germany",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/mitsui-man-na48-exhaust-gas-turbocharger-marine-turbo",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/ihi-110-exhaust-gas-turbocharger-b8s00ur4029u",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/ihi-ru110-1a-turbocharger-clc7sa00ulr45q48f",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/ihi-bbc-vtr-201-2-exhaust-gas-turbocharger",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/ihi-ishikawajima-harima-exhaust-gas-turbocharger-rh228-5",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/used-mitsubishi-met53sd-marine-turbocharger",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/man-b-w-exhaust-gas-turbocharger-nr-26-182-used",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/holset-kbb-turbocharger-h3-available-at-tahin-spare-suppliers-for-sale",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/bbc-brown-boveri-turbocharger-rr212-6h",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    },
+    {
+      "path": "/products/bbc-brown-boveri-turbocharger-vtr-320n-tahin-spare-suppliers",
+      "status": 200,
+      "section": true,
+      "guide": true,
+      "category": true,
+      "canonical": true
+    }
+  ],
+  "article": {
+    "status": 200,
+    "canonical": true,
+    "examples": 5,
+    "category": true
+  },
+  "negative": {
+    "status": 200,
+    "canonical": true,
+    "noSection": true
+  },
+  "passed": true
+}

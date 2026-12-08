@@ -496,3 +496,23 @@ test("turbocharger category and product guidance reinforce the existing canonica
   assert.match(guide, /href="\/products\/bbc-brown-boveri-turbocharger-vtr-320n-tahin-spare-suppliers"/);
   assert.doesNotMatch(directory, /"turbocharger"/);
 });
+
+test("marine turbocharger guide answers diagram intent without creating another canonical page", async () => {
+  const guide = await source("src/pages/blog/how-to-identify-marine-turbocharger.astro");
+  const layout = await source("src/components/blog/StaticBlogArticle.astro");
+  assert.match(guide, /const canonicalPath = "\/blog\/how-to-identify-marine-turbocharger"/);
+  assert.match(guide, /metaTitle="Marine Turbocharger Diagram & Identification Guide/);
+  assert.match(guide, /role="img" aria-labelledby="turbo-flow-title turbo-flow-desc"/);
+  assert.match(guide, /<title id="turbo-flow-title">/);
+  assert.match(guide, /<desc id="turbo-flow-desc">/);
+  assert.match(guide, /Fresh air inlet/);
+  assert.match(guide, /Engine exhaust inlet/);
+  assert.match(guide, /Compressed air/);
+  assert.match(guide, /Exhaust outlet/);
+  assert.match(guide, /Functional schematic — not to scale/);
+  assert.match(guide, /not a manufacturer drawing or a service procedure/);
+  assert.match(guide, /modifiedDate="2026-12-08"/);
+  assert.match(layout, /modifiedDate = publishedDate/);
+  assert.match(layout, /"datePublished": publishedDate/);
+  assert.match(layout, /"dateModified": modifiedDate/);
+});
