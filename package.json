@@ -18,7 +18,8 @@
     "seo:recovery-inspect": "node scripts/seo-recovery-inspect.mjs",
     "search-console:auth": "node scripts/search-console-auth.mjs",
     "search-console:mcp": "node scripts/search-console-mcp.mjs",
-    "search-console:audit": "node scripts/search-console-audit.mjs"
+    "search-console:audit": "node scripts/search-console-audit.mjs",
+    "seo:buyer-links": "node scripts/seo-buyer-links.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.1.7",
