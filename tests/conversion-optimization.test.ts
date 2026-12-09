@@ -86,3 +86,13 @@ test("enquiry conversion is emitted after persistence and optional tracking cann
   assert.match(page, /if \(res\.ok\)[\s\S]*res\.json\(\)\.catch\(\(\) => null\)[\s\S]*if \(isAcceptedEnquiryLead\(result\)\)[\s\S]*try \{[\s\S]*generate_lead[\s\S]*\} catch \{[\s\S]*statusEl\.className = 'form-status success'/);
   assert.match(page, /submitting = false;\s*submitBtn\.disabled = false/);
 });
+
+test("contact conversion uses the shared persisted-lead contract and excludes honeypots", async () => {
+  const [api,page] = await Promise.all([source("src/pages/api/contact.ts"),source("src/pages/contact.astro")]);
+  assert.match(api, /if \(gotcha\) \{\s*return Response\.json\(\{ ok: true, leadAccepted: false \}\)/);
+  assert.match(api, /await sql\.query\([\s\S]*INSERT INTO contact_messages[\s\S]*return Response\.json\(\{ ok: true, leadAccepted: true, notificationSent \}\)/);
+  assert.match(page, /import \{ isAcceptedEnquiryLead \} from '..\/lib\/enquiry-conversion'/);
+  assert.match(page, /if \(submitting\) return;\s*submitting = true/);
+  assert.match(page, /if \(res\.ok\)[\s\S]*res\.json\(\)\.catch\(\(\) => null\)[\s\S]*if \(isAcceptedEnquiryLead\(result\)\)[\s\S]*try \{[\s\S]*generate_lead[\s\S]*website_contact[\s\S]*\} catch \{[\s\S]*statusEl\.className = 'form-status success'/);
+  assert.match(page, /submitting = false;\s*submitBtn\.disabled = false/);
+});

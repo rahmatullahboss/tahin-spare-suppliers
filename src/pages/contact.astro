@@ -83,13 +83,18 @@ import { BUSINESS_PROFILE } from '../lib/business-profile';
 </MainLayout>
 
 <script>
+  import { isAcceptedEnquiryLead } from '../lib/enquiry-conversion';
+
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const statusEl = document.getElementById('contact-form-status') as HTMLElement;
   const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement;
   const analyticsWindow = window as Window & { gtag?: (...args: unknown[]) => void };
+  let submitting = false;
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    submitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
     statusEl.className = 'form-status';
@@ -103,9 +108,16 @@ import { BUSINESS_PROFILE } from '../lib/business-profile';
       });
 
       if (res.ok) {
-        analyticsWindow.gtag?.('event', 'generate_lead', {
-          lead_source: 'website_contact'
-        });
+        const result: unknown = await res.json().catch(() => null);
+        if (isAcceptedEnquiryLead(result)) {
+          try {
+            analyticsWindow.gtag?.('event', 'generate_lead', {
+              lead_source: 'website_contact'
+            });
+          } catch {
+            // Optional tracking cannot invalidate a saved contact message.
+          }
+        }
         statusEl.textContent = 'Your message has been sent successfully! Our team will review it and respond using the contact details you provided.';
         statusEl.className = 'form-status success';
         form.reset();
@@ -118,6 +130,7 @@ import { BUSINESS_PROFILE } from '../lib/business-profile';
       statusEl.className = 'form-status error';
     }
 
+    submitting = false;
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send Message';
   });
