@@ -198,7 +198,9 @@ index_recovery_20261205:
     historical_index_reinspection_discovered: 10
     historical_index_reinspection_crawled: 8
     sitemap_article_freshness: docs/seo/sitemap-article-freshness-2026-12-09.md
-    sitemap_article_freshness_live_acceptance: pending
+    sitemap_article_freshness_live_acceptance: pass_5_of_5
+    sitemap_post_deploy_technical_scan: pass_222_of_222
+    sitemap_post_deploy_live_receipt: docs/seo/sitemap-article-freshness-live-qa-2026-12-09.json
     google_sitemap_last_download_20261209: 2026-12-02T13:20:36.308Z
     google_sitemap_reported_submitted_20261209: 205
     google_sitemap_reported_warnings_20261209: 4
