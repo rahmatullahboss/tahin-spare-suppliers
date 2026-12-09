@@ -54,9 +54,17 @@ test("product admin uses the canonical managed brand list", async () => {
 
   assert.match(productsAdmin, /listBrands\(env\)/);
   assert.match(productsAdmin, /brands=\{brands\}/);
-  assert.match(editor, /data-brand list="brand-options"/);
-  assert.match(editor, /<datalist id="brand-options">/);
+  assert.match(editor, /data-brand role="combobox"/);
+  assert.match(editor, /role="listbox" aria-label="Brands"/);
+  assert.doesNotMatch(editor, /<datalist id="brand-options">/);
   assert.match(editor, /brands\.map/);
+  assert.match(editor, /\+ Add New Brand:/);
+  assert.match(editor, /brandSearchKey\(name\)\.includes\(key\)/);
+  assert.match(editor, /brandSearchKey\(name\) === brandSearchKey\(brandInput\.value\)/);
+  assert.match(editor, /saved\?\.item\?\.brand/);
+  assert.match(editor, /brandOptions\.addEventListener\("click"/);
+  assert.match(editor, /event\.key === "ArrowDown"/);
+  assert.match(editor, /\[data-brand-options\]\[hidden\] \{ display: none; \}/);
   assert.match(editor, /New names are added to the canonical brand list on save/);
   assert.match(editor, /href="\/admin\/brands"/);
 });
