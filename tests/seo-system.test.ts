@@ -564,3 +564,26 @@ test("buyer links follow multiple category assignments, deduplicate and exclude 
   const gearbox = await source("src/pages/blog/marine-gearbox-identification-checklist.astro");
   assert.match(gearbox, /href="\/products\/daihatsu-dra-3l-reversible-reduction-gearbox-marine"/);
 });
+
+test("static buying guide sitemap dates match article metadata and deleted posts are excluded", async () => {
+  const sitemap = await source("src/pages/sitemap.xml.ts");
+  const shared = await source("src/components/blog/StaticBlogArticle.astro");
+  const dates = {
+  "marine-spare-parts-identification-checklist": "2026-12-08",
+  "how-to-identify-marine-turbocharger": "2026-12-08",
+  "marine-gearbox-identification-checklist": "2026-12-08",
+  "marine-hydraulic-power-unit-hpu-quote-checklist": "2026-09-20",
+  "reconditioned-marine-engine-buying-checklist": "2026-12-08"
+};
+  for (const [slug, date] of Object.entries(dates)) {
+    const article = await source(`src/pages/blog/${slug}.astro`);
+    const configured = article.match(/modifiedDate="(\d{4}-\d{2}-\d{2})"/)?.[1]
+      ?? article.match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/)?.[1]
+      ?? shared.match(/publishedDate = "(\d{4}-\d{2}-\d{2})"/)?.[1];
+    assert.equal(configured, date);
+    assert.ok(sitemap.includes(`{ url: "/blog/${slug}", lastmod: "${date}" }`));
+  }
+  assert.match(sitemap, /\[\.\.\.dynamicPages, \.\.\.STATIC_PAGES\]\.forEach/);
+  const snapshot = await source("src/lib/server/sitemap-data.ts");
+  assert.match(snapshot, /FROM blog_posts WHERE deleted_at IS NULL ORDER BY/);
+});
