@@ -1,0 +1,7 @@
+# Index recovery and enquiry acceptance — 2026-12-09
+
+PR #72 master d0f80d7a1f501a65f9726c76931a8f1969f8c154, deployment run 48236068293: Verify, Deployment credentials and Deploy production all success.
+
+Production HTTP acceptance: homepage and enquiry page 200; rendered HTML contains leadAccepted and generate_lead. Honeypot-only request returned 200 {"ok":true,"leadAccepted":false}; empty form returned 400 required-fields error. Neither request is a valid customer lead; no real positive submission or email notification was triggered by these negative tests, and no positive DB persistence or GA4 event reception was tested. GA4 runtime tag still absent. Source tests 2/2 and PR CI success. Actual analytics configuration and positive event measurement remain pending.
+
+Read-only GSC reinspection: all 50 historical non-indexed URLs from December 5 inspected in four bounded batches, zero API errors. Four indexed (Daihatsu DK-20, Caterpillar 3512B DITA, Daihatsu DK-32, MAN B&W 5L16/24), canonical equals inspected URL and successful crawl dated Dec 8–9 UTC. Remaining: 19 historical server errors with unchanged August crawl dates, 9 unknown to Google, 10 discovered not indexed, 8 crawled not indexed. This supersedes the earlier timed-out attempt. Full site indexing count is not inferred from this targeted subset. No repeated indexing submission, no causal ranking claim. Latest prior full public sitemap crawl 220/220 HTTP 200. Continue evidence-based recrawl monitoring rather than repeatedly editing recently changed content. Browser visual QA remains blocked.
