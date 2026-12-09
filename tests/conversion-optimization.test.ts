@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+import { isAcceptedEnquiryLead } from "../src/lib/enquiry-conversion.ts";
 import { getCategoryBuyingGuidance } from "../src/lib/category-buying-guidance.ts";
 
 const source = async (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
@@ -68,4 +69,20 @@ test("enquiry keeps product and brand prefill plus successful GA lead tracking w
   assert.match(enquiryPage, /if \(res\.ok\)[\s\S]*generate_lead/);
   assert.doesNotMatch(enquiryPage, /enquiry-context-card/);
   assert.doesNotMatch(enquiryPage, /data-enquiry-context/);
+});
+
+test("lead tracking requires explicit persisted acceptance, not a successful HTTP status alone", () => {
+  assert.equal(isAcceptedEnquiryLead({ok:true,leadAccepted:true,notificationSent:false}), true);
+  assert.equal(isAcceptedEnquiryLead({ok:true,leadAccepted:true,notificationSent:true}), true);
+  for (const value of [null, undefined, [], "", {ok:true}, {ok:true,leadAccepted:false}, {ok:false,leadAccepted:true}, {ok:true,leadAccepted:"true"}]) {
+    assert.equal(isAcceptedEnquiryLead(value), false);
+  }
+});
+test("enquiry conversion is emitted after persistence and optional tracking cannot fail the success flow", async () => {
+  const [api,page] = await Promise.all([source("src/pages/api/enquiry.ts"),source("src/pages/enquiry.astro")]);
+  assert.match(api, /if \(gotcha\) \{\s*return Response\.json\(\{ ok: true, leadAccepted: false \}\)/);
+  assert.match(api, /await sql\.query\([\s\S]*INSERT INTO enquiries[\s\S]*return Response\.json\(\{ ok: true, leadAccepted: true, notificationSent \}\)/);
+  assert.match(page, /if \(submitting\) return;\s*submitting = true/);
+  assert.match(page, /if \(res\.ok\)[\s\S]*res\.json\(\)\.catch\(\(\) => null\)[\s\S]*if \(isAcceptedEnquiryLead\(result\)\)[\s\S]*try \{[\s\S]*generate_lead[\s\S]*\} catch \{[\s\S]*statusEl\.className = 'form-status success'/);
+  assert.match(page, /submitting = false;\s*submitBtn\.disabled = false/);
 });

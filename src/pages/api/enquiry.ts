@@ -12,7 +12,7 @@ export const POST: APIRoute = async (context) => {
 
     const gotcha = formData.get("_gotcha");
     if (gotcha) {
-      return Response.json({ ok: true });
+      return Response.json({ ok: true, leadAccepted: false });
     }
 
     const name = formData.get("name")?.toString().trim() ?? "";
@@ -92,7 +92,7 @@ export const POST: APIRoute = async (context) => {
       }
     }
 
-    return Response.json({ ok: true, notificationSent });
+    return Response.json({ ok: true, leadAccepted: true, notificationSent });
   } catch (error) {
     console.error("Enquiry submission failed:", error);
     return Response.json(

@@ -1,0 +1,71 @@
+{
+  "technical": {
+    "generatedAt": "2026-12-09T02:57:31.290Z",
+    "baseUrl": "https://tahinspare.com",
+    "source": "public production crawl; no GA4/Search Console/Bing API data queried",
+    "userAgent": "TahinSEOProductionMonitor/1.0",
+    "crawlerIdentityVerified": false,
+    "endpoints": {
+      "homepageStatus": 200,
+      "sitemapStatus": 200,
+      "robotsStatus": 200,
+      "indexNowKeyStatus": 200
+    },
+    "measurement": {
+      "ga4RuntimeTagConfigured": false,
+      "googleVerificationConfigured": false,
+      "bingVerificationConfigured": false,
+      "indexNowKeyStatus": 200
+    },
+    "sitemap": {
+      "urlCount": 220,
+      "byType": {
+        "static": 11,
+        "blog": 5,
+        "product": 142,
+        "category": 11,
+        "brand": 51
+      },
+      "non200Count": 0,
+      "noindexCount": 0,
+      "canonicalMismatchCount": 0,
+      "missingCanonicalCount": 0,
+      "offCanonicalHostCount": 0,
+      "fetchErrorCount": 0,
+      "duplicateCount": 0,
+      "nonHtmlProductCount": 0
+    },
+    "anomalies": {
+      "non200": [],
+      "noindexInSitemap": [],
+      "canonicalMismatch": [],
+      "missingCanonical": [],
+      "offCanonicalHost": [],
+      "fetchErrors": [],
+      "duplicateSitemapUrls": [],
+      "nonHtmlProducts": []
+    },
+    "critical": {
+      "homepageUnavailable": false,
+      "sitemapUnavailable": false,
+      "sitemapEmpty": false,
+      "robotsUnavailable": false,
+      "duplicateSitemapUrls": 0,
+      "non200InSitemap": 0,
+      "noindexInSitemap": 0,
+      "canonicalMismatch": 0,
+      "missingCanonical": 0,
+      "offCanonicalHost": 0,
+      "fetchErrors": 0,
+      "nonHtmlProducts": 0
+    },
+    "healthy": true
+  },
+  "claims": {
+    "total": 142,
+    "scanned": 142,
+    "candidateCount": 116,
+    "complete": true,
+    "errors": []
+  }
+}
