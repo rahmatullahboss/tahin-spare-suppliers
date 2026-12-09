@@ -96,13 +96,14 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
             </div>
             <div class="field-row">
               <div class="field">
-                <label>Brand</label>
-                <input type="text" name="brand" placeholder="Select or type a new brand" data-brand list="brand-options" />
-                <datalist id="brand-options">
-                  {brands.map((brand) => (
-                    <option value={brand.name}></option>
-                  ))}
-                </datalist>
+                <label for="product-brand">Brand</label>
+                <div class="brand-picker" data-brand-picker>
+                  <div class="brand-picker-input">
+                    <input id="product-brand" type="text" name="brand" placeholder="Search or type a new brand" data-brand role="combobox" aria-autocomplete="list" aria-controls="brand-options" aria-expanded="false" autocomplete="off" spellcheck="false" />
+                    <button type="button" data-brand-toggle aria-label="Show all brands" aria-controls="brand-options" aria-expanded="false">▾</button>
+                  </div>
+                  <div id="brand-options" role="listbox" aria-label="Brands" data-brand-options hidden></div>
+                </div>
                 <small class="field-hint">New names are added to the canonical brand list on save. <a href="/admin/brands">Manage brand names & logos</a></small>
               </div>
               <div class="field">
@@ -223,7 +224,7 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
   </div>
 </section>
 
-<script define:vars={{ type, itemLabel, subcategories, categoryOptions }}>
+<script define:vars={{ type, itemLabel, subcategories, categoryOptions, brands }}>
   const editor = document.querySelector(`[data-content-editor][data-type="${type}"]`);
 
   if (editor) {
@@ -253,6 +254,107 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
     const searchInput = editor.querySelector("[data-search]");
     const additionalCategoriesEl = editor.querySelector("[data-additional-categories]");
     const additionalCategoryAddBtn = editor.querySelector("[data-additional-category-add]");
+    const brandPicker = editor.querySelector("[data-brand-picker]");
+    const brandInput = editor.querySelector("[data-brand]");
+    const brandOptions = editor.querySelector("[data-brand-options]");
+    const brandToggle = editor.querySelector("[data-brand-toggle]");
+    let brandNames = brands.map((brand) => brand.name);
+    let activeBrandIndex = -1;
+    const brandSearchKey = (name) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+    const closeBrands = () => {
+      if (!brandOptions) return;
+      brandOptions.hidden = true;
+      brandInput.setAttribute("aria-expanded", "false");
+      brandToggle.setAttribute("aria-expanded", "false");
+      brandInput.removeAttribute("aria-activedescendant");
+      activeBrandIndex = -1;
+    };
+    const selectBrand = (name) => {
+      brandInput.value = name;
+      brandInput.dispatchEvent(new Event("change", { bubbles: true }));
+      closeBrands();
+    };
+    const showBrands = (showAll = false) => {
+      if (!brandOptions) return;
+      const typed = brandInput.value.trim();
+      const key = brandSearchKey(typed);
+      const matches = brandNames.filter((name) => showAll || brandSearchKey(name).includes(key));
+      const exact = brandNames.some((name) => brandSearchKey(name) === key);
+      brandOptions.replaceChildren();
+      activeBrandIndex = -1;
+      brandInput.removeAttribute("aria-activedescendant");
+      const appendOption = (name, isNew = false) => {
+        const option = document.createElement("div");
+        option.id = `brand-option-${brandOptions.children.length}`;
+        option.setAttribute("role", "option");
+        option.setAttribute("aria-selected", "false");
+        option.dataset.brandValue = name;
+        option.textContent = isNew ? `+ Add New Brand: ${name}` : name;
+        if (isNew) option.classList.add("brand-new-option");
+        brandOptions.append(option);
+      };
+      matches.forEach((name) => appendOption(name));
+      if (typed && !exact) appendOption(typed, true);
+      if (!brandOptions.children.length) {
+        const empty = document.createElement("div");
+        empty.className = "brand-empty";
+        empty.textContent = "No brands yet. Type a new brand name.";
+        brandOptions.append(empty);
+      }
+      brandOptions.hidden = false;
+      brandOptions.scrollTop = 0;
+      brandInput.setAttribute("aria-expanded", "true");
+      brandToggle.setAttribute("aria-expanded", "true");
+    };
+    const normalizeSelectedBrand = () => {
+      if (!brandInput) return;
+      const exact = brandNames.find((name) => brandSearchKey(name) === brandSearchKey(brandInput.value));
+      if (exact) brandInput.value = exact;
+    };
+    if (brandPicker && brandInput && brandOptions && brandToggle) {
+      brandInput.addEventListener("focus", () => showBrands(true));
+      brandInput.addEventListener("click", () => { if (brandOptions.hidden) showBrands(true); });
+      brandInput.addEventListener("input", () => showBrands());
+      brandToggle.addEventListener("click", () => {
+        if (brandOptions.hidden) showBrands(true);
+        else closeBrands();
+      });
+      brandOptions.addEventListener("mousedown", (event) => event.preventDefault());
+      brandOptions.addEventListener("click", (event) => {
+        const option = event.target.closest("[data-brand-value]");
+        if (option) selectBrand(option.dataset.brandValue);
+      });
+      brandInput.addEventListener("keydown", (event) => {
+        if (event.isComposing) return;
+        if (event.key === "Escape") { closeBrands(); return; }
+        if (event.key === "Tab") { normalizeSelectedBrand(); closeBrands(); return; }
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          if (brandOptions.hidden) showBrands(true);
+          const options = [...brandOptions.querySelectorAll("[data-brand-value]")];
+          if (!options.length) return;
+          activeBrandIndex = event.key === "ArrowDown"
+            ? (activeBrandIndex + 1) % options.length
+            : (activeBrandIndex <= 0 ? options.length - 1 : activeBrandIndex - 1);
+          options.forEach((option, index) => option.setAttribute("aria-selected", String(index === activeBrandIndex)));
+          const active = options[activeBrandIndex];
+          brandInput.setAttribute("aria-activedescendant", active.id);
+          active.scrollIntoView({ block: "nearest" });
+        } else if (event.key === "Enter" && !brandOptions.hidden) {
+          event.preventDefault();
+          const active = brandOptions.querySelector('[aria-selected="true"]');
+          if (active) selectBrand(active.dataset.brandValue);
+          else { normalizeSelectedBrand(); closeBrands(); }
+        }
+      });
+      document.addEventListener("pointerdown", (event) => {
+        if (!brandPicker.contains(event.target)) { normalizeSelectedBrand(); closeBrands(); }
+      });
+      brandPicker.addEventListener("focusout", (event) => {
+        if (event.relatedTarget && !brandPicker.contains(event.relatedTarget)) { normalizeSelectedBrand(); closeBrands(); }
+      });
+      form.addEventListener("submit", normalizeSelectedBrand);
+    }
     let selectedFile = null;
     let selectedPreviewUrl = "";
     let existingImageUrl = "";
@@ -407,6 +509,7 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
 
     const resetForm = () => {
       form.reset();
+      closeBrands();
       const tiptapWrapper = editor.querySelector("[data-tiptap-wrapper]");
       const tiptapEditor = tiptapWrapper?.__tiptapEditor;
       if (tiptapEditor) {
@@ -458,6 +561,7 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
         renderAdditionalCategories(Array.isArray(item.additionalCategories) ? item.additionalCategories : []);
         const brandEl = editor.querySelector("[data-brand]");
         if (brandEl) brandEl.value = item.brand || '';
+        closeBrands();
         const modelEl = editor.querySelector("[data-model]");
         if (modelEl) modelEl.value = item.model_number || '';
         const partNumberEl = editor.querySelector("[data-part-number]");
@@ -1050,6 +1154,13 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
         if (imageInput) { imageInput.value = ""; }
         if (uploadStatus) uploadStatus.textContent = "";
         statusEl.textContent = "✓ Saved successfully";
+        if (brandInput) {
+          const saved = await response.json().catch(() => null);
+          const savedBrand = saved?.item?.brand;
+          if (typeof savedBrand === "string" && savedBrand && !brandNames.some((name) => brandSearchKey(name) === brandSearchKey(savedBrand))) {
+            brandNames = [...brandNames, savedBrand].sort((a, b) => a.localeCompare(b));
+          }
+        }
         await loadItems();
         resetForm();
       } catch (error) {
@@ -1106,6 +1217,18 @@ const categoryOptions = categories.length > 0 ? categories : mergeCategories();
 </script>
 
 <style is:global>
+  .admin-main .brand-picker { min-width: 0; }
+  .admin-main .brand-picker-input { display: flex; align-items: stretch; position: relative; }
+  .admin-main .brand-picker-input input { padding-right: 2.8rem; min-width: 0; }
+  .admin-main .brand-picker-input button { position: absolute; right: 0; top: 0; bottom: 0; width: 2.7rem; border: 0; background: transparent; color: #334155; cursor: pointer; font-size: 1.1rem; }
+  .admin-main .brand-picker-input button:focus-visible { outline: 2px solid #d97706; outline-offset: -3px; }
+  .admin-main [data-brand-options] { max-height: 13rem; overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid #cbd5e1; border-radius: .5rem; margin-top: .25rem; }
+  .admin-main [data-brand-options][hidden] { display: none; }
+  .admin-main [data-brand-options] [role="option"], .admin-main .brand-empty { padding: .7rem .75rem; min-height: 44px; box-sizing: border-box; overflow-wrap: anywhere; font-size: .9rem; }
+  .admin-main [data-brand-options] [role="option"] { cursor: pointer; border-bottom: 1px solid #f1f5f9; color: #1e293b; }
+  .admin-main [data-brand-options] [role="option"]:hover, .admin-main [data-brand-options] [aria-selected="true"] { background: #fff7ed; }
+  .admin-main .brand-new-option { font-weight: 600; }
+  .admin-main .brand-empty { color: #64748b; }
   .admin-main .product-quality-review { background: #fffbeb; border: 1px solid #e5c67c; color: #78350f; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: .85rem; }
   .admin-main .product-quality-review p { margin: 5px 0; }
   .admin-main .product-quality-review ul { padding-left: 20px; margin: 8px 0 0; }
