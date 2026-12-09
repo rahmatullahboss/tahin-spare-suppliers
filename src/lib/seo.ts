@@ -284,6 +284,11 @@ const CATEGORY_BUYER_GUIDES: Readonly<Record<string, CategoryBuyerGuide>> = Obje
     title: "Marine turbocharger identification guide",
     prompt: "Not sure which turbocharger or component fits?"
   },
+  "marine-pump": {
+    href: "/blog/marine-spare-parts-identification-checklist",
+    title: "Marine equipment and pump component identification checklist",
+    prompt: "Need to identify a pump or replacement component?"
+  },
   "marine-gearbox": {
     href: "/blog/marine-gearbox-identification-checklist",
     title: "Marine gearbox identification checklist",
@@ -312,7 +317,7 @@ export function resolveCategoryBuyerGuide(slug: string): CategoryBuyerGuide | un
 
 
 export function resolveAdditionalProductBuyerLinks(slug: string): { categoryHref: string; categoryLabel: string; heading: string; copy: string; guide: CategoryBuyerGuide } | undefined {
-  if (slug !== "spare-parts" && slug !== "auxiliary-engine") return undefined;
+  if (!["spare-parts", "auxiliary-engine", "marine-pump", "marine-gearbox"].includes(slug)) return undefined;
   const guide = resolveCategoryBuyerGuide(slug);
   if (!guide) return undefined;
   if (slug === "spare-parts") return {
@@ -322,6 +327,20 @@ export function resolveAdditionalProductBuyerLinks(slug: string): { categoryHref
     copy: "Send the equipment model, serial number, exact part reference and quantity for an enquiry. Similar appearance or a shared model family does not establish compatibility.",
     guide
   };
+  if (slug === "marine-pump") return {
+    categoryHref: "/category/marine-pump",
+    categoryLabel: "Browse marine pump and test equipment listings",
+    heading: "Compare marine pump requirements",
+    copy: "For a pump, identify the maker, model, liquid, required flow and head or pressure. For hydraulic power units or fuel-valve test equipment, send the exact equipment reference and relevant pressure and connection requirements. Confirm configuration and current condition before ordering.",
+    guide
+  };
+  if (slug === "marine-gearbox") return {
+    categoryHref: "/category/marine-gearbox",
+    categoryLabel: "Browse marine reduction and reverse gearboxes",
+    heading: "Check gearbox ratio and fitment",
+    copy: "Send the gearbox model, serial number, reduction ratio, input power and RPM, rotation and coupling details. A similar model name or ratio does not establish compatibility.",
+    guide
+  };
   return {
     categoryHref: "/category/auxiliary-engine",
     categoryLabel: "Browse marine auxiliary engine listings",
@@ -329,6 +348,15 @@ export function resolveAdditionalProductBuyerLinks(slug: string): { categoryHref
     copy: "Confirm the exact engine model, serial number, output, RPM, driven equipment and included accessories. Request the offered unit's current condition and any available test evidence.",
     guide
   };
+}
+
+/** Use existing primary and secondary catalogue assignments, deduplicated in order. */
+export function resolveProductBuyerLinkGroups(categorySlugs: readonly string[]) {
+  const unique = [...new Set(categorySlugs)];
+  return unique.flatMap(slug => {
+    const links = resolveAdditionalProductBuyerLinks(slug);
+    return links ? [{ slug, ...links }] : [];
+  });
 }
 
 const LEGACY_PRODUCT_REDIRECTS: Readonly<Record<string, string>> = Object.freeze({

@@ -11,6 +11,7 @@ import {
   resolveCategorySeo,
   resolveCategoryBuyerGuide,
   resolveAdditionalProductBuyerLinks,
+  resolveProductBuyerLinkGroups,
   resolveBrandInventorySeo,
   resolveBrandBuyerSeo,
   resolveLegacyProductRedirect,
@@ -489,7 +490,7 @@ test("turbocharger category and product guidance reinforce the existing canonica
   assert.match(category, /currentCategory\.slug === "turbocharger" \? "Marine Turbochargers"/);
   assert.match(category, /currentCategory\.slug === "turbocharger" && categoryProducts\.length > 0 && currentPage === 1/);
   assert.match(category, /noindex=\{categoryProducts\.length === 0\}/);
-  assert.match(product, /categorySlug === "turbocharger" \? resolveCategoryBuyerGuide\(categorySlug\) : undefined/);
+  assert.match(product, /assignedCategorySlugs\.includes\("turbocharger"\) \? resolveCategoryBuyerGuide\("turbocharger"\) : undefined/);
   assert.match(product, /turbochargerGuide &&/);
   assert.match(product, /href="\/category\/turbocharger">Browse marine turbocharger listings/);
   assert.match(product, /href=\{turbochargerGuide\.href\}/);
@@ -527,14 +528,14 @@ test("spare parts and auxiliary engine buyer links reuse existing category and g
   assert.equal(auxiliary?.categoryHref, "/category/auxiliary-engine");
   assert.equal(auxiliary?.guide.href, "/blog/reconditioned-marine-engine-buying-checklist");
   assert.equal(resolveCategoryBuyerGuide("auxiliary-engine")?.href, auxiliary?.guide.href);
-  for (const slug of ["turbocharger", "marine-pump", "diesel-generator-set", "marine-propulsion-engine", "", "unknown"]) {
+  for (const slug of ["turbocharger", "diesel-generator-set", "marine-propulsion-engine", "", "unknown"]) {
     assert.equal(resolveAdditionalProductBuyerLinks(slug), undefined);
   }
   const product = await source("src/pages/products/[slug].astro");
-  assert.match(product, /resolveAdditionalProductBuyerLinks\(categorySlug\)/);
-  assert.match(product, /additionalBuyerLinks &&/);
-  assert.match(product, /href=\{additionalBuyerLinks\.categoryHref\}/);
-  assert.match(product, /href=\{additionalBuyerLinks\.guide\.href\}/);
+  assert.match(product, /resolveProductBuyerLinkGroups\(assignedCategorySlugs\)/);
+  assert.match(product, /additionalBuyerLinks\.map/);
+  assert.match(product, /href=\{links\.categoryHref\}/);
+  assert.match(product, /href=\{links\.guide\.href\}/);
   const spareGuide = await source("src/pages/blog/marine-spare-parts-identification-checklist.astro");
   const engineGuide = await source("src/pages/blog/reconditioned-marine-engine-buying-checklist.astro");
   assert.match(spareGuide, /href="\/products\/yanmar-n18-genuine-marine-engine-spare-parts"/);
@@ -543,4 +544,23 @@ test("spare parts and auxiliary engine buyer links reuse existing category and g
   assert.match(engineGuide, /href="\/category\/auxiliary-engine"/);
   assert.match(engineGuide, /href="\/products\/cummins-vta28-dm-815hp-marine-engine"/);
   assert.match(engineGuide, /href="\/products\/caterpillar-3512-dita-marine-engine"/);
+});
+
+test("buyer links follow multiple category assignments, deduplicate and exclude unsupported categories", async () => {
+  const groups = resolveProductBuyerLinkGroups(["marine-propulsion-engine", "auxiliary-engine", "auxiliary-engine", "marine-gearbox"]);
+  assert.deepEqual(groups.map(x => x.slug), ["auxiliary-engine", "marine-gearbox"]);
+  assert.equal(groups[0].categoryHref, "/category/auxiliary-engine");
+  assert.equal(groups[1].guide.href, "/blog/marine-gearbox-identification-checklist");
+  const pump = resolveAdditionalProductBuyerLinks("marine-pump");
+  assert.equal(pump?.categoryHref, "/category/marine-pump");
+  assert.equal(pump?.guide.href, "/blog/marine-spare-parts-identification-checklist");
+  assert.deepEqual(resolveProductBuyerLinkGroups(["diesel-generator-set", "unknown"]), []);
+  const page = await source("src/pages/products/[slug].astro");
+  assert.match(page, /product\.additionalCategories \?\? \[\]/);
+  assert.match(page, /additional-buyer-heading-\$\{links\.slug\}/);
+  const guide = await source("src/pages/blog/marine-spare-parts-identification-checklist.astro");
+  assert.match(guide, /href="\/category\/marine-pump"/);
+  assert.match(guide, /href="\/products\/shinko-ghq100-2m-marine-pump-63m3h-40m-head"/);
+  const gearbox = await source("src/pages/blog/marine-gearbox-identification-checklist.astro");
+  assert.match(gearbox, /href="\/products\/daihatsu-dra-3l-reversible-reduction-gearbox-marine"/);
 });
