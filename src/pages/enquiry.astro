@@ -109,13 +109,18 @@ const enquiryContext = requestedProduct
 </MainLayout>
 
 <script>
+  import { isAcceptedEnquiryLead } from '../lib/enquiry-conversion';
+
   const form = document.getElementById('enquiry-form') as HTMLFormElement;
   const statusEl = document.getElementById('form-status') as HTMLElement;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
   const analyticsWindow = window as Window & { gtag?: (...args: unknown[]) => void };
+  let submitting = false;
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    submitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
     statusEl.className = 'form-status';
@@ -129,11 +134,20 @@ const enquiryContext = requestedProduct
       });
 
       if (res.ok) {
-        const equipmentSelect = form.elements.namedItem('equipment') as HTMLSelectElement | null;
-        analyticsWindow.gtag?.('event', 'generate_lead', {
-          lead_source: 'website_enquiry',
-          item_category: equipmentSelect?.value || undefined
-        });
+        // An HTTP success alone is not evidence of a persisted lead.
+        const result: unknown = await res.json().catch(() => null);
+        if (isAcceptedEnquiryLead(result)) {
+          try {
+            const equipmentSelect = form.elements.namedItem('equipment') as HTMLSelectElement | null;
+            const itemCategory = equipmentSelect?.selectedOptions[0]?.value || undefined;
+            analyticsWindow.gtag?.('event', 'generate_lead', {
+              lead_source: 'website_enquiry',
+              item_category: itemCategory
+            });
+          } catch {
+            // Optional analytics must never turn a successful save into a failed enquiry.
+          }
+        }
         statusEl.textContent = '✅ Your enquiry has been sent successfully! Our team will review it and contact you.';
         statusEl.className = 'form-status success';
         form.reset();
@@ -146,6 +160,7 @@ const enquiryContext = requestedProduct
       statusEl.className = 'form-status error';
     }
 
+    submitting = false;
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send Enquiry';
   });

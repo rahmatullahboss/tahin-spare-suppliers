@@ -182,6 +182,13 @@ index_recovery_20261205:
     multi_category_buyer_links_live_acceptance: pass_74_of_74
     multi_category_buyer_links_live_receipt: docs/seo/multi-category-buyer-links-live-qa-2026-12-09.json
     multi_category_buyer_links_regression_command: npm run seo:buyer-links
+    technical_rescan_20261209: docs/seo/technical-rescan-2026-12-09.json
+    technical_rescan_20261209_status: pass_220_of_220
+    claim_rescan_20261209_status: pass_142_of_142_keyword_candidates_116
+    enquiry_conversion_integrity: docs/seo/enquiry-conversion-integrity-2026-12-09.md
+    enquiry_conversion_integrity_live_acceptance: pending
+    ga4_runtime_measurement: blocked_missing_active_measurement_id
+    historical_index_reinspection_20261209: timeout_no_new_result
     residual_title_claim_http_checks: 84
     residual_title_claim_additional_ex_stock_listing: 1
     historical_5xx_recheck_20261208: docs/seo/gsc-historical-5xx-recheck-2026-12-08.json
