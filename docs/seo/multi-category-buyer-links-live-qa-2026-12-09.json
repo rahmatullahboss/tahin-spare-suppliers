@@ -1,0 +1,690 @@
+{
+  "commit": "930ac84d612f3043357f35507885009e4d943bcc",
+  "deployRun": 48212547077,
+  "groups": [
+    {
+      "slug": "spare-parts",
+      "category": {
+        "status": 200,
+        "canonical": true,
+        "guide": true,
+        "count": 41,
+        "expected": 41
+      },
+      "guide": {
+        "status": 200,
+        "canonical": true,
+        "category": true
+      },
+      "rows": [
+        {
+          "path": "/products/daihatsu-8dk-32-nozzle-dl145ue559-fuel-injector",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/diatshu-d618-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/daihatsu-dk-20-genuine-spare-parts-full-stock-worldwide",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/daihatsu-dk-32-marine-engine-genuine-spare-parts-for-sale",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/daihatsu-dl-20-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/daihatsu-dl22-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/daihatsu-ds-22-cylinder-liner-large-stock",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-b-w-5l16-24-genuine-spare-parts-5l-6l",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-bw-5l16-24-used-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-b-w-6l50mc-cylinder-liner-new",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-b-w-70mc-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-bw-k67gf-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-bw-k67gfca-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/bw-k74ef-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-b-w-l35mc-marine-engine-spare-parts-liner-head",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-bw-l45gfca-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-bw-l70mc-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-b-w-s26mc-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/genuine-man-bw-s35mc-liner-piston-ring-sets",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-b-w-s50mc-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-bw-s60-cylinder-liner-new",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/new-man-b-w-s80mc-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/mitsubishi-uec-33ls-cylinder-liner-new",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/mitsubishi-uec-33ls-complete-cylinder-head",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/sulzer-rnd68-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/sulzer-rnd76-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/sulzer-rnd90m-marine-cylinder-liner",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/sulzer-rta62-marine-cylinder-liner-genuine-new",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/wartsila-l20-spare-parts-for-sale",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-6n21al-ev-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-6n330l-sv-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-m200-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-m280-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-m330-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-n18-genuine-marine-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/self-starting-motor-for-yanmar-n18-n121",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-n21-engine-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-nz61-hydraulic-governor-for-sale",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-s165-marine-engine-crankshaft-std",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-s165-overhaul-spare-parts",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/yanmar-t240l-st-marine-diesel-engine-spare",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        }
+      ]
+    },
+    {
+      "slug": "auxiliary-engine",
+      "category": {
+        "status": 200,
+        "canonical": true,
+        "guide": true,
+        "count": 6,
+        "expected": 6
+      },
+      "guide": {
+        "status": 200,
+        "canonical": true,
+        "category": true
+      },
+      "rows": [
+        {
+          "path": "/products/caterpillar-3512-dita-marine-engine",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/caterpillar-c12-marine-diesel-engine-zf-325-1-gearbox",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/cummins-vta28-dm-815hp-marine-engine",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/reconditioned-hino-ef75-marine-engine",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-bw-8l32-40-complete-marine-diesel-engine-3840kw",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/volvo-penta-tamd162c-marine-diesel-engine-for-sale",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        }
+      ]
+    },
+    {
+      "slug": "marine-pump",
+      "category": {
+        "status": 200,
+        "canonical": true,
+        "guide": true,
+        "count": 9,
+        "expected": 9
+      },
+      "guide": {
+        "status": 200,
+        "canonical": true,
+        "category": true
+      },
+      "rows": [
+        {
+          "path": "/products/iop-marine-hpu-1500-high-pressure-hydraulic-pump",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/used-shinko-few-400d-marine-centrifugal-pump",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/marine-vertical-centrifugal-pump-esc-150c-11h-100m3h",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/shinko-ghq100-2m-marine-pump-63m3h-40m-head",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/heishin-volute-pump-uhy-15l-17m3h-5-5kw",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/daiko-pump-cses-1000a-marine-cooling-seawater-pump",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/used-430zj-fuel-valve-test-pump-unit-60mpa",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/kyokuto-40x3-4mss-genuine-marine-distillate-pump",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/hanmi-vtu-2000-fuel-valve-test-device-marine-injector-tester",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        }
+      ]
+    },
+    {
+      "slug": "marine-gearbox",
+      "category": {
+        "status": 200,
+        "canonical": true,
+        "guide": true,
+        "count": 5,
+        "expected": 5
+      },
+      "guide": {
+        "status": 200,
+        "canonical": true,
+        "category": true
+      },
+      "rows": [
+        {
+          "path": "/products/reconditioned-reintjes-marine-gearbox-560kw",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/used-brevo-4516-marine-gearbox",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/daihatsu-dra-3l-reversible-reduction-gearbox-marine",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/used-advance-hc1200-marine-gearbox",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/twin-disc-mg521-marine-reverse-gearbox",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        }
+      ]
+    },
+    {
+      "slug": "turbocharger",
+      "category": {
+        "status": 200,
+        "canonical": true,
+        "guide": true,
+        "count": 13,
+        "expected": 13
+      },
+      "guide": {
+        "status": 200,
+        "canonical": true,
+        "category": true
+      },
+      "rows": [
+        {
+          "path": "/products/niigata-napier-na45gal-turbo-blower-marine-turbocharger",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/holset-kbb-r3-2-exhaust-gas-turbocharger-made-in-germany",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/mitsui-man-na48-exhaust-gas-turbocharger-marine-turbo",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/ihi-110-exhaust-gas-turbocharger-b8s00ur4029u",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/ihi-ru110-1a-turbocharger-clc7sa00ulr45q48f",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/ihi-bbc-vtr160-turbocharger-hzb7r219c-40a-wp31",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/ihi-bbc-vtr-201-2-exhaust-gas-turbocharger",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/ihi-ishikawajima-harima-exhaust-gas-turbocharger-rh228-5",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/used-mitsubishi-met53sd-marine-turbocharger",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/man-b-w-exhaust-gas-turbocharger-nr-26-182-used",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/holset-kbb-turbocharger-h3-available-at-tahin-spare-suppliers-for-sale",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/bbc-brown-boveri-turbocharger-rr212-6h",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        },
+        {
+          "path": "/products/bbc-brown-boveri-turbocharger-vtr-320n-tahin-spare-suppliers",
+          "status": 200,
+          "canonical": true,
+          "section": true,
+          "category": true,
+          "guide": true
+        }
+      ]
+    }
+  ],
+  "negative": {
+    "status": 200,
+    "canonical": true,
+    "noSection": true
+  },
+  "uniqueProductCount": 74,
+  "pass": true
+}

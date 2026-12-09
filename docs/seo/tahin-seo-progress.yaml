@@ -176,9 +176,12 @@ index_recovery_20261205:
     turbocharger_diagram_guide: docs/seo/turbocharger-diagram-guide-2026-12-08.md
     turbocharger_diagram_guide_live_acceptance: html_pass_browser_blocked
     spare_parts_auxiliary_buyer_links: docs/seo/spare-parts-auxiliary-buyer-links-2026-12-08.md
-    spare_parts_auxiliary_buyer_links_live_acceptance: partial_46_of_47_secondary_assignment_fix_pending
+    spare_parts_auxiliary_buyer_links_live_acceptance: pass_47_of_47
     pump_gearbox_buyer_links: docs/seo/pump-gearbox-multi-category-links-2026-12-08.md
-    pump_gearbox_buyer_links_live_acceptance: pending
+    pump_gearbox_buyer_links_live_acceptance: pass_14_of_14
+    multi_category_buyer_links_live_acceptance: pass_74_of_74
+    multi_category_buyer_links_live_receipt: docs/seo/multi-category-buyer-links-live-qa-2026-12-09.json
+    multi_category_buyer_links_regression_command: npm run seo:buyer-links
     residual_title_claim_http_checks: 84
     residual_title_claim_additional_ex_stock_listing: 1
     historical_5xx_recheck_20261208: docs/seo/gsc-historical-5xx-recheck-2026-12-08.json
