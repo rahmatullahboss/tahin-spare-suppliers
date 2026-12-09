@@ -22,11 +22,11 @@ const STATIC_PAGES: SitemapPage[] = [
   { url: "/privacy" },
   { url: "/terms" },
   { url: "/blog" },
-  { url: "/blog/marine-spare-parts-identification-checklist" },
-  { url: "/blog/how-to-identify-marine-turbocharger" },
-  { url: "/blog/marine-gearbox-identification-checklist" },
-  { url: "/blog/marine-hydraulic-power-unit-hpu-quote-checklist" },
-  { url: "/blog/reconditioned-marine-engine-buying-checklist" }
+  { url: "/blog/marine-spare-parts-identification-checklist", lastmod: "2026-12-08" },
+  { url: "/blog/how-to-identify-marine-turbocharger", lastmod: "2026-12-08" },
+  { url: "/blog/marine-gearbox-identification-checklist", lastmod: "2026-12-08" },
+  { url: "/blog/marine-hydraulic-power-unit-hpu-quote-checklist", lastmod: "2026-09-20" },
+  { url: "/blog/reconditioned-marine-engine-buying-checklist", lastmod: "2026-12-08" }
 ];
 
 function isoDate(value: string | undefined): string | undefined {
@@ -129,7 +129,8 @@ export const GET: APIRoute = async (context) => {
   });
 
   const pageMap = new Map<string, SitemapPage>();
-  [...STATIC_PAGES, ...dynamicPages].forEach((page) => pageMap.set(page.url, page));
+  // Static routes take precedence over a database post with the same URL.
+  [...dynamicPages, ...STATIC_PAGES].forEach((page) => pageMap.set(page.url, page));
   const allPages = [...pageMap.values()];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -75,7 +75,7 @@ export async function getSitemapSnapshot(env: RuntimeEnv): Promise<SitemapSnapsh
     ), '[]'::jsonb) AS category_assignments
     FROM products p ORDER BY p.updated_at DESC`,
     sql`SELECT slug, updated_at FROM parts ORDER BY updated_at DESC`,
-    sql`SELECT slug, updated_at FROM blog_posts ORDER BY updated_at DESC`,
+    sql`SELECT slug, updated_at FROM blog_posts WHERE deleted_at IS NULL ORDER BY updated_at DESC`,
     sql`SELECT id, name, slug, image_url, image_key, parent_id, created_at FROM categories ORDER BY name`,
   ]);
 
