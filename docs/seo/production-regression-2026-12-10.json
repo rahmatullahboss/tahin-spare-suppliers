@@ -1,0 +1,275 @@
+{
+  "commit": "6dff5bb7f939c6d2f5d258f160e8d03c498d3789",
+  "deployRun": 48473697205,
+  "forms": {
+    "observedAt": "2026-12-10T04:41:49.401Z",
+    "pages": [
+      {
+        "path": "/contact",
+        "status": 200,
+        "canonical": "https://tahinspare.com/contact",
+        "tags": [
+          "<script type=\"module\" src=\"/_astro/contact.astro_astro_type_script_index_0_lang.DVXNODd-.js\">"
+        ],
+        "scripts": [
+          {
+            "url": "https://tahinspare.com/_astro/contact.astro_astro_type_script_index_0_lang.DVXNODd-.js",
+            "status": 200,
+            "leadMarker": false,
+            "event": true
+          }
+        ],
+        "leadMarker": false,
+        "event": true,
+        "honeypot": {
+          "status": 200,
+          "result": {
+            "ok": true,
+            "leadAccepted": false
+          }
+        },
+        "invalid": {
+          "status": 400,
+          "result": {
+            "error": "Name, email and message are required."
+          }
+        }
+      },
+      {
+        "path": "/enquiry",
+        "status": 200,
+        "canonical": "https://tahinspare.com/enquiry",
+        "tags": [
+          "<script type=\"module\" src=\"/_astro/enquiry.astro_astro_type_script_index_0_lang.CVxmtC-A.js\">"
+        ],
+        "scripts": [
+          {
+            "url": "https://tahinspare.com/_astro/enquiry.astro_astro_type_script_index_0_lang.CVxmtC-A.js",
+            "status": 200,
+            "leadMarker": false,
+            "event": true
+          }
+        ],
+        "leadMarker": false,
+        "event": true,
+        "honeypot": {
+          "status": 200,
+          "result": {
+            "ok": true,
+            "leadAccepted": false
+          }
+        },
+        "invalid": {
+          "status": 400,
+          "result": {
+            "error": "Name, email and message are required."
+          }
+        }
+      }
+    ]
+  },
+  "simulation": {
+    "observedAt": "2026-12-10T04:42:25.931Z",
+    "source": "deployed JS in isolated VM, mocked DOM/fetch/gtag; no real form submission",
+    "results": [
+      {
+        "path": "/contact",
+        "scenario": "accepted",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 1,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/contact",
+        "scenario": "honeypot",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 0,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/contact",
+        "scenario": "invalid",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 0,
+        "ui": "form-status error"
+      },
+      {
+        "path": "/contact",
+        "scenario": "malformed",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 0,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/contact",
+        "scenario": "analytics_error",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 1,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/contact",
+        "scenario": "concurrent",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 1,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/enquiry",
+        "scenario": "accepted",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 1,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/enquiry",
+        "scenario": "honeypot",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 0,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/enquiry",
+        "scenario": "invalid",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 0,
+        "ui": "form-status error"
+      },
+      {
+        "path": "/enquiry",
+        "scenario": "malformed",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 0,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/enquiry",
+        "scenario": "analytics_error",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 1,
+        "ui": "form-status success"
+      },
+      {
+        "path": "/enquiry",
+        "scenario": "concurrent",
+        "pass": true,
+        "requests": 1,
+        "eventCount": 1,
+        "ui": "form-status success"
+      }
+    ]
+  },
+  "technical": {
+    "generatedAt": "2026-12-10T04:40:53.551Z",
+    "baseUrl": "https://tahinspare.com",
+    "source": "public production crawl; no GA4/Search Console/Bing API data queried",
+    "userAgent": "TahinSEOProductionMonitor/1.0",
+    "crawlerIdentityVerified": false,
+    "endpoints": {
+      "homepageStatus": 200,
+      "sitemapStatus": 200,
+      "robotsStatus": 200,
+      "indexNowKeyStatus": 200
+    },
+    "measurement": {
+      "ga4RuntimeTagConfigured": false,
+      "googleVerificationConfigured": false,
+      "bingVerificationConfigured": false,
+      "indexNowKeyStatus": 200
+    },
+    "sitemap": {
+      "urlCount": 222,
+      "byType": {
+        "product": 143,
+        "category": 11,
+        "brand": 52,
+        "static": 11,
+        "blog": 5
+      },
+      "non200Count": 0,
+      "noindexCount": 0,
+      "canonicalMismatchCount": 0,
+      "missingCanonicalCount": 0,
+      "offCanonicalHostCount": 0,
+      "fetchErrorCount": 0,
+      "duplicateCount": 0,
+      "nonHtmlProductCount": 0
+    },
+    "anomalies": {
+      "non200": [],
+      "noindexInSitemap": [],
+      "canonicalMismatch": [],
+      "missingCanonical": [],
+      "offCanonicalHost": [],
+      "fetchErrors": [],
+      "duplicateSitemapUrls": [],
+      "nonHtmlProducts": []
+    },
+    "critical": {
+      "homepageUnavailable": false,
+      "sitemapUnavailable": false,
+      "sitemapEmpty": false,
+      "robotsUnavailable": false,
+      "duplicateSitemapUrls": 0,
+      "non200InSitemap": 0,
+      "noindexInSitemap": 0,
+      "canonicalMismatch": 0,
+      "missingCanonical": 0,
+      "offCanonicalHost": 0,
+      "fetchErrors": 0,
+      "nonHtmlProducts": 0
+    },
+    "healthy": true
+  },
+  "claims": {
+    "total": 143,
+    "scanned": 143,
+    "complete": true,
+    "candidateCount": 116,
+    "errors": [],
+    "newCandidates": []
+  },
+  "links": {
+    "pass": true,
+    "unique": 75,
+    "assignments": 75,
+    "groups": [
+      {
+        "slug": "spare-parts",
+        "pages": 4,
+        "rows": 42
+      },
+      {
+        "slug": "auxiliary-engine",
+        "pages": 1,
+        "rows": 6
+      },
+      {
+        "slug": "marine-pump",
+        "pages": 1,
+        "rows": 9
+      },
+      {
+        "slug": "marine-gearbox",
+        "pages": 1,
+        "rows": 5
+      },
+      {
+        "slug": "turbocharger",
+        "pages": 2,
+        "rows": 13
+      }
+    ]
+  }
+}
