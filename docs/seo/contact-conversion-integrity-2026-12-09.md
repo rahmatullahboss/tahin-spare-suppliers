@@ -1,0 +1,3 @@
+# Contact conversion integrity — 2026-12-09
+
+Contact POST uses the same persisted-lead contract as enquiry: honeypot 200 with leadAccepted false; database insert success with leadAccepted true, irrespective of notification result. Browser reuses strict helper, blocks concurrent submissions in the same form and isolates optional analytics errors from success UI. No database schema, notification behavior or public copy changes. Does not implement cross-session/server idempotency. No new GA4 configuration or real lead generated. Focused source/contract regression, CI and deployment/live negative acceptance pending. Actual positive event reception requires configured GA4 and a legitimate or isolated test lead.
