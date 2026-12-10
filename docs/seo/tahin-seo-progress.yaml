@@ -175,7 +175,7 @@ index_recovery_20261205:
     turbocharger_internal_linking_live_acceptance: pass_17_of_17
     turbocharger_diagram_guide: docs/seo/turbocharger-diagram-guide-2026-12-08.md
     turbocharger_diagram_guide_live_acceptance: html_pass_browser_replay_2_of_2
-    turbocharger_diagram_direct_navigation: unverified
+    turbocharger_diagram_direct_navigation: pass_2_of_2
     turbocharger_diagram_screenshot_inspection: desktop_mobile_pass_small_mobile_labels_noted
     growth_comparison_20261210: docs/seo/browser-growth-acceptance-2026-12-10.json
     growth_comparison_latest_clicks: 93
@@ -204,6 +204,7 @@ index_recovery_20261205:
     dec10_product_claim_scan: pass_143_of_143_no_new_candidates
     dec10_buyer_links: pass_75_of_75
     dec10_form_bundle_simulation: pass_12_of_12
+    dec10_form_direct_browser_mocked_post: pass_16_of_16
     ga4_runtime_measurement: blocked_missing_active_measurement_id
     historical_index_reinspection_20261209: pass_50_of_50_four_indexed
     historical_index_reinspection_receipt: docs/seo/gsc-historical-index-recheck-2026-12-09.json
@@ -237,7 +238,10 @@ index_recovery_20261205:
     commercial_category_copy_regression_command: npm run seo:category-copy
     weekly_seo_monitor_previous_schedule: success_last_7_observed
     weekly_seo_monitor_latest_observed_run: 47803703458
-    weekly_seo_monitor_expanded_checks: implementation_pending_hosted_verification
+    weekly_seo_monitor_expanded_checks: hosted_verified_3_of_3
+    weekly_seo_monitor_expanded_dispatch_run: 48565965973
+    weekly_seo_monitor_expanded_artifact: 16414434277
+    final_hosted_browser_acceptance: docs/seo/hosted-monitor-browser-acceptance-2026-12-10.json
     p3_context_batch3_excerpt_live_acceptance: pass_10_of_10
     commercial_category_copy: implemented_local_tests_pending_hosted_build
     commercial_category_copy_focused_tests: 35
