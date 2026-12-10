@@ -174,7 +174,13 @@ index_recovery_20261205:
     turbocharger_internal_linking_pilot: docs/seo/turbocharger-internal-linking-pilot-2026-12-08.md
     turbocharger_internal_linking_live_acceptance: pass_17_of_17
     turbocharger_diagram_guide: docs/seo/turbocharger-diagram-guide-2026-12-08.md
-    turbocharger_diagram_guide_live_acceptance: html_pass_browser_blocked
+    turbocharger_diagram_guide_live_acceptance: html_pass_browser_replay_2_of_2
+    turbocharger_diagram_direct_navigation: unverified
+    growth_comparison_20261210: docs/seo/browser-growth-acceptance-2026-12-10.json
+    growth_comparison_latest_clicks: 93
+    growth_comparison_latest_impressions: 1611
+    growth_comparison_latest_ctr: 0.05772811918063315
+    growth_comparison_latest_position: 14.50713842333954
     spare_parts_auxiliary_buyer_links: docs/seo/spare-parts-auxiliary-buyer-links-2026-12-08.md
     spare_parts_auxiliary_buyer_links_live_acceptance: pass_47_of_47
     pump_gearbox_buyer_links: docs/seo/pump-gearbox-multi-category-links-2026-12-08.md

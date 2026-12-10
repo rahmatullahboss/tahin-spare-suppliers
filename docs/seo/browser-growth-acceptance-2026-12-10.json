@@ -1,0 +1,179 @@
+{
+  "browser": {
+    "source": "live HTML and same-origin stylesheet/assets fetched by Node, browser route replay, JS and third-party resources blocked",
+    "results": [
+      {
+        "width": 1440,
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "svgWidth": 860,
+        "svgHeight": 516,
+        "svgInside": true,
+        "labels": [
+          {
+            "text": "Intake air path",
+            "inside": true
+          },
+          {
+            "text": "Exhaust gas path",
+            "inside": true
+          },
+          {
+            "text": "Fresh air inlet",
+            "inside": true
+          },
+          {
+            "text": "Engine exhaust inlet",
+            "inside": true
+          },
+          {
+            "text": "Compressor",
+            "inside": true
+          },
+          {
+            "text": "wheel & housing",
+            "inside": true
+          },
+          {
+            "text": "Turbine",
+            "inside": true
+          },
+          {
+            "text": "wheel & housing",
+            "inside": true
+          },
+          {
+            "text": "Shaft",
+            "inside": true
+          },
+          {
+            "text": "Bearings",
+            "inside": true
+          },
+          {
+            "text": "Compressed air",
+            "inside": true
+          },
+          {
+            "text": "to engine intake",
+            "inside": true
+          },
+          {
+            "text": "Exhaust outlet",
+            "inside": true
+          },
+          {
+            "text": "to exhaust system",
+            "inside": true
+          },
+          {
+            "text": "Functional schematic — not to scale",
+            "inside": true
+          }
+        ],
+        "accessibleName": "turbo-flow-title turbo-flow-desc",
+        "caption": "Exhaust gas drives the turbine, which turns the compressor through a common shaft. The air and exhaust gas paths are separate. Actual port positions, cooling, lubrication and mounting vary by model.",
+        "pass": true
+      },
+      {
+        "width": 390,
+        "viewport": 393,
+        "documentWidth": 393,
+        "svgWidth": 350,
+        "svgHeight": 210,
+        "svgInside": true,
+        "labels": [
+          {
+            "text": "Intake air path",
+            "inside": true
+          },
+          {
+            "text": "Exhaust gas path",
+            "inside": true
+          },
+          {
+            "text": "Fresh air inlet",
+            "inside": true
+          },
+          {
+            "text": "Engine exhaust inlet",
+            "inside": true
+          },
+          {
+            "text": "Compressor",
+            "inside": true
+          },
+          {
+            "text": "wheel & housing",
+            "inside": true
+          },
+          {
+            "text": "Turbine",
+            "inside": true
+          },
+          {
+            "text": "wheel & housing",
+            "inside": true
+          },
+          {
+            "text": "Shaft",
+            "inside": true
+          },
+          {
+            "text": "Bearings",
+            "inside": true
+          },
+          {
+            "text": "Compressed air",
+            "inside": true
+          },
+          {
+            "text": "to engine intake",
+            "inside": true
+          },
+          {
+            "text": "Exhaust outlet",
+            "inside": true
+          },
+          {
+            "text": "to exhaust system",
+            "inside": true
+          },
+          {
+            "text": "Functional schematic — not to scale",
+            "inside": true
+          }
+        ],
+        "accessibleName": "turbo-flow-title turbo-flow-desc",
+        "caption": "Exhaust gas drives the turbine, which turns the compressor through a common shaft. The air and exhaust gas paths are separate. Actual port positions, cooling, lubrication and mounting vary by model.",
+        "pass": true
+      }
+    ]
+  },
+  "growth": {
+    "observedAt": "2026-12-10T06:57:32.751Z",
+    "property": "sc-domain:tahinspare.com",
+    "rows": [
+      {
+        "startDate": "2026-10-13",
+        "endDate": "2026-11-09",
+        "total": {
+          "clicks": 64,
+          "impressions": 981,
+          "ctr": 0.0652395514780836,
+          "position": 16.2375127420999
+        }
+      },
+      {
+        "startDate": "2026-11-10",
+        "endDate": "2026-12-07",
+        "total": {
+          "clicks": 93,
+          "impressions": 1611,
+          "ctr": 0.05772811918063315,
+          "position": 14.50713842333954
+        }
+      }
+    ]
+  }
+}
