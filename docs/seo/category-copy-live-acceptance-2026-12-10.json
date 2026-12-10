@@ -1,0 +1,129 @@
+{
+  "commit": "b26a80fa41f0c8aac9451cfa0c278de682b66711",
+  "deployRun": 48541245232,
+  "observedAt": "2026-12-10T12:02:58.249Z",
+  "rows": [
+    {
+      "slug": "marine-gearbox",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "marine-propulsion-engine",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "hydraulic-deck-crane-equipment",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "turbocharger",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "marine-pump",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "auxiliary-engine",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "marine-generator-set",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "alternator",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    },
+    {
+      "slug": "navigation-equipment",
+      "status": 200,
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "indexable": true,
+      "pass": true
+    }
+  ],
+  "negative": {
+    "status": 200,
+    "noCommercialRfq": true
+  },
+  "pass": true
+}
