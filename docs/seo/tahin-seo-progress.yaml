@@ -176,6 +176,7 @@ index_recovery_20261205:
     turbocharger_diagram_guide: docs/seo/turbocharger-diagram-guide-2026-12-08.md
     turbocharger_diagram_guide_live_acceptance: html_pass_browser_replay_2_of_2
     turbocharger_diagram_direct_navigation: unverified
+    turbocharger_diagram_screenshot_inspection: desktop_mobile_pass_small_mobile_labels_noted
     growth_comparison_20261210: docs/seo/browser-growth-acceptance-2026-12-10.json
     growth_comparison_latest_clicks: 93
     growth_comparison_latest_impressions: 1611
@@ -231,7 +232,9 @@ index_recovery_20261205:
     commercial_category_review: docs/seo/commercial-category-review-2026-12-07.md
     commercial_category_independent_qa: docs/seo/category-excerpt-acceptance-2026-12-10.json
     commercial_category_metadata_live_acceptance: pass_9_of_9
-    commercial_category_copy_live_acceptance: pass_6_of_9_three_missing_fix_pending
+    commercial_category_copy_live_acceptance: pass_9_of_9
+    commercial_category_copy_final_receipt: docs/seo/category-copy-live-acceptance-2026-12-10.json
+    commercial_category_copy_regression_command: npm run seo:category-copy
     p3_context_batch3_excerpt_live_acceptance: pass_10_of_10
     commercial_category_copy: implemented_local_tests_pending_hosted_build
     commercial_category_copy_focused_tests: 35
