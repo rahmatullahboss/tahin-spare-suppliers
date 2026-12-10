@@ -235,6 +235,9 @@ index_recovery_20261205:
     commercial_category_copy_live_acceptance: pass_9_of_9
     commercial_category_copy_final_receipt: docs/seo/category-copy-live-acceptance-2026-12-10.json
     commercial_category_copy_regression_command: npm run seo:category-copy
+    weekly_seo_monitor_previous_schedule: success_last_7_observed
+    weekly_seo_monitor_latest_observed_run: 47803703458
+    weekly_seo_monitor_expanded_checks: implementation_pending_hosted_verification
     p3_context_batch3_excerpt_live_acceptance: pass_10_of_10
     commercial_category_copy: implemented_local_tests_pending_hosted_build
     commercial_category_copy_focused_tests: 35
@@ -1212,7 +1215,7 @@ current_growth_cycle:
         automated_monitor_missing_canonical: 0
         automated_monitor_off_host: 0
         automated_monitor_fetch_errors: 0
-        scheduled_github_monitor: template_ready_install_blocked_external_github_workflow_scope
+        scheduled_github_monitor: installed_and_observed_scheduled_success
         scheduled_monitor_target: weekly_monday_0800_asia_dhaka_equivalent
         scheduled_monitor_deploys_production: false
         focused_tests_pass: true
@@ -1236,8 +1239,8 @@ current_growth_cycle:
         post_deploy_missing_canonical: 0
         post_deploy_off_host: 0
         post_deploy_fetch_errors: 0
-        weekly_monitor_dispatch_run: blocked_until_workflow_template_can_be_installed
-        workflow_install_blocker: https_oauth_missing_workflow_scope_and_available_ssh_key_read_only
+        weekly_monitor_dispatch_run: not_retested_scheduled_run_47803703458_success
+        workflow_install_blocker: historical_resolved_workflow_present
         ga4_account_configured: external_account_action_pending
         google_search_console_verified: external_account_action_pending
         google_sitemap_submitted: external_account_action_pending

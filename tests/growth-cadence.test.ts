@@ -54,3 +54,16 @@ test("weekly GitHub monitor template produces a crawl snapshot artifact and does
   assert.match(workflow, /actions\/upload-artifact/);
   assert.doesNotMatch(workflow, /wrangler deploy|astro build && wrangler deploy/);
 });
+
+test("active weekly SEO workflow runs both live regressions, preserves evidence and fails unhealthy results without deploying", async () => {
+  const workflow = await source(".github/workflows/seo-monitor.yml");
+  const template = await source("docs/seo/seo-monitor.github-actions.yml");
+  assert.equal(workflow, template);
+  assert.match(workflow, /cron: '0 2 \* \* 1'/);
+  assert.match(workflow, /npm run --silent seo:buyer-links > seo-buyer-links\.json/);
+  assert.match(workflow, /npm run --silent seo:category-copy > seo-category-copy\.json/);
+  assert.match(workflow, /path: \|\s+seo-growth-snapshot\.json\s+seo-buyer-links\.json\s+seo-category-copy\.json/);
+  assert.match(workflow, /if: always\(\) && \(steps\.crawl\.outcome != 'success' \|\| steps\.buyer_links\.outcome != 'success' \|\| steps\.category_copy\.outcome != 'success'\)/);
+  assert.match(workflow, /contents: read/);
+  assert.doesNotMatch(workflow, /wrangler deploy|astro build|secrets\./);
+});
