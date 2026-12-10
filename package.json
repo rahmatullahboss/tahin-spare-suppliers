@@ -48,6 +48,7 @@
     "cross-spawn": "7.1.2",
     "miniflare": {
       "undici": "7.30.1"
-    }
+    },
+    "css-what": "8.1.0"
   }
 }
