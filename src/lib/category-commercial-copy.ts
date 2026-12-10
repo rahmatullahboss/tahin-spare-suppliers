@@ -5,6 +5,21 @@ export type CategoryCommercialCopy = {
   answer: string;
 };
 const COPY: Readonly<Record<string, CategoryCommercialCopy>> = {
+  "marine-generator-set": {
+    subtitle: "Browse shipboard generator set listings by engine and alternator model. Request a quotation for your vessel's electrical duty.",
+    question: "What information is needed for a marine generator set quotation?",
+    answer: "Send the engine and alternator maker and model, serial numbers, required kVA or kW, voltage, frequency, RPM, duty and installation requirements. Specify whether the request is for a complete generator set or an individual engine or alternator. Confirm the offered configuration, electrical ratings, condition and available test records.",
+  },
+  "alternator": {
+    subtitle: "Compare marine and industrial alternator listings by maker and model. Request a quotation for your required electrical configuration.",
+    question: "How do I identify a matching replacement alternator?",
+    answer: "Provide the maker, model and serial number, required kVA, voltage, frequency, phase, RPM, mounting, coupling and excitation requirements. Include nameplate photos and the existing voltage regulator reference if applicable. Confirm the offered alternator's configuration, condition and compatibility before purchase.",
+  },
+  "navigation-equipment": {
+    subtitle: "Browse marine navigation and automation equipment listings by maker and model. Request identification and quotation details for your vessel.",
+    question: "What should I provide when enquiring about marine navigation or automation equipment?",
+    answer: "Send the maker, exact model, part number, hardware or software revision, serial number, supply voltage and required interfaces where applicable. Specify whether you need a complete unit or replacement module. Confirm compatibility, documented condition and any applicable approval requirements with the responsible vessel personnel before purchase.",
+  },
   "marine-gearbox": {
     subtitle: "Compare marine reduction and reverse gearboxes by maker and model. Request a quotation for your propulsion installation.",
     question: "What information is needed to match a marine gearbox?",

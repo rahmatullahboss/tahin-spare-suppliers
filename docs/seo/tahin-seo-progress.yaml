@@ -229,6 +229,10 @@ index_recovery_20261205:
     certification_claim_main: e2caf4093402a4626996ef75b49f81e0a614e1b5
     certification_claim_deploy_run: 47817310977
     commercial_category_review: docs/seo/commercial-category-review-2026-12-07.md
+    commercial_category_independent_qa: docs/seo/category-excerpt-acceptance-2026-12-10.json
+    commercial_category_metadata_live_acceptance: pass_9_of_9
+    commercial_category_copy_live_acceptance: pass_6_of_9_three_missing_fix_pending
+    p3_context_batch3_excerpt_live_acceptance: pass_10_of_10
     commercial_category_copy: implemented_local_tests_pending_hosted_build
     commercial_category_copy_focused_tests: 35
     admin_product_quality_review_tests: 12

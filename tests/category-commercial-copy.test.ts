@@ -58,3 +58,20 @@ test("propulsion, gearbox and crane guidance requests distinct buyer evidence", 
     assert.ok(seo.title.length<=70 && seo.description.length<=160);
   }
 });
+
+test("marine generator, alternator and navigation procurement copy matches their distinct requirements", () => {
+  const cases = [
+    {slug:"marine-generator-set", value:"Marine Generator Set", answer:/kVA or kW.*voltage.*frequency.*RPM.*complete generator set/,meta:/kVA.*voltage.*frequency.*RPM/},
+    {slug:"alternator", value:"Alternator", answer:/phase.*RPM.*mounting.*coupling.*excitation/,meta:/kVA.*voltage.*frequency.*mounting/},
+    {slug:"navigation-equipment", value:"Navigation Equipment", answer:/part number.*revision.*supply voltage.*interfaces/,meta:/part number.*revision.*interface/}
+  ];
+  for (const item of cases) {
+    const copy = getCategoryCommercialCopy(item.slug)!;
+    const seo = resolveCategorySeo(item);
+    assert.ok(copy.subtitle && copy.question && copy.answer);
+    assert.match(copy.answer,item.answer);
+    assert.match(seo.description,item.meta);
+    assert.ok(seo.title.length<=70 && seo.description.length<=160);
+    assert.doesNotMatch(Object.values(copy).join(" "), /ready stock|in stock|guaranteed|fully certified|immediate dispatch/i);
+  }
+});
