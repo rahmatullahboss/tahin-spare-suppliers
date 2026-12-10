@@ -35,7 +35,7 @@ External platform data is used only when an authorized account is connected and 
 
 ### GitHub monitor activation boundary
 
-The active workflow is `.github/workflows/seo-monitor.yml`; the synchronized reference is `docs/seo/seo-monitor.github-actions.yml`. The most recent scheduled run observed on Dec 10, 2026 was Dec 7 (run 47803703458), with the previous six observed scheduled runs also successful. The original workflow-scope blocker is historical. The nominal schedule is Monday 02:00 UTC (08:00 Asia/Dhaka); GitHub can delay execution. The expanded read-only monitor requires no analytics secrets and does not deploy. Hosted execution of the expanded checks remains pending until verified.
+The active workflow is `.github/workflows/seo-monitor.yml`; the synchronized reference is `docs/seo/seo-monitor.github-actions.yml`. The most recent scheduled run observed on Dec 10, 2026 was Dec 7 (run 47803703458), with the previous six observed scheduled runs also successful. The original workflow-scope blocker is historical. The nominal schedule is Monday 02:00 UTC (08:00 Asia/Dhaka); GitHub can delay execution. The expanded read-only monitor requires no analytics secrets and does not deploy. Expanded hosted execution was verified by manual dispatch on Dec 10 (run 48565965973, artifact 16414434277); all three checks succeeded. Future scheduled execution of the expanded version remains to be observed.
 
 ## 90-day sequence
 
