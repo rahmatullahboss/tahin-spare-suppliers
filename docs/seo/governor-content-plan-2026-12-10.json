@@ -1,0 +1,41 @@
+{
+  "observedDate": "2026-12-10",
+  "scope": "Correct spelling and enquiry copy only. Preserve slug, original model reference, brand assignment pending manufacturer evidence, all stock/condition fields and technical specifications.",
+  "row": {
+    "id": "cb653000-4815-46fd-8298-a2655f139c8e",
+    "slug": "govornor",
+    "name": "Govornor",
+    "brand": "Govornor",
+    "model_number": "Govornor RHD 6",
+    "part_number": "",
+    "category": "Spare Parts",
+    "condition": "",
+    "availability": "",
+    "availability_verified_at": null,
+    "condition_verified_at": null,
+    "updated_at": "2026-12-09 05:55:18.613516+00",
+    "seo_title": "Govornor for Sale | Tahin Spare Suppliers",
+    "meta_description": "Govornor available from Tahin Spare Suppliers, Chattogram, Bangladesh. Contact us for specifications, current availability, price and worldwide shipping.",
+    "short_description": "  ",
+    "content": "<p></p>",
+    "technical_specifications": "",
+    "application": "",
+    "image_alt": "Govornor product photo",
+    "old": {
+      "name": "Govornor",
+      "seo_title": "Govornor for Sale | Tahin Spare Suppliers",
+      "meta_description": "Govornor available from Tahin Spare Suppliers, Chattogram, Bangladesh. Contact us for specifications, current availability, price and worldwide shipping.",
+      "short_description": "  ",
+      "content": "<p></p>",
+      "image_alt": "Govornor product photo"
+    },
+    "replacement": {
+      "name": "Governor – RHD 6 (Listed Reference)",
+      "seo_title": "RHD 6 Governor | Identification & Quote Enquiry",
+      "meta_description": "Governor listed with RHD 6 reference. Send nameplate, maker, engine details and required configuration for identification, availability and quotation.",
+      "short_description": "Governor with recorded RHD 6 reference. Confirm the manufacturer, exact model, condition and compatibility before ordering.",
+      "content": "<h2>Governor – RHD 6 reference</h2><p>The catalogue records the reference RHD 6. The manufacturer, exact model designation, operating specifications and condition have not been independently verified.</p><p>For a quotation, send clear nameplate photos, the engine maker and model, governor serial or part number and the required configuration. Confirm compatibility, current availability and scope of supply before ordering.</p>",
+      "image_alt": "Governor product photo – listed RHD 6 reference"
+    }
+  }
+}

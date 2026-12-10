@@ -188,7 +188,10 @@ index_recovery_20261205:
     enquiry_conversion_integrity: docs/seo/enquiry-conversion-integrity-2026-12-09.md
     enquiry_conversion_integrity_live_acceptance: negative_api_and_live_bundle_pass_positive_lead_event_unverified
     contact_conversion_integrity: docs/seo/contact-conversion-integrity-2026-12-09.md
-    contact_conversion_integrity_live_acceptance: pending
+    contact_conversion_integrity_live_acceptance: blocked_main_dependency_audit
+    governor_content_audit: docs/seo/governor-content-audit-2026-12-10.md
+    governor_content_live_acceptance: pass_3_of_3_brand_evidence_pending
+    css_what_security_remediation: pinned_8_1_0_full_ci_pending
     ga4_runtime_measurement: blocked_missing_active_measurement_id
     historical_index_reinspection_20261209: pass_50_of_50_four_indexed
     historical_index_reinspection_receipt: docs/seo/gsc-historical-index-recheck-2026-12-09.json
