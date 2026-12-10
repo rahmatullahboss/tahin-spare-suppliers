@@ -188,10 +188,15 @@ index_recovery_20261205:
     enquiry_conversion_integrity: docs/seo/enquiry-conversion-integrity-2026-12-09.md
     enquiry_conversion_integrity_live_acceptance: negative_api_and_live_bundle_pass_positive_lead_event_unverified
     contact_conversion_integrity: docs/seo/contact-conversion-integrity-2026-12-09.md
-    contact_conversion_integrity_live_acceptance: blocked_main_dependency_audit
+    contact_conversion_integrity_live_acceptance: negative_api_live_bundle_and_simulation_pass_positive_persistence_ga4_unverified
     governor_content_audit: docs/seo/governor-content-audit-2026-12-10.md
     governor_content_live_acceptance: pass_3_of_3_brand_evidence_pending
-    css_what_security_remediation: pinned_8_1_0_full_ci_pending
+    css_what_security_remediation: production_verified_audit_zero
+    dec10_regression_receipt: docs/seo/production-regression-2026-12-10.json
+    dec10_technical_scan: pass_222_of_222
+    dec10_product_claim_scan: pass_143_of_143_no_new_candidates
+    dec10_buyer_links: pass_75_of_75
+    dec10_form_bundle_simulation: pass_12_of_12
     ga4_runtime_measurement: blocked_missing_active_measurement_id
     historical_index_reinspection_20261209: pass_50_of_50_four_indexed
     historical_index_reinspection_receipt: docs/seo/gsc-historical-index-recheck-2026-12-09.json
