@@ -1,0 +1,3 @@
+# New governor listing content audit — 2026-12-10
+
+New product /products/govornor: HTTP 200, no inspection-keyword flags, but misspelled title, empty description/specifications and product type recorded as brand. Original model reference Govornor RHD 6 retained in database. Correct public title and metadata using recorded RHD 6 reference with uncertainty explicit. No manufacturer, rating, condition, authenticity or stock inferred. Existing slug and brand assignment retained pending nameplate verification; brand page may still show the erroneous label, which is a separate taxonomy issue. Exact rollback snapshot saved before mutation. DB/live QA pending.
