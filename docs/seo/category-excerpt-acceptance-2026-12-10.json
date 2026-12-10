@@ -1,0 +1,175 @@
+{
+  "commit": "3970dbae5fae7e93939e8cf5804c941a771bfe40",
+  "category": [
+    {
+      "slug": "marine-gearbox",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "actualSubtitle": "Compare marine reduction and reverse gearboxes by maker and model. Request a quotation for your propulsion installation."
+    },
+    {
+      "slug": "marine-propulsion-engine",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "actualSubtitle": "Browse marine propulsion engine listings by maker and model. Request a quotation for your vessel's operating requirements."
+    },
+    {
+      "slug": "hydraulic-deck-crane-equipment",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "actualSubtitle": "Browse marine deck crane and hydraulic equipment listings by maker and model. Request a quotation for a complete unit or replacement component."
+    },
+    {
+      "slug": "turbocharger",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "actualSubtitle": "Browse marine exhaust-gas turbochargers by maker and model. Request a matching unit or component quotation."
+    },
+    {
+      "slug": "marine-pump",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "actualSubtitle": "Browse shipboard cooling, seawater, fuel-transfer and test-pump listings. Request a quote for your required duty."
+    },
+    {
+      "slug": "auxiliary-engine",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": true,
+      "question": true,
+      "answer": true,
+      "rfq": true,
+      "actualSubtitle": "Compare marine auxiliary diesel engine listings by maker, model and application. Request technical details and a quotation."
+    },
+    {
+      "slug": "marine-generator-set",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": null,
+      "question": null,
+      "answer": null,
+      "rfq": false,
+      "actualSubtitle": "Browse our inventory of Marine Generator Set"
+    },
+    {
+      "slug": "alternator",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": null,
+      "question": null,
+      "answer": null,
+      "rfq": false,
+      "actualSubtitle": "Browse our inventory of Alternator"
+    },
+    {
+      "slug": "navigation-equipment",
+      "status": 200,
+      "titleMatch": true,
+      "descriptionMatch": true,
+      "canonical": true,
+      "subtitle": null,
+      "question": null,
+      "answer": null,
+      "rfq": false,
+      "actualSubtitle": "Browse our inventory of Automation & Navigation Equipment"
+    }
+  ],
+  "excerpts": [
+    {
+      "slug": "caterpillar-3306-marine-generator-set-complete-genset",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "caterpillar-3406di-marine-generator",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "caterpillar-3512b-dita-marine-diesel-engine-jf325-1-gearbox-for-sale",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "holset-kbb-r3-2-exhaust-gas-turbocharger-made-in-germany",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "mitsui-man-na48-exhaust-gas-turbocharger-marine-turbo",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "niigata-napier-na45gal-turbo-blower-marine-turbocharger",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "used-cummins-vta-28-marine-engine",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "yanmar-6n21l-sv-marine-generator-set-850kva",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "yanmar-s165l-sn-diesel-generator-set-450kva-60hz-nishishiba",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    },
+    {
+      "slug": "yanmar-t240l-st-marine-diesel-engine-spare",
+      "status": 200,
+      "match": true,
+      "canonical": true
+    }
+  ]
+}
