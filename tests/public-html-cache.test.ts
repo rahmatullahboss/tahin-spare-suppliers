@@ -171,3 +171,65 @@ test("KV lookup outage renders normally instead of serving a stale page", async 
   });
   assert.equal(await result.text(), "<html>fresh</html>");
 });
+
+test("shared L2 cache serves cold PoPs without SSR, backfills L1, and supports HEAD and trailing slashes", async () => {
+  const versions = new Map<string, string>();
+  const l2 = new Map<string, string>();
+  const l1PopA = new Map<string, Response>();
+  const l1PopB = new Map<string, Response>();
+  const versionStore: CacheVersionStore = {
+    get: async (k) => versions.get(k) ?? null,
+    put: async (k, v) => { versions.set(k, v); },
+  };
+  const sharedCache = {
+    get: async (k: string) => l2.get(k) ?? null,
+    put: async (k: string, v: string) => { l2.set(k, v); },
+  };
+  const makeL1 = (map: Map<string, Response>): EdgeResponseCache => ({
+    match: async (request) => map.get(request.url)?.clone(),
+    put: async (request, response) => { map.set(request.url, response.clone()); },
+  });
+
+  let renders = 0;
+  const render = async () => html(`global-${++renders}`);
+
+  // Pop A cold miss populates L1 and L2.
+  const first = await serveCatalogHtml({
+    request: req("/products"),
+    render,
+    versionStore,
+    releaseId: "rel-1",
+    sharedCache,
+    cache: makeL1(l1PopA),
+  });
+  assert.equal(first.headers.get("X-Tahin-Catalogue-Cache"), "MISS");
+  assert.equal(renders, 1);
+  assert.equal(l2.size, 1);
+
+  // Cold Pop B hits L2 with trailing slash normalized, skips SSR, and backfills Pop B L1.
+  const coldPopHit = await serveCatalogHtml({
+    request: req("/products/"),
+    render,
+    versionStore,
+    releaseId: "rel-1",
+    sharedCache,
+    cache: makeL1(l1PopB),
+  });
+  assert.equal(coldPopHit.headers.get("X-Tahin-Catalogue-Cache"), "HIT");
+  assert.equal(await coldPopHit.text(), "<html>global-1</html>");
+  assert.equal(renders, 1);
+  assert.equal(l1PopB.size, 1);
+
+  // HEAD request hits cache with null body and zero renders.
+  const headHit = await serveCatalogHtml({
+    request: req("/products", { method: "HEAD" }),
+    render,
+    versionStore,
+    releaseId: "rel-1",
+    sharedCache,
+    cache: makeL1(l1PopB),
+  });
+  assert.equal(headHit.headers.get("X-Tahin-Catalogue-Cache"), "HIT");
+  assert.equal(headHit.body, null);
+  assert.equal(renders, 1);
+});

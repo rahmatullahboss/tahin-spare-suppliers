@@ -1,6 +1,6 @@
 import type { handle } from "@astrojs/cloudflare/handler";
 import { serveCatalogHtml, isAnonymousCatalogRequest, type CacheVersionStore } from "./lib/server/cache-policy";
-import { canUseCatalogueEntryCache, fastPublicNotFound, type CacheEntryEnvironment } from "./lib/server/entry-cache";
+import { canUseCatalogueEntryCache, fastCanonicalRedirect, fastPublicNotFound, type CacheEntryEnvironment } from "./lib/server/entry-cache";
 import { addSecurityHeaders } from "./lib/server/security-headers";
 import { servePublicImage, type PublicImageEnvironment } from "./lib/server/public-image";
 
@@ -10,6 +10,8 @@ export default {
   async fetch(request: Request, env: WorkerEnvironment, ctx: ExecutionContext): Promise<Response> {
     const notFound = fastPublicNotFound(request, env);
     if (notFound) return notFound;
+    const redirect = fastCanonicalRedirect(request, env);
+    if (redirect) return redirect;
     const render = async () => {
       const { handle } = await import("@astrojs/cloudflare/handler");
       return handle(request, env, ctx);
@@ -30,6 +32,7 @@ export default {
       render,
       versionStore: env.SESSION,
       releaseId,
+      sharedCache: env.SESSION,
       cache: typeof caches !== "undefined" ? caches.default : undefined,
       waitUntil: promise => ctx.waitUntil(promise),
     });

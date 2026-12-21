@@ -24,24 +24,34 @@ const CONTENT_WRITE_PREFIXES = ["/api/products/", "/api/parts/", "/api/blog/", "
 
 export interface CacheVersionStore {
   get(key: string): Promise<string | null>;
-  put(key: string, value: string): Promise<void>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+}
+export interface SharedResponseCache {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
 }
 export interface EdgeResponseCache {
   match(request: Request): Promise<Response | undefined>;
   put(request: Request, response: Response): Promise<void>;
 }
 
+const SHARED_CACHE_PREFIX = "tahin:pub-cache:v1:";
+const MAX_SHARED_CACHE_KEY_BYTES = 500;
+const MAX_SHARED_CACHE_BODY_CHARS = 512_000;
+
 const revisionMemo = new WeakMap<CacheVersionStore, { value: string; until: number }>();
 const revisionFlights = new WeakMap<CacheVersionStore, Promise<string>>();
 
 function publicCacheUrl(request: Request): URL | null {
   const url = new URL(request.url);
-  const path = url.pathname.toLowerCase();
+  const rawPath = url.pathname.toLowerCase();
+  const path = rawPath.length > 1 && rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
   const html = PUBLIC_PATHS.has(path) || PUBLIC_PREFIXES.some((prefix) => path.startsWith(prefix));
   const jsonList = JSON_LIST_PATHS.has(path);
   const jsonSection = JSON_HOMEPAGE_SECTION.test(path);
 
   if (!html && !jsonList && !jsonSection) return null;
+  url.pathname = path;
 
   if (jsonSection) return url.search ? null : url;
   if (jsonList) {
@@ -74,7 +84,7 @@ function publicCacheUrl(request: Request): URL | null {
 }
 
 export function isAnonymousCatalogRequest(request: Request): boolean {
-  if (request.method !== "GET") return false;
+  if (request.method !== "GET" && request.method !== "HEAD") return false;
   if (request.headers.has("Authorization") || request.headers.has("Range")) return false;
   if (/(?:^|;\s*)tahin_admin_session(?:=|;|$)/i.test(request.headers.get("Cookie") ?? "")) return false;
   if (/\b(no-cache|no-store)\b/i.test(request.headers.get("Cache-Control") ?? "")) return false;
@@ -136,13 +146,32 @@ async function loadRevision(store: CacheVersionStore): Promise<string> {
   }
 }
 
-function visitorResponse(response: Response, status: "HIT" | "MISS"): Response {
+function visitorResponse(response: Response, status: "HIT" | "MISS", isHead = false): Response {
   const headers = new Headers(response.headers);
   // Browser must revalidate with edge after CMS edits; edge response remains cached.
   headers.set("Cache-Control", "private, no-store");
   headers.set("X-Tahin-Catalogue-Cache", status);
-  return new Response(response.body, {
+  return new Response(isHead ? null : response.body, {
     status: response.status, statusText: response.statusText, headers,
+  });
+}
+
+function sharedCacheKey(key: Request): string | null {
+  const candidate = `${SHARED_CACHE_PREFIX}${key.url}`;
+  return candidate.length <= MAX_SHARED_CACHE_KEY_BYTES ? candidate : null;
+}
+
+function decodeSharedEntry(raw: string): Response | null {
+  const sep = raw.indexOf("\n");
+  if (sep <= 0) return null;
+  const contentType = raw.slice(0, sep);
+  const body = raw.slice(sep + 1);
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=" + PUBLIC_CACHE_TTL,
+    },
   });
 }
 
@@ -151,10 +180,11 @@ export async function serveCatalogHtml(options: {
   render: () => Promise<Response>;
   versionStore?: CacheVersionStore;
   releaseId?: string;
+  sharedCache?: SharedResponseCache;
   cache?: EdgeResponseCache;
   waitUntil?: (promise: Promise<void>) => void;
 }): Promise<Response> {
-  const { request, render, versionStore, releaseId, cache, waitUntil } = options;
+  const { request, render, versionStore, releaseId, sharedCache, cache, waitUntil } = options;
   if (!versionStore || !cache || !isAnonymousCatalogRequest(request)) return render();
 
   let revision: string;
@@ -165,26 +195,60 @@ export async function serveCatalogHtml(options: {
     return render();
   }
 
+  const isHead = request.method === "HEAD";
   const key = revisionedKey(request, revision, releaseId);
   try {
     const hit = await cache.match(key);
-    if (hit) return visitorResponse(hit, "HIT");
+    if (hit) return visitorResponse(hit, "HIT", isHead);
   } catch (error) {
     console.error("Catalogue edge lookup failed; using normal render", error);
     return render();
   }
 
+  const l2Key = sharedCache ? sharedCacheKey(key) : null;
+  if (sharedCache && l2Key) {
+    try {
+      const raw = await sharedCache.get(l2Key);
+      if (raw) {
+        const l2Response = decodeSharedEntry(raw);
+        if (l2Response) {
+          const backfill = cache.put(key, l2Response.clone()).catch((error: unknown) => {
+            console.error("Catalogue L1 backfill failed", error);
+          });
+          if (waitUntil) waitUntil(backfill);
+          else await backfill;
+          return visitorResponse(l2Response, "HIT", isHead);
+        }
+      }
+    } catch (error) {
+      console.error("Catalogue shared L2 lookup failed; falling back to render", error);
+    }
+  }
+
   const response = await render();
-  if (!isCacheablePublicResponse(request, response)) return response;
+  if (isHead || !isCacheablePublicResponse(request, response)) return response;
 
   const stored = response.clone();
   stored.headers.set("Cache-Control", "public, max-age=" + PUBLIC_CACHE_TTL);
   stored.headers.delete("X-Tahin-Catalogue-Cache");
+
+  const l2Clone = sharedCache && l2Key ? response.clone() : null;
   const writing = cache.put(key, stored).catch((error: unknown) => {
     console.error("Catalogue edge cache write failed", error);
   });
-  if (waitUntil) waitUntil(writing);
-  else await writing;
+  const l2Writing = l2Clone && sharedCache && l2Key
+    ? l2Clone.text().then((body) => {
+        if (!body || body.length > MAX_SHARED_CACHE_BODY_CHARS) return;
+        const contentType = (l2Clone.headers.get("Content-Type") ?? "text/html; charset=utf-8").replace(/[\r\n]+/g, " ").trim();
+        return sharedCache.put(l2Key, `${contentType}\n${body}`, { expirationTtl: PUBLIC_CACHE_TTL });
+      }).catch((error: unknown) => {
+        console.error("Catalogue shared L2 write failed", error);
+      })
+    : null;
+
+  const allWrites = l2Writing ? Promise.all([writing, l2Writing]).then(() => {}) : writing;
+  if (waitUntil) waitUntil(allWrites);
+  else await allWrites;
   return visitorResponse(response, "MISS");
 }
 

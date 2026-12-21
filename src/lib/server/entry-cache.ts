@@ -18,14 +18,25 @@ export function canUseCatalogueEntryCache(request: Request, env: CacheEntryEnvir
   return isNormalRuntime(env) && !getCanonicalRedirectUrl(request.url);
 }
 
-/** Known unsupported legacy PHP paths have no application route.
+/** Return canonical HTTPS/apex 301 directly at the Worker entrypoint without loading Astro. */
+export function fastCanonicalRedirect(request: Request, env: CacheEntryEnvironment): Response | undefined {
+  if (!isNormalRuntime(env)) return;
+  const canonicalRedirectUrl = getCanonicalRedirectUrl(request.url);
+  if (!canonicalRedirectUrl) return;
+  return addSecurityHeaders(new Response(null, {
+    status: 301,
+    headers: { Location: canonicalRedirectUrl },
+  }));
+}
+
+/** Known unsupported legacy PHP and scanner probe paths have no application route.
  * Keep the branded 404 for all other paths, including catalogue slugs.
  */
 export function fastPublicNotFound(request: Request, env: CacheEntryEnvironment): Response | undefined {
   if (!isNormalRuntime(env) || (request.method !== "GET" && request.method !== "HEAD")) return;
   const url = new URL(request.url);
   if (url.origin !== "https://tahinspare.com") return;
-  if (!/^\/(?:[a-z0-9_-]+\.php|wp-(?:admin|content|includes)\/(?:[^/]+\/)*[^/]+\.php)$/i.test(url.pathname)) return;
+  if (!/^\/(?:[a-z0-9_-]+\.php|wp-(?:admin|content|includes)\/(?:[^/]+\/)*[^/]+\.php|wp-(?:admin|includes)(?:\/.*)?|\.env(?:\.[^/]+)?|\.git(?:\/.*)?|cgi-bin\/.*)$/i.test(url.pathname)) return;
   return addSecurityHeaders(new Response(request.method === "HEAD" ? null : "Not Found", {
     status: 404,
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" },

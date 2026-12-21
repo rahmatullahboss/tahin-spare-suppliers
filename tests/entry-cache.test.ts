@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canUseCatalogueEntryCache, fastPublicNotFound } from "../src/lib/server/entry-cache.ts";
+import { canUseCatalogueEntryCache, fastCanonicalRedirect, fastPublicNotFound } from "../src/lib/server/entry-cache.ts";
 import { isAnonymousCatalogRequest } from "../src/lib/server/cache-policy.ts";
 import { addSecurityHeaders } from "../src/lib/server/security-headers.ts";
 
@@ -50,4 +50,19 @@ test("cached response preserves existing security and response metadata", async 
   assert.equal(response.headers.get("Cache-Control"),"private, no-store");
   assert.equal(response.headers.get("X-Tahin-Catalogue-Cache"),"HIT");
   assert.equal(await response.text(),"cached");
+});
+
+test("canonical redirects and common scanner probes are handled at the Worker entrypoint", () => {
+  const wwwRedirect = fastCanonicalRedirect(new Request("https://www.tahinspare.com/products?utm_source=test"), {});
+  assert.equal(wwwRedirect?.status, 301);
+  assert.equal(wwwRedirect?.headers.get("Location"), "https://tahinspare.com/products?utm_source=test");
+  assert.equal(wwwRedirect?.headers.get("X-Frame-Options"), "DENY");
+  assert.equal(fastCanonicalRedirect(new Request("https://tahinspare.com/products"), {}), undefined);
+  assert.equal(fastCanonicalRedirect(new Request("https://www.tahinspare.com/products"), { TAHIN_CUTOVER_FREEZE: "true" }), undefined);
+
+  for (const path of ["/.env", "/.env.local", "/.git/config", "/wp-admin", "/wp-includes/version.php", "/cgi-bin/test"]) {
+    const response = fastPublicNotFound(new Request("https://tahinspare.com" + path), {});
+    assert.equal(response?.status, 404, path);
+    assert.equal(response?.headers.get("X-Robots-Tag"), "noindex", path);
+  }
 });
