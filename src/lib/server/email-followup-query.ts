@@ -43,7 +43,10 @@ export function eligibleFollowupQuery(single = false, ignorePendingDraft = false
       )
       ${ignorePendingDraft ? "" : `AND NOT EXISTS (
         SELECT 1 FROM email_followup_drafts f
-        WHERE f.source_sent_id = s.id AND f.status IN ('draft','approved','sending','uncertain')
+        WHERE f.source_sent_id = s.id AND (
+          f.status IN ('draft','approved','sending','uncertain')
+          OR (f.status = 'cancelled' AND f.send_error = 'dismissed_by_admin')
+        )
       )`}
       ${single ? "AND s.id = $1" : mode === "selected" ? "AND s.id = ANY($1::text[])" : ""}
     ${countOnly || mode !== "page" ? "" : `ORDER BY s.created_at DESC, s.id DESC LIMIT ${single ? "1" : FOLLOWUP_PAGE_SIZE} ${single ? "" : "OFFSET $1"}`}`;

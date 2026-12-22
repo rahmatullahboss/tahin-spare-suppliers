@@ -30,6 +30,99 @@ const { pageKey, overrides, editable } = Astro.props;
     return parts.length ? `#main-content>${parts.join('>')}` : '';
   };
 
+  const appendInlineFormatted = (parent, line) => {
+    const parts = String(line).split(/(\*\*[^*]+\*\*)/g);
+    parts.forEach((part) => {
+      if (!part) return;
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        const strong = document.createElement('strong');
+        strong.textContent = part.slice(2, -2);
+        parent.appendChild(strong);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  };
+
+  const renderStructuredText = (element, rawText) => {
+    const normalized = String(rawText ?? '').replace(/\r\n?/g, '\n');
+    const trimmed = normalized.trim();
+    const isStructured = /\n/.test(trimmed) || /^(?:#{1,3}\s+|[-*•]\s+)/m.test(trimmed) || /\*\*[^*]+\*\*/.test(trimmed) || trimmed.length > 260;
+    if (!isStructured) {
+      element.textContent = normalized;
+      element.removeAttribute('data-cms-structured');
+      return;
+    }
+
+    element.setAttribute('data-cms-structured', 'true');
+    const emptyState = element.closest('.empty-state');
+    if (emptyState) emptyState.classList.add('has-structured-overview');
+
+    const fragment = document.createDocumentFragment();
+    const lines = normalized.split('\n');
+    let paragraphLines = [];
+    let listItems = [];
+
+    const flushParagraph = () => {
+      if (!paragraphLines.length) return;
+      const block = document.createElement('span');
+      block.className = 'cms-rich-paragraph';
+      paragraphLines.forEach((line, idx) => {
+        if (idx > 0) block.appendChild(document.createElement('br'));
+        appendInlineFormatted(block, line);
+      });
+      fragment.appendChild(block);
+      paragraphLines = [];
+    };
+
+    const flushList = () => {
+      if (!listItems.length) return;
+      const list = document.createElement('span');
+      list.className = 'cms-rich-list';
+      list.setAttribute('role', 'list');
+      listItems.forEach((itemText) => {
+        const item = document.createElement('span');
+        item.className = 'cms-rich-item';
+        item.setAttribute('role', 'listitem');
+        appendInlineFormatted(item, itemText);
+        list.appendChild(item);
+      });
+      fragment.appendChild(list);
+      listItems = [];
+    };
+
+    lines.forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line) {
+        flushParagraph();
+        flushList();
+        return;
+      }
+      const headingMatch = line.match(/^#{1,3}\s+(.+)$/);
+      if (headingMatch) {
+        flushParagraph();
+        flushList();
+        const heading = document.createElement('span');
+        heading.className = 'cms-rich-heading';
+        appendInlineFormatted(heading, headingMatch[1].trim());
+        fragment.appendChild(heading);
+        return;
+      }
+      const bulletMatch = line.match(/^(?:[-*•])\s+(.+)$/);
+      if (bulletMatch) {
+        flushParagraph();
+        listItems.push(bulletMatch[1].trim());
+        return;
+      }
+      flushList();
+      paragraphLines.push(line);
+    });
+
+    flushParagraph();
+    flushList();
+    element.replaceChildren(fragment);
+  };
+
   const applySaved = () => {
     Object.entries(saved).forEach(([selector, patch]) => {
       let element = null;
@@ -39,7 +132,7 @@ const { pageKey, overrides, editable } = Astro.props;
         if (typeof patch.src === 'string' && patch.src) element.src = patch.src;
         if (typeof patch.alt === 'string') element.alt = patch.alt;
       } else if (patch?.type === 'text' && element instanceof HTMLElement && typeof patch.text === 'string') {
-        element.textContent = patch.text;
+        renderStructuredText(element, patch.text);
       }
     });
   };
@@ -224,14 +317,77 @@ const { pageKey, overrides, editable } = Astro.props;
       fields.appendChild(uploadLabel);
     } else {
       if (title) title.textContent = `Edit ${element.tagName.toLowerCase()}`;
+      const isRichBlock = element.tagName === 'P' || element.tagName === 'BLOCKQUOTE' || (existing?.type === 'text' && (existing.text || '').length > 140);
       const label = document.createElement('label');
       label.innerHTML = '<span>Text</span>';
       const textarea = document.createElement('textarea');
-      textarea.rows = 7;
+      textarea.rows = isRichBlock ? 11 : 7;
       textarea.value = existing?.type === 'text' ? existing.text || '' : element.textContent?.trim() || '';
       textarea.dataset.pageText = 'true';
+
+      if (isRichBlock) {
+        const toolbar = document.createElement('div');
+        toolbar.className = 'universal-cms-toolbar';
+        const insertFormat = (kind) => {
+          const start = textarea.selectionStart ?? textarea.value.length;
+          const end = textarea.selectionEnd ?? start;
+          const selected = textarea.value.slice(start, end);
+          let replacement = '';
+          if (kind === 'heading') {
+            const prefix = start > 0 && textarea.value[start - 1] !== '\n' ? '\n\n' : '';
+            replacement = `${prefix}## ${selected || 'Section Heading'}\n`;
+          } else if (kind === 'bold') {
+            replacement = `**${selected || 'Bold text'}**`;
+          } else if (kind === 'bullet') {
+            const prefix = start > 0 && textarea.value[start - 1] !== '\n' ? '\n' : '';
+            const items = (selected || 'Item').split('\n').map((line) => line.trim() ? `- ${line.replace(/^[-*•]\s+/, '')}` : '').join('\n');
+            replacement = `${prefix}${items}\n`;
+          } else if (kind === 'paragraph') {
+            replacement = '\n\n';
+          }
+          textarea.value = textarea.value.slice(0, start) + replacement + textarea.value.slice(end);
+          textarea.focus();
+          const cursor = start + replacement.length;
+          textarea.setSelectionRange(cursor, cursor);
+          textarea.dispatchEvent(new Event('input'));
+        };
+        [
+          ['Heading', 'heading'],
+          ['Bold', 'bold'],
+          ['Bullet list', 'bullet'],
+          ['New paragraph', 'paragraph']
+        ].forEach(([btnLabel, kind]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = btnLabel;
+          btn.addEventListener('click', () => insertFormat(kind));
+          toolbar.appendChild(btn);
+        });
+        fields.appendChild(toolbar);
+
+        const hint = document.createElement('p');
+        hint.className = 'universal-cms-hint';
+        hint.textContent = 'Formatting: start a line with ## for a heading, - for bullet points, wrap **bold** text, and use blank lines for paragraphs.';
+        fields.appendChild(hint);
+      }
+
       label.appendChild(textarea);
       fields.appendChild(label);
+
+      if (isRichBlock) {
+        const previewWrap = document.createElement('div');
+        previewWrap.className = 'universal-cms-live-preview-wrap';
+        const previewLabel = document.createElement('span');
+        previewLabel.className = 'universal-cms-preview-label';
+        previewLabel.textContent = 'Live preview';
+        const previewBox = document.createElement('div');
+        previewBox.className = 'universal-cms-live-preview';
+        renderStructuredText(previewBox, textarea.value);
+        textarea.addEventListener('input', () => renderStructuredText(previewBox, textarea.value));
+        previewWrap.appendChild(previewLabel);
+        previewWrap.appendChild(previewBox);
+        fields.appendChild(previewWrap);
+      }
     }
 
     panel.hidden = false;
@@ -341,8 +497,64 @@ const { pageKey, overrides, editable } = Astro.props;
 })();
 </script>
 
+<style is:global>
+  [data-cms-structured="true"] { display: block; text-align: left; }
+  [data-cms-structured="true"] .cms-rich-heading {
+    display: block;
+    margin: 22px 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.35;
+  }
+  [data-cms-structured="true"] .cms-rich-heading:first-child { margin-top: 0; }
+  [data-cms-structured="true"] .cms-rich-paragraph {
+    display: block;
+    margin: 0 0 14px;
+    line-height: 1.75;
+  }
+  [data-cms-structured="true"] .cms-rich-paragraph:last-child { margin-bottom: 0; }
+  [data-cms-structured="true"] .cms-rich-list {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+  [data-cms-structured="true"] .cms-rich-list:last-child { margin-bottom: 0; }
+  [data-cms-structured="true"] .cms-rich-item {
+    display: block;
+    position: relative;
+    padding-left: 20px;
+    line-height: 1.65;
+  }
+  [data-cms-structured="true"] .cms-rich-item::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b11623;
+  }
+  [data-cms-structured="true"] strong { color: #0f172a; font-weight: 700; }
+</style>
+
 {editable && (
   <style is:global>
+    .universal-cms-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .universal-cms-toolbar button {
+      border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 11px; background: #f8fafc;
+      color: #1e293b; font: 700 12px/1.2 system-ui,sans-serif; cursor: pointer;
+    }
+    .universal-cms-toolbar button:hover { background: #e2e8f0; }
+    .universal-cms-hint { margin: 0; color: #64748b; font: 500 12px/1.45 system-ui,sans-serif; }
+    .universal-cms-live-preview-wrap { display: grid; gap: 6px; }
+    .universal-cms-preview-label { color: #374151; font: 700 12px/1.2 system-ui,sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+    .universal-cms-live-preview {
+      max-height: 220px; overflow: auto; padding: 14px 16px; border: 1px solid #e2e8f0;
+      border-radius: 10px; background: #f8fafc; color: #334155; font: 400 14px/1.65 system-ui,sans-serif;
+    }
     .universal-cms-bar {
       position: fixed; z-index: 1200; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap;
       align-items: center; gap: 9px; padding: 11px 13px; border-radius: 14px; background: rgba(17,17,17,.97);

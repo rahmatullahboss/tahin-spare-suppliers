@@ -217,6 +217,33 @@ const categoryIntroImage = getCategoryIntroImage(
   }
   .empty-state h3 { font-size: 24px; color: #222; margin-bottom: 15px; }
   .empty-state p { font-size: 15px; color: #666; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+  .empty-state.has-structured-overview {
+    text-align: left;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 40px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+  }
+  .empty-state.has-structured-overview h3 {
+    font-size: 26px;
+    color: #111827;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+  .empty-state.has-structured-overview p {
+    max-width: none;
+    margin: 0;
+    color: #334155;
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+  @media (max-width: 640px) {
+    .empty-state.has-structured-overview { padding: 24px 20px; }
+    .empty-state.has-structured-overview h3 { font-size: 21px; }
+  }
 
   .products-grid {
     display: grid;

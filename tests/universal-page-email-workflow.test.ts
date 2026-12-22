@@ -119,3 +119,17 @@ test("homepage edit bar and mailbox expose the new management shortcuts", async 
   assert.match(homepageEditor, /href="\/admin\/brands">Brands/);
   assert.match(mailbox, /href="\/admin\/emails\/signature" class="signature-btn">Signature/);
 });
+
+test("universal page editor supports structured formatting and category overview layout", async () => {
+  const [editor, categoryPage, subcategoryPage] = await Promise.all([
+    source("src/components/admin/UniversalPageEditor.astro"),
+    source("src/pages/category/[category].astro"),
+    source("src/pages/category/[category]/[subcategory].astro"),
+  ]);
+  assert.match(editor, /renderStructuredText/);
+  assert.match(editor, /universal-cms-toolbar/);
+  assert.match(editor, /universal-cms-live-preview/);
+  assert.match(editor, /has-structured-overview/);
+  assert.match(categoryPage, /\.empty-state\.has-structured-overview/);
+  assert.match(subcategoryPage, /\.empty-state\.has-structured-overview/);
+});

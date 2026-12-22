@@ -9,7 +9,7 @@ import { appendEmailSignature, getEmailSignatureSettings, renderEmailSignatureHt
 import {
   defaultFollowupBody, defaultFollowupSubject, getEligibleFollowupCandidate,
   listFollowupPage, listSelectedFollowupCandidates, FOLLOWUP_PAGE_SIZE,
-  resolveSourceMessageId, safeMessageId, requireUnavailableOriginalThread
+  OriginalThreadUnavailable, resolveSourceMessageId, safeMessageId, requireUnavailableOriginalThread
 } from "../../../../lib/server/email-followups";
 
 export const prerender = false;
@@ -20,6 +20,7 @@ type RequestBody = {
   id?: unknown;
   subject?: unknown;
   body?: unknown;
+  allowNewFallback?: unknown;
 };
 
 type Draft = {
@@ -179,11 +180,124 @@ export const POST: APIRoute = async (context) => {
     const payload = await context.request.json() as RequestBody;
     const action = payload.action;
     const ids = checkedIds(payload.ids, action === "send" || action === "send_new" ? maxSendBatch : maxDraftBatch);
-    if (!ids || !["create", "send", "send_new"].includes(String(action))) {
+    if (!ids || !["create", "approve", "dismiss", "send", "send_new"].includes(String(action))) {
       return Response.json({ error: "Select valid items (up to 50 drafts or 15 sends)." }, { status: 400 });
     }
     const sql = getDb(env);
     const results: { id: string; ok: boolean; error?: string; stop?: boolean }[] = [];
+    if (action === "dismiss") {
+      for (const id of ids) {
+        try {
+          const updated = await sql.query(
+            `UPDATE email_followup_drafts
+             SET status = 'cancelled', send_error = 'dismissed_by_admin', updated_at = NOW()
+             WHERE id = $1 AND status IN ('draft','approved','uncertain')
+             RETURNING id`,
+            [id]
+          );
+          if (updated.length > 0) {
+            results.push({ id, ok: true });
+            continue;
+          }
+          const sentRows = await sql.query(
+            `SELECT id, to_address, subject FROM sent_emails WHERE id = $1 LIMIT 1`,
+            [id]
+          );
+          if (sentRows.length === 0) {
+            results.push({ id, ok: false, error: "Conversation not found." });
+            continue;
+          }
+          const row = sentRows[0];
+          await sql.query(
+            `UPDATE email_followup_drafts
+             SET status = 'cancelled', send_error = 'dismissed_by_admin', updated_at = NOW()
+             WHERE source_sent_id = $1 AND status IN ('draft','approved','uncertain')`,
+            [row.id]
+          );
+          await sql.query(
+            `INSERT INTO email_followup_drafts
+               (id, source_sent_id, recipient, subject, body, status, send_error)
+             VALUES ($1, $2, $3, $4, '', 'cancelled', 'dismissed_by_admin')`,
+            [crypto.randomUUID(), row.id, String(row.to_address ?? ""), String(row.subject ?? "")]
+          );
+          results.push({ id, ok: true });
+        } catch (error) {
+          results.push({ id, ok: false, error: error instanceof Error ? error.message : "Could not delete conversation." });
+        }
+      }
+      return Response.json({ results });
+    }
+
+    if (action === "approve") {
+      const allowNewFallback = payload.allowNewFallback === true;
+      let limitError = "";
+      for (const id of ids) {
+        if (limitError) {
+          results.push({ id, ok: false, error: "Not attempted: " + limitError, stop: true });
+          continue;
+        }
+        try {
+          const rows = await sql.query(
+            "SELECT id, source_sent_id, subject, body, status FROM email_followup_drafts WHERE id = $1",
+            [id]
+          );
+          if (rows.length === 0) throw new Error("Draft not found.");
+          const draft = rows[0];
+          if (!["draft", "approved"].includes(String(draft.status))) {
+            throw new Error("Draft is locked and cannot be approved.");
+          }
+          const subject = String(draft.subject ?? "").trim();
+          const emailBody = String(draft.body ?? "").trim();
+          if (!subject || subject.length > 250 || !emailBody || emailBody.length > 30000) {
+            throw new Error("Subject (max 250) and body (max 30000) are required.");
+          }
+          const source = await getEligibleFollowupCandidate(sql, String(draft.source_sent_id), true);
+          if (!source) {
+            await sql.query(
+              "UPDATE email_followup_drafts SET status = 'replied', updated_at = NOW() WHERE id = $1 AND status IN ('draft','approved')",
+              [id]
+            );
+            throw new Error("Client replied or the source is no longer eligible; draft removed from queue.");
+          }
+          if (normalizeEmailSubject(subject) !== normalizeEmailSubject(source.subject)) {
+            throw new Error("Follow-up subject must stay the same as the original thread.");
+          }
+          let deliveryMode: "reply" | "new" = "reply";
+          try {
+            await resolveSourceMessageId(env, source);
+          } catch (error) {
+            if (error instanceof OriginalThreadUnavailable && allowNewFallback) {
+              deliveryMode = "new";
+            } else {
+              const errMsg = error instanceof Error ? error.message : "Original thread verification failed.";
+              await sql.query(
+                "UPDATE email_followup_drafts SET send_error = $2, updated_at = NOW() WHERE id = $1 AND status IN ('draft','approved')",
+                [id, errMsg.slice(0, 1000)]
+              );
+              if (error instanceof Error && error.name === "ResendLimitRejected") {
+                limitError = errMsg;
+                results.push({ id, ok: false, error: errMsg, stop: true });
+                continue;
+              }
+              throw new Error(errMsg);
+            }
+          }
+          const updated = await sql.query(
+            `UPDATE email_followup_drafts
+             SET subject = $2, body = $3, status = 'approved', delivery_mode = $4,
+                 send_error = '', updated_at = NOW(), approved_at = NOW()
+             WHERE id = $1 AND status IN ('draft','approved')
+             RETURNING id, status`,
+            [id, subject, emailBody, deliveryMode]
+          );
+          if (!updated.length) throw new Error("Draft changed; reload.");
+          results.push({ id, ok: true });
+        } catch (error) {
+          results.push({ id, ok: false, error: error instanceof Error ? error.message : "Could not approve draft." });
+        }
+      }
+      return Response.json({ results });
+    }
     if (action === "create") {
       // A full 50-client batch previously performed all database + provider
       // round trips serially. Bound concurrency to avoid long Worker requests

@@ -47,7 +47,7 @@ export async function readFollowupWorkspace(sql: FollowupQueryReader, params: UR
       COALESCE(outbound.delivery_status,'') AS delivery_status
       FROM email_followup_drafts f JOIN sent_emails s ON s.id=f.source_sent_id
       LEFT JOIN LATERAL (SELECT delivery_status FROM sent_emails WHERE followup_draft_id=f.id ORDER BY created_at DESC LIMIT 1) outbound ON true
-      WHERE ${options.tab === "drafts" ? "f.status='draft'" : options.tab === "approved" ? "f.status='approved'" : options.tab === "sent" ? "f.status IN ('sent','replied','cancelled')" : "(f.status IN ('sending','uncertain') OR (f.status IN ('draft','approved') AND f.send_error<>'') OR (f.status='sent' AND outbound.delivery_status IN ('failed','bounced','suppressed','complained')))"}
+      WHERE ${options.tab === "drafts" ? "f.status='draft'" : options.tab === "approved" ? "f.status='approved'" : options.tab === "sent" ? "(f.status IN ('sent','replied') OR (f.status='cancelled' AND f.send_error<>'dismissed_by_admin'))" : "(f.status IN ('sending','uncertain') OR (f.status IN ('draft','approved') AND f.send_error<>'') OR (f.status='sent' AND outbound.delivery_status IN ('failed','bounced','suppressed','complained')))"}
       AND ($2::int >= 7)`;
   const [rows, totals] = await Promise.all([
     sql.query(`WITH filtered AS MATERIALIZED (SELECT * FROM (${base}) entries
@@ -58,7 +58,7 @@ export async function readFollowupWorkspace(sql: FollowupQueryReader, params: UR
     sql.query(`SELECT (SELECT count(*) FROM (${due}) due) AS due,
       count(*) FILTER (WHERE status='draft') AS drafts,
       count(*) FILTER (WHERE status='approved') AS approved,
-      count(*) FILTER (WHERE status IN ('sent','replied','cancelled')) AS sent,
+      count(*) FILTER (WHERE status IN ('sent','replied') OR (status='cancelled' AND send_error<>'dismissed_by_admin')) AS sent,
       count(*) FILTER (WHERE status IN ('sending','uncertain') OR (status IN ('draft','approved') AND send_error<>'') OR (status='sent' AND EXISTS(SELECT 1 FROM sent_emails outgoing WHERE outgoing.followup_draft_id=email_followup_drafts.id AND outgoing.delivery_status IN ('failed','bounced','suppressed','complained')))) AS issues
       FROM email_followup_drafts`)
   ]);

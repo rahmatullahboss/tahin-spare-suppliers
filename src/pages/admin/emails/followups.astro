@@ -25,7 +25,7 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) return Astro.redi
       <div id="rows" aria-live="polite"><p class="empty">Loading conversations…</p></div>
       <div class="pagination"><button id="candidate-prev" class="btn" type="button">Previous</button><span id="page-info">Page 1</span><button id="candidate-next" class="btn" type="button">Next</button></div>
     </section>
-    <div class="bulk-bar" id="bulk" hidden><span id="bulk-count"></span><button type="button" class="btn" id="bulk-edit" hidden>Edit message</button><button type="button" class="btn primary" id="bulk-action"></button><button type="button" class="btn" id="clear-selection">Clear</button></div>
+    <div class="bulk-bar" id="bulk" hidden><span id="bulk-count"></span><button type="button" class="btn danger" id="bulk-delete" hidden>Delete</button><button type="button" class="btn" id="bulk-edit" hidden>Edit message</button><button type="button" class="btn" id="bulk-review" hidden>Review one by one</button><button type="button" class="btn primary" id="bulk-action"></button><button type="button" class="btn" id="clear-selection">Clear</button></div>
     <p class="note">No automatic sending. Review and approve first; sending always requires explicit confirmation.</p>
     <dialog id="review" class="review" aria-labelledby="review-title">
       <div class="review-shell">
@@ -42,9 +42,10 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) return Astro.redi
           <p id="review-status" role="status" aria-live="polite"></p>
           <p id="review-error" class="issue" hidden></p>
         </div>
-        <footer class="review-actions"><button id="cancel-draft" type="button" class="btn">Cancel draft</button><button id="save-draft" type="button" class="btn">Save draft</button><button id="approve-draft" type="button" class="btn primary">Approve &amp; next</button></footer>
+        <footer class="review-actions"><button id="delete-followup" type="button" class="btn danger">Delete</button><button id="cancel-draft" type="button" class="btn">Cancel draft</button><button id="save-draft" type="button" class="btn">Save draft</button><button id="approve-draft" type="button" class="btn primary">Approve &amp; next</button></footer>
       </div>
     </dialog>
+    <dialog id="confirm-approve" class="confirm" aria-labelledby="approve-title"><h2 id="approve-title">Approve selected drafts</h2><p id="approve-summary"></p><div id="approve-recipients" class="send-list"></div><label class="fallback-check"><input id="approve-allow-new" type="checkbox" checked/> Allow sending as a new email if the original thread is unavailable</label><p class="note">No email is sent yet. Approved drafts move to the Approved tab where you can send them all together.</p><div class="confirm-actions"><button id="approve-cancel" class="btn" type="button">Cancel</button><button id="approve-confirm" class="btn primary" type="button">Approve all selected</button></div></dialog>
     <dialog id="confirm-send" class="confirm" aria-labelledby="send-title"><h2 id="send-title">Review &amp; send</h2><p id="send-summary"></p><div id="send-recipients" class="send-list"></div><p class="note">Each recipient receives a separate email. Uncertain delivery is never retried automatically.</p><div class="confirm-actions"><button id="send-cancel" class="btn" type="button">Cancel</button><button id="send-confirm" class="btn primary" type="button">Send now</button></div></dialog>
     <dialog id="bulk-message" class="confirm" aria-labelledby="bulk-title"><h2 id="bulk-title">Edit selected messages</h2><p>Replace the message body of selected drafts. Subjects remain unchanged; edited approvals are revoked.</p><textarea id="bulk-body" rows="6" aria-label="New follow-up message" maxlength="30000"></textarea><div class="confirm-actions"><button id="bulk-cancel" class="btn" type="button">Cancel</button><button id="bulk-save" class="btn primary" type="button">Apply to selected</button></div></dialog>
   </section>
@@ -65,7 +66,8 @@ if (!await isAuthenticated(Astro.cookies, env.SESSION_SECRET)) return Astro.redi
 .fu input:not([type=checkbox]):not([type=radio]),.fu select,.fu textarea{min-width:0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:10px 12px;font:inherit;font-size:14px;color:inherit;min-height:44px}
 .toolbar input{flex:1 1 220px}.toolbar select{flex:0 1 auto}
 .btn{min-height:44px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#24435c;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:normal}
-.btn.primary{background:#166098;border-color:#166098;color:white}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{background:#166098;border-color:#166098;color:white}.btn.danger{background:#fff;border-color:#fca5a5;color:#b91c1c}.btn.danger:hover:not(:disabled){background:#fef2f2}.btn:disabled{opacity:.55;cursor:not-allowed}
+.fallback-check{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:13px;line-height:1.45;color:#334155;cursor:pointer}
 .fu :focus-visible{outline:2px solid #166098;outline-offset:2px}
 .inbox{border:1px solid #dde4ee;border-radius:12px;background:#fff;overflow:hidden}
 .list-head,.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;color:#64748b;font-size:13px}
@@ -115,10 +117,10 @@ const rows=byId("rows"), status=byId("followups-status"), review=byId<HTMLDialog
 const search=byId<HTMLInputElement>("search"), days=byId<HTMLSelectElement>("days"), sort=byId<HTMLSelectElement>("sort");
 const subject=byId<HTMLInputElement>("draft-subject"), body=byId<HTMLTextAreaElement>("draft-body");
 const selectAll=byId<HTMLInputElement>("select-all"), selected=new Set<string>();
-const sendDialog=byId<HTMLDialogElement>("confirm-send"), bulkDialog=byId<HTMLDialogElement>("bulk-message");
+const sendDialog=byId<HTMLDialogElement>("confirm-send"), approveDialog=byId<HTMLDialogElement>("confirm-approve"), bulkDialog=byId<HTMLDialogElement>("bulk-message");
 let tab:Tab="due", page=1, totalPages=1, entries:Entry[]=[], busy=false, requestVersion=0;
 let active:Entry|null=null, dirty=false, saving=false, autoTimer:ReturnType<typeof setTimeout>|undefined, searchTimer:ReturnType<typeof setTimeout>|undefined;
-let pendingSend:Entry[]=[];
+let pendingSend:Entry[]=[], pendingApprove:Entry[]=[];
 let previewSource="";
 const operationErrors=new Map<string,string>();
 function recordResults(results:Result[]){for(const r of results){if(r.ok)operationErrors.delete(r.id);else operationErrors.set(r.id,r.error||"Needs review");}}
@@ -158,8 +160,8 @@ function renderSelection(){
  selectAll.disabled=busy||available.length===0;selectAll.checked=available.length>0&&chosen.length===available.length;selectAll.indeterminate=chosen.length>0&&chosen.length<available.length;
  byId("selection").textContent=chosen.length?chosen.length+" selected":"Select page";
  byId("bulk-count").textContent=chosen.length+" selected";
- byId("bulk").hidden=chosen.length===0;byId("bulk-edit").hidden=tab!=="drafts";
- button("bulk-action").textContent=tab==="due"?"Create drafts":tab==="drafts"?"Review & approve":"Review & send";
+ byId("bulk").hidden=chosen.length===0;byId("bulk-edit").hidden=tab!=="drafts";byId("bulk-review").hidden=tab!=="drafts";byId("bulk-delete").hidden=!["due","drafts","approved"].includes(tab);
+ button("bulk-action").textContent=tab==="due"?"Create drafts":tab==="drafts"?"Approve selected":"Review & send";
  button("candidate-prev").disabled=busy||page<=1;button("candidate-next").disabled=busy||page>=totalPages;
  for(const row of rows.querySelectorAll<HTMLElement>(".entry")){const checked=selected.has(row.dataset.id||"");row.classList.toggle("selected",checked);const input=row.querySelector<HTMLInputElement>("input");if(input){input.checked=checked;input.disabled=busy;}}
 }
@@ -204,6 +206,7 @@ function openReview(e:Entry){
  const radios=document.querySelectorAll<HTMLInputElement>('input[name="mode"]');radios.forEach(r=>{r.checked=r.value===(e.delivery_mode==="new"?"new":"reply");r.disabled=!editable(e)||r.value==="new"&&e.thread_verified});
  byId("thread-hint").textContent=e.thread_verified?"Original thread is available.":"Original Message-ID is not stored. Reply approval checks Resend. If recovery fails because the original email is unavailable, choose New email and approve again.";
  const error=byId("review-error"),issue=operationErrors.get(e.id)||e.send_error;error.hidden=!issue&&e.status!=="uncertain";error.textContent=issue||"Verify provider delivery before retrying.";
+ button("delete-followup").hidden=!editable(e)&&e.status!=="due";
  button("cancel-draft").hidden=!editable(e);button("save-draft").hidden=!editable(e);button("approve-draft").hidden=!editable(e)&&e.status!=="due";
  button("approve-draft").textContent=e.status==="due"?"Create draft":"Approve & next";
  syncEditorLock();if(!review.open)review.showModal();
@@ -219,7 +222,7 @@ byId<HTMLDetailsElement>("conversation-preview").addEventListener("toggle",async
  }catch{if(active?.source_sent_id===e.source_sent_id){list.textContent="Preview unavailable. Open the complete thread.";previewSource="";}}
 });
 window.addEventListener("beforeunload",event=>{if(dirty||saving){event.preventDefault();event.returnValue="";}});
-document.addEventListener("keydown",event=>{if(event.key==="/"&&!review.open&&!sendDialog.open&&!bulkDialog.open&&!busy&&!["INPUT","TEXTAREA","SELECT"].includes((event.target as HTMLElement)?.tagName)){event.preventDefault();search.focus()}});
+document.addEventListener("keydown",event=>{if(event.key==="/"&&!review.open&&!sendDialog.open&&!approveDialog.open&&!bulkDialog.open&&!busy&&!["INPUT","TEXTAREA","SELECT"].includes((event.target as HTMLElement)?.tagName)){event.preventDefault();search.focus()}});
 function clearAuto(){if(autoTimer)clearTimeout(autoTimer);autoTimer=undefined;}
 async function saveActive(){
  clearAuto();if(!active||!editable(active)||!dirty)return true;if(saving)return false;
@@ -235,6 +238,7 @@ button("close-review").addEventListener("click",()=>void closeReview());
 subject.addEventListener("input",edited);body.addEventListener("input",edited);
 byId<HTMLSelectElement>("template").addEventListener("change",e=>{const value=(e.target as HTMLSelectElement).value;if(templates[value]&&(!body.value||confirm("Replace this draft message with the template?"))){body.value=templates[value];edited()}(e.target as HTMLSelectElement).value=""});
 button("save-draft").addEventListener("click",()=>void saveActive());
+button("delete-followup").addEventListener("click",async()=>{if(!active||saving||busy||!confirm("Delete this conversation from Client Follow-ups? It will no longer appear in the follow-up queue."))return;clearAuto();saving=true;setBusy(true);try{const data=await request("POST","dismiss",{ids:[active.id]});const result=data.results??[];if(!result[0]?.ok)throw new Error(result[0]?.error||"Could not delete conversation.");dirty=false;review.close();active=null;setBusy(false);await load();report("Conversation removed from follow-ups.")}catch(e){reviewReport(message(e),true)}finally{saving=false;setBusy(false)}});
 button("cancel-draft").addEventListener("click",async()=>{if(!active||saving||busy||!confirm("Cancel this draft? The original conversation can become due again."))return;clearAuto();saving=true;try{await request("PATCH","cancel",{id:active.id});dirty=false;review.close();active=null;await load()}catch(e){reviewReport(message(e),true)}finally{saving=false}});
 button("approve-draft").addEventListener("click",async()=>{
  if(!active||saving||busy)return;clearAuto();const e=active;const next=entries.slice(entries.findIndex(x=>x.id===e.id)+1).find(x=>x.status==="draft"&&(selected.size===0||selected.has(x.id)));
@@ -261,11 +265,25 @@ days.addEventListener("change",()=>void load(true));sort.addEventListener("chang
 button("reload").addEventListener("click",()=>void load());button("candidate-prev").addEventListener("click",()=>{if(!busy&&page>1){page--;void load()}});button("candidate-next").addEventListener("click",()=>{if(!busy&&page<totalPages){page++;void load()}});
 selectAll.addEventListener("change",()=>{if(selectAll.checked)entries.filter(selectable).forEach(e=>selected.add(e.id));else selected.clear();renderSelection()});
 button("clear-selection").addEventListener("click",()=>{selected.clear();renderSelection()});
+button("bulk-review").addEventListener("click",()=>{const chosen=entries.filter(e=>selected.has(e.id)&&selectable(e));if(!busy&&chosen.length)openReview(chosen[0]);});
+button("bulk-delete").addEventListener("click",async()=>{
+ const chosen=entries.filter(e=>selected.has(e.id)&&selectable(e));if(busy||!chosen.length)return;
+ if(!confirm("Delete "+chosen.length+" selected conversation(s) from Client Follow-ups? They will no longer appear in the follow-up queue."))return;
+ setBusy(true);
+ try{const data=await request("POST","dismiss",{ids:chosen.map(e=>e.id)});const result=data.results??[];recordResults(result);const removed=result.filter(r=>r.ok).length;const failures=result.filter(r=>!r.ok);setBusy(false);await load();report(removed+" conversation(s) removed from follow-ups. "+failures.map(f=>f.error).slice(0,3).join("; "),failures.length>0)}
+ catch(e){report(message(e),true)}finally{setBusy(false)}
+});
 button("bulk-action").addEventListener("click",async()=>{
  const chosen=entries.filter(e=>selected.has(e.id)&&selectable(e));if(busy||!chosen.length)return;
- if(tab==="drafts"){openReview(chosen[0]);return;}
+ if(tab==="drafts"){pendingApprove=chosen;byId("approve-summary").textContent="Approve "+chosen.length+" selected draft(s) so you can send them all together from the Approved tab.";const list=byId("approve-recipients");list.replaceChildren(...chosen.map(e=>text("p",e.recipient+" · "+e.subject)));approveDialog.showModal();return;}
  if(tab==="approved"){pendingSend=chosen;byId("send-summary").textContent="Send "+chosen.length+" approved follow-up(s). Delivery method is fixed by approval.";const list=byId("send-recipients");list.replaceChildren(...chosen.map(e=>text("p",e.recipient+" · "+e.subject+" · "+(e.delivery_mode==="new"?"New email":"Thread reply"))));sendDialog.showModal();return;}
  setBusy(true);try{const data=await request("POST","create",{ids:chosen.map(e=>e.id)});const result=data.results??[];recordResults(result);const failures=result.filter(r=>!r.ok);setBusy(false);if(failures.length)await load();else switchTab("drafts");report(result.filter(r=>r.ok).length+" drafts created. "+failures.map(f=>f.error).slice(0,3).join("; "),failures.length>0)}catch(e){report(message(e),true)}finally{setBusy(false)}
+});
+button("approve-cancel").addEventListener("click",()=>approveDialog.close());
+button("approve-confirm").addEventListener("click",async()=>{
+ if(busy)return;approveDialog.close();const chosen=pendingApprove;pendingApprove=[];const allowNewFallback=byId<HTMLInputElement>("approve-allow-new").checked;setBusy(true);
+ try{const data=await request("POST","approve",{ids:chosen.map(e=>e.id),allowNewFallback});const result=data.results??[];recordResults(result);const ok=result.filter(r=>r.ok).length;const failures=result.filter(r=>!r.ok);setBusy(false);if(failures.length)await load();else switchTab("approved");report(ok+" draft(s) approved. "+(failures.length?failures.length+" need review: "+failures.slice(0,3).map(f=>f.error).join("; "):"No email sent yet."),failures.length>0)}
+ catch(e){report(message(e),true)}finally{setBusy(false)}
 });
 button("send-cancel").addEventListener("click",()=>sendDialog.close());
 button("send-confirm").addEventListener("click",async()=>{

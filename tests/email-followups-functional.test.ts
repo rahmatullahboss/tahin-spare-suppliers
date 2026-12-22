@@ -48,9 +48,49 @@ class FakeDb {
     if (sql.includes("FROM email_followup_drafts f JOIN sent_emails s")) {
       return [...this.drafts.values()].filter((d) => ["draft","approved","sending","uncertain"].includes(String(d.status)));
     }
+    if (sql.includes("SELECT id, source_sent_id, subject, body, status FROM email_followup_drafts")) {
+      const d = this.drafts.get(String(values[0]));
+      return d ? [d] : [];
+    }
     if (sql.includes("SELECT id, source_sent_id, status FROM email_followup_drafts")) {
       const d = this.drafts.get(String(values[0]));
       return d ? [d] : [];
+    }
+    if (sql.includes("SELECT id, to_address, subject FROM sent_emails WHERE id = $1")) {
+      const s = this.sources.find((item) => item.id === values[0]);
+      return s ? [s] : [];
+    }
+    if (sql.includes("SET status = 'cancelled', send_error = 'dismissed_by_admin'") && sql.includes("WHERE id = $1")) {
+      const d = this.drafts.get(String(values[0]));
+      if (!d || !["draft","approved","uncertain"].includes(String(d.status))) return [];
+      d.status = "cancelled";
+      d.send_error = "dismissed_by_admin";
+      return [{ id: d.id }];
+    }
+    if (sql.includes("SET status = 'cancelled', send_error = 'dismissed_by_admin'") && sql.includes("WHERE source_sent_id = $1")) {
+      for (const d of this.drafts.values()) {
+        if (d.source_sent_id === values[0] && ["draft","approved","uncertain"].includes(String(d.status))) {
+          d.status = "cancelled";
+          d.send_error = "dismissed_by_admin";
+        }
+      }
+      return [];
+    }
+    if (sql.includes("INSERT INTO email_followup_drafts") && sql.includes("'dismissed_by_admin'")) {
+      const [id, sourceSentId, recipient, subject] = values;
+      const d = { id, source_sent_id: sourceSentId, recipient, subject, body: "", status: "cancelled", resend_id: "", send_error: "dismissed_by_admin", delivery_mode: "unreviewed" };
+      this.drafts.set(String(id), d);
+      return [d];
+    }
+    if (sql.includes("SET subject = $2, body = $3, status = 'approved', delivery_mode = $4")) {
+      const d = this.drafts.get(String(values[0]));
+      if (!d || !["draft","approved"].includes(String(d.status))) return [];
+      d.subject = values[1];
+      d.body = values[2];
+      d.status = "approved";
+      d.delivery_mode = values[3];
+      d.send_error = "";
+      return [{ id: d.id, status: d.status }];
     }
     if (sql.includes("UPDATE sent_emails SET message_id")) {
       const s = this.sources.find(item => item.id === values[0]);
@@ -480,4 +520,43 @@ test("functional follow-up: unauthenticated requests cannot read or send", async
   assert.equal((await route.GET(context("GET"))).status,401);
   assert.equal((await route.POST(context("POST",{action:"send",ids:["source-001"]}))).status,401);
   assert.equal((await route.PATCH(context("PATCH",{action:"approve",id:"draft-1",subject:"Re: Test",body:"Test"}))).status,401);
+});
+
+test("functional follow-up: bulk approve approves multiple drafts at once and supports new-email fallback", async () => {
+  const route = await handlers();
+  const env = setup();
+  env.db.sources = [
+    { ...source, id: "source-a", to_address: "a@example.net", subject: "Quote A", message_id: "<a@example.net>" },
+    { ...source, id: "source-b", to_address: "b@example.net", subject: "Quote B", message_id: "" }
+  ];
+  env.lookup = async () => ({ error: { name: "not_found" } });
+  await route.POST(context("POST", { action: "create", ids: ["source-a", "source-b"] }));
+  const draftIds = [...env.db.drafts.keys()];
+  assert.equal(draftIds.length, 2);
+
+  const approved = await json(await route.POST(context("POST", { action: "approve", ids: draftIds, allowNewFallback: true })));
+  assert.equal((approved.results as Row[]).filter((item) => item.ok).length, 2);
+  const statuses = [...env.db.drafts.values()].map((d) => ({ source: d.source_sent_id, status: d.status, mode: d.delivery_mode }));
+  assert.deepEqual(statuses, [
+    { source: "source-a", status: "approved", mode: "reply" },
+    { source: "source-b", status: "approved", mode: "new" }
+  ]);
+  assert.equal(inputs(env).length, 0);
+});
+
+test("functional follow-up: dismiss removes due and draft conversations from follow-ups", async () => {
+  const route = await handlers();
+  const env = setup();
+  env.db.sources = [
+    { ...source, id: "test-due-1", to_address: "mdtahin738@gmail.com", subject: "Mail testing" },
+    { ...source, id: "test-draft-2", to_address: "tahin591@gmail.com", subject: "Hloooo" }
+  ];
+  await route.POST(context("POST", { action: "create", ids: ["test-draft-2"] }));
+  const draftId = [...env.db.drafts.keys()][0];
+
+  const dismissed = await json(await route.POST(context("POST", { action: "dismiss", ids: ["test-due-1", draftId] })));
+  assert.equal((dismissed.results as Row[]).filter((item) => item.ok).length, 2);
+  assert.equal(env.db.drafts.get(draftId)?.status, "cancelled");
+  assert.equal(env.db.drafts.get(draftId)?.send_error, "dismissed_by_admin");
+  assert.ok([...env.db.drafts.values()].some((d) => d.source_sent_id === "test-due-1" && d.status === "cancelled" && d.send_error === "dismissed_by_admin"));
 });
